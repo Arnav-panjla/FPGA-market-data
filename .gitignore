@@ -1,0 +1,61 @@
+.cursor/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.tools/
+management/vendor-specs/
+
+# Waveforms and simulation databases
+*.vcd
+*.fst
+*.ghw
+*.fsdb
+*.wdb
+*.vpd
+
+# Vivado / Xilinx generated
+.Xil/
+*.jou
+*.str
+*.ltx
+*.bit
+*.dcp
+*.mcs
+vivado*.log
+vivado*.jou
+**/*.runs/
+**/*.cache/
+**/*.gen/
+**/*.hw/
+**/*.ip_user_files/
+**/*.sim/
+
+# Verilator and cocotb build trees
+**/obj_dir/
+**/sim_build/
+
+# OpenROAD / OpenLane products
+**/flow/runs/
+**/flow/results/
+**/flow/logs/
+**/flow/objects/
+**/flow/reports/
+
+# Generated reports and layout databases
+**/reports/**
+!**/reports/.gitkeep
+**/layouts/**
+!**/layouts/.gitkeep
+*.gds
+*.oas
+*.odb
+
+# PDK checkouts and proprietary dependencies
+**/pdks/
+**/.volare/
