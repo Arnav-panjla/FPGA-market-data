@@ -1,0 +1,62 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T007",
+  "verifies_task": "P01-T006",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "poll": {
+    "max_minutes": 25,
+    "sources_found_at_minute": 5.5,
+    "paths": [
+      "reference/moldudp64.hpp",
+      "reference/moldudp64.cpp"
+    ]
+  },
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "standard": "c++20",
+  "warnings_as_errors": true,
+  "sanitizers": ["address", "undefined"],
+  "files_changed": [
+    "reference/test_moldudp64.cpp",
+    "engineering/results/P01-T007.json",
+    "engineering/reviews/P01-T006.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "c++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -o test_moldudp64 moldudp64.cpp itch_decode.cpp test_moldudp64.cpp && ./test_moldudp64",
+      "exit_code": 0,
+      "purpose": "independent MoldUDP64 framing vectors",
+      "stdout_summary": "INDEPENDENT_MOLDUDP64 scenarios=7 assertions=48 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "independent_test_count": {
+    "scenarios": 7,
+    "assertions": 48,
+    "failures": 0
+  },
+  "vector_coverage": [
+    "heartbeat count 0 on exactly 20 bytes",
+    "end of session count 65535 on exactly 20 bytes",
+    "one block with valid ITCH Add A",
+    "two blocks with implicit sequence increment",
+    "short header and null pointer",
+    "truncated block length field",
+    "trailing bytes after data packet and after heartbeat"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T006.json",
+    "present": false,
+    "note": "Implementer result file absent; moldudp64 sources exercised directly after poll."
+  },
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "Hand-built datagrams only; no multi-packet sequence state or session mismatch.",
+    "ITCH payloads use one Add A and one Delete D template each.",
+    "Rejected ITCH inside an otherwise valid frame not exercised.",
+    "same-model-family verifier; adversarial Grok review not performed here."
+  ],
+  "unresolved_issues": []
+}

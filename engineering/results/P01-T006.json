@@ -1,0 +1,53 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T006",
+  "verdict": "IMPLEMENTED",
+  "claim_class": "implementer_smoke_tested",
+  "independent_verification": false,
+  "compiler": "c++ (GCC) 16.2.1 20260810",
+  "standard": "c++20",
+  "warnings_as_errors": true,
+  "sanitizers": ["address", "undefined"],
+  "files_changed": [
+    "reference/moldudp64.hpp",
+    "reference/moldudp64.cpp",
+    "engineering/results/P01-T006.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "c++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -g -O1 -c moldudp64.cpp -o /tmp/moldudp64.o",
+      "exit_code": 0,
+      "purpose": "translation unit compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "c++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -I. -o /tmp/p01_t006_smoke moldudp64.cpp itch_decode.cpp /tmp/p01_t006_smoke.cpp && /tmp/p01_t006_smoke",
+      "exit_code": 0,
+      "purpose": "author smoke, not an independent suite",
+      "stdout_summary": "P01-T006 smoke checks=138 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 138,
+    "failures": 0
+  },
+  "decisions": [
+    "parse_datagram takes one MoldUDP64 downstream UDP payload. Ethernet, IPv4, and UDP headers are not parsed.",
+    "Message count 0 is a heartbeat and 65535 is end of session. Neither is a block count. Both are accepted only at exactly 20 bytes and publish no ITCH events. The header sequence is the next expected sequence.",
+    "ShortHeader, TruncatedBlock, and TrailingBytes publish no blocks. Session, first sequence, and raw count are filled only when at least 20 bytes were present.",
+    "ITCH decode runs only after the counted blocks consume every payload byte. A decoder rejection stays on that block with its DecodeStatus and does not increment accepted_messages.",
+    "Block sequence is first_sequence + index in uint64 arithmetic. This unit keeps no session cache, gap state, or retransmission socket."
+  ],
+  "limitations": [
+    "Author-written temporary smoke only. It is not the independent P01-T007 suite.",
+    "No cross-datagram session check, gap detection, or retransmission.",
+    "No Ethernet, IPv4, or UDP framing.",
+    "Per-block sequence addition wraps at 2^64.",
+    "Session bytes are copied and not checked as ANUM.",
+    "A zero-length MoldUDP message is structurally valid and fails ITCH decode as ShortBuffer."
+  ],
+  "unresolved_issues": []
+}
