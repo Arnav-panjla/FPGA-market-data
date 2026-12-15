@@ -1,6 +1,6 @@
 # P01 architecture
 
-Proposed boundaries only. Ports, widths, and pipeline stages are not designed.
+M0 baseline. Detailed pipeline stages remain open.
 
 ## Data flow
 
@@ -21,8 +21,22 @@ The C++ reference book consumes the same decoded events through a test harness. 
 
 ## Interfaces
 
-One external interface is required: a streaming Ethernet MAC. Clock, reset, and ready/valid details belong to M0. No other project may instantiate these modules until a portfolio decision says so.
+Normalize the external MAC stream to 64-bit `data`, 8-bit byte-valid `keep`, `valid`, `ready`, end-of-frame `last`, and frame-error input. One clock and synchronous processing baseline. The MAC itself is outside P01.
+
+MoldUDP64 is accepted only after the complete UDP payload is structurally valid. Payload shorter than 20 bytes, truncated message blocks, trailing bytes inconsistent with message count, or frame error drops the datagram and raises a malformed counter. Session mismatch raises a session error. Sequence mismatch raises a gap event and does not apply later ITCH messages until recovery policy supplies the expected sequence.
+
+Supported ITCH book events are `A`, `F`, `E`, `C`, `X`, `D`, and `U`, with lengths and fields from `engineering/PROTOCOL_REFERENCE.md`. Other messages are length-checked and skipped without book mutation. System Event end-of-messages prevents new adds; delete remains permitted as documented. Broken Trade and trade statistics are outside the display-book baseline.
+
+Hardware capacity overflow rejects the event atomically, leaves the book unchanged, and sets sticky status. The C++ reference model is unbounded except for host memory; bounded-capacity comparison belongs to M4.
 
 ## Hazards
 
-Any pipeline that updates and then reads an order in a later beat must define forwarding or a stall. That policy is an M0 output, not an implicit bypass.
+Baseline policy stalls a dependent order-reference event until the prior update commits. Read-after-write forwarding is an M6 experiment after correctness. Independent references may proceed only when memory banking proves no collision.
+
+## Latency points
+
+- First-beat latency: first accepted Ethernet beat through accepted best-quote output.
+- Final-required-beat latency: acceptance of the last byte needed for the decoded event through accepted output.
+- Initiation interval: accepted supported ITCH event starts.
+
+Minimum, average, maximum, throughput, clock, and utilization require actual simulation or synthesis evidence.

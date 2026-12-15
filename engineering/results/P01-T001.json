@@ -1,0 +1,45 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T001",
+  "status": "completed",
+  "claim": "implemented and unit-tested by the implementer",
+  "independent_verification": false,
+  "performance_claim": false,
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "standard": "c++20",
+  "warnings_as_errors": true,
+  "sanitizers": ["address", "undefined"],
+  "seed": 20251215,
+  "test_count": {
+    "scenarios": 17,
+    "assertions": 39960,
+    "failures": 0
+  },
+  "stdout_result": "RESULT seed=20251215 scenarios=17 assertions=39960 failures=0",
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "make clean && make test",
+      "exit_code": 0,
+      "compiler_line": "g++ (GCC) 16.2.1 20260810",
+      "sanitizers_line": "sanitizers=address,undefined",
+      "compile_line": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -o test_order_book order_book.cpp test_order_book.cpp",
+      "stdout_summary": "RESULT seed=20251215 scenarios=17 assertions=39960 failures=0"
+    }
+  ],
+  "files_changed": [
+    "reference/order_book.hpp",
+    "reference/order_book.cpp",
+    "reference/test_order_book.cpp",
+    "reference/Makefile",
+    "reference/README.md",
+    "engineering/results/P01-T001.json"
+  ],
+  "limitations": [
+    "Decoded events only. This task does not parse ITCH bytes.",
+    "No capacity limit and no single-instrument rejection. Stock is part of the decoded order.",
+    "The tests were written and run by the implementer. This record is not independent verification."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}

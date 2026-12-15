@@ -1,0 +1,52 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T003",
+  "corrects_task": "P01-T002",
+  "verdict": "PASS",
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "standard": "c++20",
+  "warnings_as_errors": true,
+  "sanitizers": ["address", "undefined"],
+  "seed": 20251215,
+  "files_changed": [
+    "reference/order_book.hpp",
+    "reference/order_book.cpp",
+    "reference/test_order_book.cpp",
+    "engineering/results/P01-T003.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "make clean && make test",
+      "exit_code": 0,
+      "purpose": "implementer suite",
+      "stdout_summary": "RESULT seed=20251215 scenarios=17 assertions=39962 failures=0",
+      "sanitizers_line": "sanitizers=address,undefined"
+    },
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -o test_order_book_independent order_book.cpp test_order_book_independent.cpp && ./test_order_book_independent",
+      "exit_code": 0,
+      "purpose": "independent verification binary (P01-T002)",
+      "stdout_summary": "INDEPENDENT seed=20251215 scenarios=9 assertions=20108 failures=0"
+    }
+  ],
+  "implementer_test_count": {
+    "scenarios": 17,
+    "assertions": 39962,
+    "failures": 0
+  },
+  "independent_test_count": {
+    "scenarios": 9,
+    "assertions": 20108,
+    "failures": 0
+  },
+  "root_cause": "OrderBook::replace treated replacement == original as in-place Ok update instead of DuplicateReplacementId before mutation.",
+  "fix_summary": "Reject replacement == original with DuplicateReplacementId after UnknownOrder/ZeroShares/PriceAboveMaximum; always retire original and emplace new reference on success; align implementer tests and shadow model.",
+  "limitations": [
+    "Decoded-event model only; no ITCH byte parsing.",
+    "uint64_t displayed aggregates may theoretically overflow; not exercised or guarded in this reference.",
+    "reference/README.md still describes same-reference in-place replace; out of scope for P01-T003 permitted files."
+  ],
+  "unresolved_issues": []
+}

@@ -4,7 +4,7 @@ Synthesizable FPGA path from an Ethernet MAC stream to a hardware order book and
 
 | | |
 |---|---|
-| Status | Pre-M0 |
+| Status | M1 complete; decoded-event C++ reference independently verified |
 | Spec | `engineering/SPECIFICATION.md` |
 | State | `engineering/STATE.md` |
 | Roadmap | `engineering/ROADMAP.md` |

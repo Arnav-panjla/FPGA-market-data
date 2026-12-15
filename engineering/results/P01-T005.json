@@ -1,0 +1,65 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T005",
+  "verifies_task": "P01-T004",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "poll": {
+    "max_minutes": 25,
+    "sources_found_at_minute": 5,
+    "paths": [
+      "reference/itch_decode.hpp",
+      "reference/itch_decode.cpp"
+    ]
+  },
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "standard": "c++20",
+  "warnings_as_errors": true,
+  "sanitizers": ["address", "undefined"],
+  "files_changed": [
+    "reference/test_itch_decode.cpp",
+    "engineering/results/P01-T005.json",
+    "engineering/reviews/P01-T004.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "c++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -o test_itch_decode itch_decode.cpp test_itch_decode.cpp && ./test_itch_decode",
+      "exit_code": 0,
+      "purpose": "independent decoder vectors",
+      "stdout_summary": "INDEPENDENT_ITCH scenarios=23 assertions=112 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "independent_test_count": {
+    "scenarios": 23,
+    "assertions": 112,
+    "failures": 0
+  },
+  "vector_coverage": [
+    "A/F/E/C/X/D/U accepted at documented lengths",
+    "add sides B and S",
+    "F MPID attribution bytes",
+    "C printable Y and N",
+    "kItchMaxPrice accepted on A/C/U",
+    "price above maximum rejected on A/C/U",
+    "truncated buffer and length mismatch",
+    "unknown type P",
+    "invalid add side and invalid C printable",
+    "null pointer and empty buffer",
+    "rejections publish no message variant"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T004.json",
+    "present": false,
+    "note": "Implementer result file not present at verification time; decoder sources exercised directly."
+  },
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "Hand-built vectors only; no MoldUDP64 framing or cross-message replay.",
+    "Each message type exercised with one primary field pattern plus rejection matrix on A.",
+    "same-model-family verifier; adversarial Grok review not performed here."
+  ],
+  "unresolved_issues": []
+}

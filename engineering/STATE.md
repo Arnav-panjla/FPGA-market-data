@@ -1,20 +1,20 @@
 # P01 state
 
-Updated 2026-12-15 after shared environment audit. No design data has been produced.
+Updated 2026-12-15 after P01-T003 and independent re-verification.
 
 | | |
 |---|---|
-| Status | Not started |
-| Milestone | Pre-M0 |
-| Last verified baseline | None |
+| Status | Protocol reference and decoded-event C++ book accepted |
+| Milestone | M1 complete; M2 next |
+| Last verified baseline | P01-T001/T003 C++ model |
 | Active assignments | None |
-| Outstanding bugs | None |
-| Blockers | ITCH and MoldUDP64 primary sources are not in the tree. Vivado, Verilator, and Cocotb are absent. |
-| Verified metrics | None |
+| Outstanding bugs | None known in decoded-event scope |
+| Blockers | Vivado absent for synthesis. No parser or RTL exists yet. |
+| Verified metrics | Implementer: 17 scenarios/39,962 assertions. Independent: 9 scenarios/20,108 assertions. Zero failures under ASan/UBSan. |
 
 ## Next action
 
-Obtain or cite primary MoldUDP64 and TotalView-ITCH specifications, then finish M0 interface and message-subset decisions. GCC permits the independent C++ reference model after M0. Do not write RTL before parser fields and unsupported-message behavior are recorded.
+Implement a binary ITCH decoder against `PROTOCOL_REFERENCE.md`, starting with deterministic byte vectors for `A/F/E/C/X/D/U`. Then add MoldUDP64 framing and sequence/gap tests. Keep parser separate from the verified book.
 
 ## Links
 
