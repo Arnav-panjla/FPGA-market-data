@@ -1,0 +1,45 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T011",
+  "verdict": "PASS",
+  "purpose": "existing software regression — run prebuilt reference test binaries only",
+  "binaries": {
+    "test_order_book": { "present_before_run": true, "rebuilt": false, "git_tracked": true },
+    "test_itch_decode": { "present_before_run": true, "rebuilt": false, "git_tracked": true },
+    "test_moldudp64": { "present_before_run": true, "rebuilt": false, "git_tracked": false }
+  },
+  "files_changed": ["engineering/results/P01-T011.json"],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "./test_order_book",
+      "exit_code": 0,
+      "stdout": "RESULT seed=20251215 scenarios=17 assertions=39962 failures=0",
+      "counts": { "seed": 20251215, "scenarios": 17, "assertions": 39962, "failures": 0 }
+    },
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "./test_itch_decode",
+      "exit_code": 0,
+      "stdout": "INDEPENDENT_ITCH scenarios=23 assertions=112 failures=0",
+      "counts": { "scenarios": 23, "assertions": 112, "failures": 0 }
+    },
+    {
+      "cwd": "01-fpga-market-data/reference",
+      "command": "./test_moldudp64",
+      "exit_code": 0,
+      "stdout": "INDEPENDENT_MOLDUDP64 scenarios=7 assertions=48 failures=0",
+      "counts": { "scenarios": 7, "assertions": 48, "failures": 0 }
+    }
+  ],
+  "aggregate": {
+    "binaries_run": 3,
+    "total_failures": 0
+  },
+  "limitations": [
+    "Executes existing binaries only; no compile step unless a binary were missing.",
+    "Does not rerun independent order-book binary test_order_book_independent.",
+    "No hardware or FPGA verification."
+  ],
+  "unresolved_issues": []
+}
