@@ -1,0 +1,90 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S07-V1",
+  "status": "completed",
+  "verdict": "PASS",
+  "claim_class": "simulation_verified",
+  "independent_verification": true,
+  "review_class": "same-model-family",
+  "random_seed": 20260421,
+  "published_sha256": {
+    "rtl/top/md_book.sv": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+    "rtl/itch/seq_track.sv": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f"
+  },
+  "implementer_evidence": "engineering/results/P01-S07-I1.json",
+  "legacy_test_update": {
+    "file": "tb/test_md_book.py",
+    "test": "test_seventeenth_order_rejected",
+    "change": "overflow datagram Mold sequence 21 → 36 (16-message datagram at 20 advances expected to 36)",
+    "assertions_preserved": [
+      "ST_NO_SLOT on seventeenth add",
+      "best quote unchanged",
+      "overflow_sticky set"
+    ]
+  },
+  "vector_corrections_prior": [
+    "test_heartbeat_no_book_pulse: heartbeat at exact expected 11",
+    "test_missing_sequence_gap_suppresses_until_exact_expected: catch-up at 11",
+    "test_out_of_order_is_duplicate_no_book: sequences 5 then 6 before replay at 6",
+    "test_session_change_suppresses_then_resync: resync at 5001"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "hash gate before rerun",
+      "stdout_summary": "487f5b99… md_book.sv; 529f1297… seq_track.sv"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "MD_BOOK_SEQ_HASH_GATE_ONLY=1 python3 -c \"import test_md_book_seq as t; t.load_and_verify_integrated_hash()\"",
+      "exit_code": 0,
+      "purpose": "integration test hash gate vs P01-S07-I1.json",
+      "stdout_summary": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "python3 -c \"from test_md_book import verify_published_sha; verify_published_sha()\"",
+      "exit_code": 0,
+      "purpose": "legacy md_book hash gate",
+      "stdout_summary": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.bookpipe clean sim RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "legacy md_book pipe-to-book (12 cases)",
+      "stdout_summary": "TESTS=12 PASS=12 FAIL=0"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.bookseq clean sim RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "packet-level seq integration (13 cases)",
+      "stdout_summary": "TESTS=13 PASS=13 FAIL=0"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.seq clean sim RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "standalone seq_track (6 cases)",
+      "stdout_summary": "TESTS=6 PASS=6 FAIL=0"
+    }
+  ],
+  "results": {
+    "md_book_legacy_suite": { "tests": 12, "pass": 12, "fail": 0 },
+    "integration_suite": { "tests": 13, "pass": 13, "fail": 0 },
+    "seq_track_suite": { "tests": 6, "pass": 6, "fail": 0 },
+    "total_cocotb": { "tests": 31, "pass": 31, "fail": 0 }
+  },
+  "failures": [],
+  "files_changed": [
+    "tb/test_md_book.py",
+    "engineering/results/P01-S07-V1.json"
+  ],
+  "unsupported_claims": [],
+  "unresolved_issues": [
+    "Principal non–same-model-family adversarial review still required for production acceptance of sequence/integration semantics."
+  ]
+}

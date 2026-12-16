@@ -1,0 +1,55 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T027",
+  "verifies_task": "P01-T026",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260421,
+  "published_sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+  "sha256_verified_at_run": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+  "simulator": "Icarus Verilog 13.0 (stable) (v13_0-dirty)",
+  "harness": "cocotb 2.1.0",
+  "files_changed": [
+    "tb/test_seq_track.py",
+    "engineering/results/P01-T027.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.seq clean && IVERILOG=/usr/bin/iverilog VVP=/usr/bin/vvp make -f Makefile.seq sim RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "stdout_summary": "TESTS=6 PASS=6 FAIL=0 SKIP=0"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "executed": 6
+  },
+  "vector_coverage_planned": [
+    "reset and first datagram arms without gap",
+    "heartbeat and end-of-session expected-sequence update",
+    "duplicate smaller sequence",
+    "gap then in-order clears gap and stale",
+    "session change then in-order clears stale",
+    "reset clears prior gap state"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T026.json",
+    "present": true,
+    "published_sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+    "smoke_checks": 72,
+    "smoke_failures": 0
+  },
+  "evidence_paths": [
+    "tb/test_seq_track.py",
+    "tb/Makefile.seq",
+    "tb/results.xml"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "unresolved_issues": [
+    "same-model-family verifier only; adversarial RTL review not performed."
+  ]
+}

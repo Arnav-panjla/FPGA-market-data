@@ -1,0 +1,339 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T028",
+  "depends_on": "P01-T024",
+  "verdict": "completed",
+  "claim_class": "simulation_cycles",
+  "units": "cycles_only",
+  "published_sha256": {
+    "dependency_json": "engineering/results/P01-T024.json",
+    "rtl_path": "rtl/top/md_book.sv",
+    "recorded": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+    "recomputed": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+    "match": true,
+    "gate": "passed"
+  },
+  "simulation": {
+    "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+    "harness": "cocotb 2.1.0 + cocotbext-axi",
+    "makefile": "tb/Makefile.latency",
+    "random_seed": 20260422,
+    "trials_per_scenario": 31,
+    "cocotb_tests": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "sim_time_ns": 172670
+  },
+  "latency_metrics": [
+    {
+      "case": "one_message",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 40,
+          "median": 40,
+          "max": 40
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 40,
+          "median": 40,
+          "max": 40
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 42,
+          "median": 42,
+          "max": 42
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 44,
+          "median": 44,
+          "max": 44
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": -4,
+          "median": -4,
+          "max": -4
+        },
+        "last_beat_to_book": {
+          "min": -3,
+          "median": -3,
+          "max": -3
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": -4,
+          "median": -4,
+          "max": -4
+        },
+        "last_beat_to_book": {
+          "min": -3,
+          "median": -3,
+          "max": -3
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30
+        },
+        "last_beat_to_itch": {
+          "min": -7,
+          "median": -7,
+          "max": -7
+        },
+        "last_beat_to_book": {
+          "min": -6,
+          "median": -6,
+          "max": -6
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31
+        },
+        "last_beat_to_itch": {
+          "min": -8,
+          "median": -8,
+          "max": -8
+        },
+        "last_beat_to_book": {
+          "min": -7,
+          "median": -7,
+          "max": -7
+        }
+      }
+    }
+  ],
+  "evidence_paths": [
+    "engineering/results/P01-T028-sim-metrics.json",
+    "engineering/results/P01-T028.json",
+    "tb/test_md_latency.py",
+    "tb/Makefile.latency",
+    "/tmp/p01_t028_verify.log"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "recompute md_book hash",
+      "stdout_summary": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.latency verify-latency",
+      "exit_code": 0,
+      "purpose": "Icarus+cocotb cycle latency matrix (PATH=/tmp/p01_cocotb_venv311/bin)",
+      "stdout_summary": "test_md_latency.test_md_book_latency_matrix PASS"
+    }
+  ],
+  "files_changed": [
+    "tb/test_md_latency.py",
+    "engineering/results/P01-T028-sim-metrics.json",
+    "engineering/results/P01-T028.json"
+  ],
+  "unresolved_issues": [
+    "Two-packet scenarios measure last beat on packet two while ITCH/book update follows packet one; last_beat_to_itch and last_beat_to_book can be negative (documented in raw metrics).",
+    "Requires cocotb in PATH (used /tmp/p01_cocotb_venv311); not synthesis or hardware latency."
+  ]
+}

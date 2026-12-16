@@ -1,0 +1,322 @@
+{
+  "task_id": "P01-T028",
+  "rtl_path": "rtl/top/md_book.sv",
+  "published_sha256": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+  "random_seed": 20260422,
+  "trials_per_case": 31,
+  "units": "cycles",
+  "scenarios": [
+    {
+      "case": "one_message",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 40,
+          "median": 40,
+          "max": 40,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 40,
+          "median": 40,
+          "max": 40,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 42,
+          "median": 42,
+          "max": 42,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 44,
+          "median": 44,
+          "max": 44,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 23,
+          "median": 23,
+          "max": 23,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 24,
+          "median": 24,
+          "max": 24,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": -4,
+          "median": -4,
+          "max": -4,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": -3,
+          "median": -3,
+          "max": -3,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": -4,
+          "median": -4,
+          "max": -4,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": -3,
+          "median": -3,
+          "max": -3,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": -7,
+          "median": -7,
+          "max": -7,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": -6,
+          "median": -6,
+          "max": -6,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": -8,
+          "median": -8,
+          "max": -8,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": -7,
+          "median": -7,
+          "max": -7,
+          "n": 31
+        }
+      }
+    }
+  ]
+}

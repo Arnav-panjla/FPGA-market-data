@@ -1,0 +1,119 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S07-I1",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "published_sha256": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+  "sha256": {
+    "path": "rtl/top/md_book.sv",
+    "algorithm": "SHA-256",
+    "digest": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b"
+  },
+  "sha256_path": "rtl/top/md_book.sv",
+  "source_paths": [
+    {
+      "path": "rtl/top/md_book.sv",
+      "sha256": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+      "role": "integration"
+    },
+    {
+      "path": "rtl/itch/seq_track.sv",
+      "sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+      "role": "unchanged verified tracker"
+    }
+  ],
+  "read_only_dependencies": [
+    {
+      "path": "rtl/itch/seq_track.sv",
+      "sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f"
+    },
+    {
+      "path": "rtl/top/md_rx_pipe.sv",
+      "sha256": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea"
+    },
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e"
+    },
+    {
+      "path": "rtl/itch/moldudp64_rx.sv",
+      "sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1"
+    },
+    {
+      "path": "rtl/itch/itch_rx.sv",
+      "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b"
+    },
+    {
+      "path": "rtl/orderbook/book_param.sv",
+      "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e"
+    }
+  ],
+  "files_changed": [
+    "rtl/top/md_book.sv",
+    "engineering/results/P01-S07-I1.json"
+  ],
+  "behavior_contract": [
+    "Sequence state updates once, on the rising clock where md_rx_pipe meta_valid is high and was low. That is the validated MoldUDP64 acceptance boundary. A held meta_valid, including a stalled beat, is one datagram.",
+    "A malformed frame or datagram never raises meta_valid and never produces an ITCH event, so it does not move seq_track and does not pulse the book.",
+    "The first accepted datagram arms the tracker and its ITCH events update the book. A later same-session datagram updates the book only when its first sequence equals the expected sequence.",
+    "A data gap sets gap and stale, does not advance expected, and its ITCH events are consumed without a book command. A later sequence that is not that exact expected value does not clear stale.",
+    "A smaller or already-consumed sequence sets duplicate, does not move expected, and does not update the book. book_current stays high when stale was already low.",
+    "Heartbeat and end of session (count 0 or 65535) are metadata only. An in-order one stores first_sequence and does not add a message count. A larger one retargets expected, sets gap and stale, and does not reconstruct the skipped messages.",
+    "Multiple ITCH messages in one datagram share one tracker update. Expected advances by the message count once.",
+    "A session-change datagram sets session_change and stale, does not update the book, and does not wipe stored orders. Stale clears when a later same-session datagram matches the armed expected sequence. That later datagram's commands are applied on top of the existing book.",
+    "book_current is !stale. Stale clears only on reset or on seq_track's exact expected-sequence accept. This integration does not recover missing messages.",
+    "The apply bit is captured on the first cycle an ITCH event is offered and held while that event is held, so a later datagram cannot change it."
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -o /tmp/p01_s07_i1_rtl.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_s07_i1_smoke.vvp /tmp/p01_s07_i1_tb.sv rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv && timeout 30 vvp /tmp/p01_s07_i1_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-S07-V1 suite",
+      "compiler_warnings": "none",
+      "stdout_summary": "P01-S07-I1 smoke checks=80 failures=0"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the integration and confirm seq_track is unchanged",
+      "stdout_summary": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b  rtl/top/md_book.sv; 529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f  rtl/itch/seq_track.sv"
+    }
+  ],
+  "smoke": {
+    "checks": 80,
+    "failures": 0,
+    "claim": "simulation verified by author smoke only"
+  },
+  "decisions": [
+    "md_book instantiates the existing seq_track as u_seq on md_rx_pipe session, first_sequence, message_count, and meta_valid. seq_track.sv was not edited. book_param stays ORDER_CAP=16 and WINDOW=16.",
+    "Added outputs book_current, stale, gap, duplicate, and session_change. book_current is !stale. The other three are the tracker flags, re-exported so a flat port read is not only stale.",
+    "A datagram is applied only when stale, gap, duplicate, and session_change are all low after that datagram's accept edge. Gap, duplicate, and session-change datagrams are consumed and do not pulse the book.",
+    "The per-event apply bit is latched on the first cycle ev_valid is high. Author smoke forced book cmd_ready low, held an in-order add, then accepted a gap datagram: the held add still committed and the gap add did not."
+  ],
+  "limitations": [
+    "Author smoke only. P01-S07-V1 has not run against this hash.",
+    "No synthesis, timing, utilization, power, or hardware result. book_current is not a measured latency and is not a claim that missed messages were reconstructed.",
+    "A session change does not clear order slots. After the following exact expected datagram, the book still holds earlier orders plus the newly applied commands.",
+    "A forward heartbeat or end of session retargets expected and leaves the skipped messages unrestored. Stale stays set until a datagram with that exact sequence arrives.",
+    "T024/T025 behavior that applied a sequence jump is superseded. A 16-message datagram at sequence 20 followed by sequence 21 is a duplicate, because expected advanced by 16, and that second datagram does not update the book."
+  ],
+  "unresolved_issues": [
+    "Prepared tb/test_md_book_seq.py uses some recovery sequences that are not seq_track's expected value. After one message at S, expected is S+1. test_missing_sequence_gap_suppresses_until_exact_expected catches up at 12 after 10; test_session_change_suppresses_then_resync resyncs at 5002 after arming 5001; test_out_of_order_is_duplicate_no_book treats sequence 7 after 5 as in order; test_heartbeat_no_book_pulse sends heartbeat 12 after data 10 and expects book_current. Those four disagree with the frozen tracker. The RTL follows seq_track."
+  ],
+  "next_action": "Independent P01-S07-V1 against published_sha256 487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b. Correct the four prepared vectors to the exact expected sequence before treating a mismatch as an integration failure."
+}

@@ -1,0 +1,1139 @@
+{
+  "task_id": "P01-S07-E1",
+  "session_task": "P01-S07-E1",
+  "rtl_path": "rtl/top/md_book.sv",
+  "published_sha256": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+  "random_seed": 20260422,
+  "trials_per_case": 31,
+  "units": "cycles",
+  "scenarios": [
+    {
+      "case": "one_message",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 20,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "one_message",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 1,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 47,
+          "median": 47,
+          "max": 49,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 31,
+          "median": 31,
+          "max": 33,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 47,
+          "median": 47,
+          "max": 50,
+          "n": 30
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 33,
+          "n": 30
+        },
+        "last_beat_to_book_commit": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 1,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 48,
+          "median": 48,
+          "max": 48,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 32,
+          "median": 32,
+          "max": 32,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 48,
+          "median": 48,
+          "max": 48,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 1,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 49,
+          "median": 49,
+          "max": 51,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 31,
+          "median": 31,
+          "max": 33,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 49,
+          "median": 49,
+          "max": 51,
+          "n": 30
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 30
+        },
+        "last_beat_to_book_commit": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_messages_one_datagram",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 1,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 52,
+          "median": 52,
+          "max": 52,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 32,
+          "median": 32,
+          "max": 32,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 52,
+          "median": 52,
+          "max": 52,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 20,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 33,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 21,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_back_to_back_packets",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 32,
+          "median": 32,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_packets_separated_schedule",
+      "schedule": "separated",
+      "target_packet_id": 1,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_packets_separated_schedule",
+      "schedule": "separated",
+      "target_packet_id": 1,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_packets_separated_schedule",
+      "schedule": "separated",
+      "target_packet_id": 1,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 33,
+          "median": 33,
+          "max": 33,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 33,
+          "median": 33,
+          "max": 35,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 20,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "two_packets_separated_schedule",
+      "schedule": "separated",
+      "target_packet_id": 1,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 34,
+          "median": 34,
+          "max": 34,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 34,
+          "median": 34,
+          "max": 34,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "longer_sequence",
+      "schedule": "overlapping",
+      "target_packet_id": 4,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 20,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "longer_sequence",
+      "schedule": "overlapping",
+      "target_packet_id": 4,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "longer_sequence",
+      "schedule": "overlapping",
+      "target_packet_id": 4,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 37,
+          "median": 37,
+          "max": 37,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 37,
+          "median": 37,
+          "max": 38,
+          "n": 30
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 19,
+          "n": 30
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "longer_sequence",
+      "schedule": "overlapping",
+      "target_packet_id": 4,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 35,
+          "median": 35,
+          "max": 35,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 36,
+          "median": 36,
+          "max": 36,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "mixed_itch_types",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 33,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 21,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "mixed_itch_types",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "mixed_itch_types",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": false,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 30,
+          "median": 30,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 18,
+          "median": 18,
+          "max": 20,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    },
+    {
+      "case": "mixed_itch_types",
+      "schedule": "overlapping",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "metrics_cycles": {
+        "first_beat_to_itch": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "last_beat_to_itch": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "first_beat_to_itch_handshake": {
+          "min": 32,
+          "median": 32,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_itch_handshake": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        }
+      }
+    }
+  ]
+}

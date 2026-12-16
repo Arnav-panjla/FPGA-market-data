@@ -1,0 +1,73 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T026",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "published_sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+  "sha256": {
+    "path": "rtl/itch/seq_track.sv",
+    "algorithm": "SHA-256",
+    "digest": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f"
+  },
+  "sha256_path": "rtl/itch/seq_track.sv",
+  "files_changed": [
+    "rtl/itch/seq_track.sv",
+    "engineering/results/P01-T026.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t026_rtl.vvp rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t026_smoke.vvp /tmp/p01_t026_tb.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "author smoke compile, not the independent P01-T027 suite",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "vvp /tmp/p01_t026_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T027 suite",
+      "stdout_summary": "P01-T026 smoke checks=72 failures=0"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the compiled source",
+      "stdout_summary": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f  rtl/itch/seq_track.sv"
+    }
+  ],
+  "smoke": {
+    "checks": 72,
+    "failures": 0
+  },
+  "decisions": [
+    "Synchronous active-low rst_n. After reset stale is 1 and gap, duplicate, and session_change are 0. The book is not current until the first metadata arms the tracker and clears stale.",
+    "meta_valid is accepted on the rising clock where it is high and was low on the previous rising clock. A held meta_valid, as moldudp64_rx presents one result, is one datagram.",
+    "The first metadata arms the session and expected sequence and is not a gap, duplicate, or session change. A data count arms expected to first_sequence + count, wrapping at 2^64. Count 0 or 65535 arms expected to first_sequence and is not a message count.",
+    "Same session and first_sequence == expected is in order. Data advances expected by the count. A heartbeat or end-of-session stores first_sequence. gap, stale, duplicate, and session_change clear on that same edge.",
+    "A larger data first_sequence sets gap and stale and does not move expected. A larger heartbeat or end-of-session stores first_sequence, sets gap and stale, and does not reconstruct the missing messages. A smaller first_sequence sets duplicate and does not move expected. Compare is unsigned and exact.",
+    "A new session adopts that session and arms expected with the first-metadata rule. That beat sets session_change and stale, clears gap and duplicate, and is not classified against the old expected sequence. session_change and stale stay set until a later same-session datagram matches the armed expected."
+  ],
+  "limitations": [
+    "Author smoke only. P01-T027 has not run against this hash.",
+    "No synthesis, timing, utilization, power, or hardware result.",
+    "The module does not request a retransmission and does not emit recovered messages.",
+    "Not connected to moldudp64_rx or the order book."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}
