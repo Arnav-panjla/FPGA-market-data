@@ -1,0 +1,53 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T012",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "files_changed": [
+    "rtl/orderbook/book_core.sv",
+    "engineering/results/P01-T012.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t012_book.vvp rtl/orderbook/book_core.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t012_smoke.vvp /tmp/p01_t012_tb.sv rtl/orderbook/book_core.sv && vvp /tmp/p01_t012_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T013 suite",
+      "stdout_summary": "P01-T012 smoke checks=864 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 864,
+    "failures": 0
+  },
+  "decisions": [
+    "Proof size is fixed: 2 slots, bins at prices 0 and 1 (PRICE_MIN=0). One command is accepted per cycle while rst_n is high.",
+    "Stored fields are reference, ASCII side, remaining shares, and price. No stock and no MPID. Add uses the lowest free slot. Replace keeps the original side, then uses the lowest free slot.",
+    "cmd_op is 0 add, 1 execute, 2 execute-with-price, 3 cancel, 4 delete, 5 replace. rsp_status uses the C++ enum ordinals 0 through 6 and 8. Code 7 is unused. Code 9 is a resting price outside {0,1} at or below 2000000000. Code 10 is a third live order. Code 11 is a uint64 level wrap. Code 15 is a bad opcode.",
+    "In-window check order matches reference/order_book.hpp. The first failing check does not modify the arrays. Execute-with-price does not change the resting price. An execution price is not a bin: only the maximum check applies, and it does not set overflow_sticky.",
+    "A resting price outside {0,1}, including a price above 2000000000, a third live order, or a level sum that does not fit in 64 bits sets overflow_sticky until synchronous reset. Later commands are still accepted. The book, sticky flag, and rsp_* update on the accepting posedge and rsp_* holds until the next accepted command.",
+    "Levels are uint64 totals. Best bid is the highest nonzero bid bin. Best ask is the lowest nonzero ask bin. Synchronous active-low rst_n clears slots, levels, sticky, and rsp_* on posedge clk."
+  ],
+  "limitations": [
+    "Implementer smoke only. P01-T013 has not run against this file.",
+    "No synthesis, timing, utilization, or power result. The one-cycle schedule is not a measured latency.",
+    "Two 32-bit orders cannot reach a uint64 wrap. The smoke forced bid0 to 2^64-1, observed status 11 with no new slot, then reset.",
+    "Single instrument. Empty-stock and MPID are not inputs."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}

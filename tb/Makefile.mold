@@ -1,0 +1,23 @@
+# P01-T015 — moldudp64_rx independent verification (Icarus + Cocotb)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= moldudp64_rx
+COCOTB_TEST_MODULES ?= test_moldudp_rx
+
+VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/moldudp64_rx
+
+COMPILE_ARGS    += -g2012 -Wall
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: verify-mold
+verify-mold:
+	$(MAKE) -f Makefile.mold clean
+	$(MAKE) -f Makefile.mold sim

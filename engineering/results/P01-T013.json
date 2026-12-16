@@ -1,0 +1,69 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T013",
+  "verifies_task": "P01-T012",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20251216,
+  "poll": {
+    "max_minutes": 30,
+    "sources_found_at_minute": 9.5,
+    "iteration": 19,
+    "interval_seconds": 30,
+    "paths": ["rtl/orderbook/book_core.sv"]
+  },
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0",
+  "files_changed": [
+    "tb/test_book_core.py",
+    "tb/Makefile.book",
+    "engineering/results/P01-T013.json",
+    "engineering/reviews/P01-T012.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.book sim RANDOM_SEED=20251216",
+      "exit_code": 0,
+      "purpose": "independent book_core cocotb vectors",
+      "stdout_summary": "TESTS=10 PASS=10 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "vector_coverage": [
+    "active-low synchronous reset clears book and rsp",
+    "both sides lifecycle add execute cancel execute-with-price delete",
+    "partial execute",
+    "execute-with-price resting price unchanged",
+    "cancel delete replace",
+    "duplicate reference rejected without mutation",
+    "third live order rejected with sticky and unchanged slots/levels",
+    "resting price 2 rejected with sticky and unchanged book",
+    "best bid highest nonzero bin and best ask lowest nonzero bin",
+    "120-step random in-window sequence vs Python C++-rules oracle"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T012.json",
+    "present": false,
+    "note": "RTL polled and exercised directly; implementer result file absent at verification time."
+  },
+  "evidence_paths": [
+    "tb/test_book_core.py",
+    "tb/sim_build/book_core/results.xml",
+    "rtl/orderbook/book_core.sv"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "In-window oracle is Python reimplementation of order_book.hpp, not the compiled C++ binary.",
+    "uint64 level-wrap overflow (status 11) not stressed; third-order and price-2 sticky cases covered.",
+    "Opcode/side-invalid and kMaxPrice boundary not exhaustively scored.",
+    "same-model-family verifier; adversarial Grok review not performed here."
+  ],
+  "unresolved_issues": []
+}
