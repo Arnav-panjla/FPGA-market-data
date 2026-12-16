@@ -1,0 +1,77 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T009",
+  "verifies_task": "P01-T008",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260416,
+  "poll": {
+    "max_minutes": 30,
+    "sources_found_at_minute": 13.0,
+    "iteration": 26,
+    "interval_seconds": 30,
+    "paths": ["rtl/network/eth_ipv4_udp_rx.sv"]
+  },
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0, cocotbext-axi",
+  "files_changed": [
+    "tb/test_eth_ipv4_udp.py",
+    "tb/Makefile.net",
+    "engineering/results/P01-T009.json",
+    "engineering/reviews/P01-T008.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.net sim RANDOM_SEED=20260416",
+      "exit_code": 0,
+      "purpose": "independent eth_ipv4_udp_rx cocotb vectors",
+      "stdout_summary": "TESTS=19 PASS=19 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0
+  },
+  "vector_coverage": [
+    "valid UDP payload",
+    "heartbeat-sized 20-byte MoldUDP64 header payload",
+    "two valid frames back-to-back",
+    "bad Ethernet ethertype",
+    "IPv4 total length mismatch",
+    "UDP length mismatch",
+    "truncated frame",
+    "IPv4 MF fragment",
+    "nonzero IPv4 fragment offset",
+    "IHL other than 5",
+    "VLAN ethertype 0x8100",
+    "bad IPv4 header checksum",
+    "UDP checksum zero accepted",
+    "bad nonzero UDP checksum",
+    "good nonzero UDP checksum",
+    "tuser frame error",
+    "extra trailing bytes vs length fields",
+    "random input backpressure",
+    "output beat stable while m_tready low"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T008.json",
+    "present": false,
+    "note": "RTL polled and exercised directly; implementer result file absent."
+  },
+  "evidence_paths": [
+    "tb/test_eth_ipv4_udp.py",
+    "tb/sim_build/eth_ipv4_udp/results.xml"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "Packets built only from P01-T008 contract; no software MoldUDP64/ITCH coupling.",
+    "Rejected-packet cases use 300-cycle post-frame drain, not infinite soak.",
+    "Zero-byte UDP payload not asserted (dec_len==0 path not scored).",
+    "same-model-family verifier; adversarial Grok review not performed here."
+  ],
+  "unresolved_issues": []
+}

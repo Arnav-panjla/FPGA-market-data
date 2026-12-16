@@ -1,0 +1,23 @@
+# P01-T009 — eth_ipv4_udp_rx independent verification (Icarus + Cocotb)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= eth_ipv4_udp_rx
+COCOTB_TEST_MODULES ?= test_eth_ipv4_udp
+
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/eth_ipv4_udp
+
+COMPILE_ARGS    += -g2012 -Wall
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: verify-net
+verify-net:
+	$(MAKE) -f Makefile.net clean
+	$(MAKE) -f Makefile.net sim

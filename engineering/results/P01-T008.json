@@ -1,0 +1,54 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T008",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "files_changed": [
+    "rtl/network/eth_ipv4_udp_rx.sv",
+    "engineering/results/P01-T008.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t008_rtl.vvp rtl/network/eth_ipv4_udp_rx.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "python3 /tmp/p01_t008_smoke.py",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T009 suite",
+      "stdout_summary": "P01-T008 smoke checks=38 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 38,
+    "failures": 0
+  },
+  "decisions": [
+    "Byte 0 of beat 0 is tdata[7:0] and tkeep[0]. The stream starts at the destination MAC. Preamble, SFD, and FCS are not data beats.",
+    "The frame is stored and checked at tlast. A reject, including a late tuser or a bad trailing checksum, emits no payload beat.",
+    "Lengths match only when the byte count equals 14 plus the IPv4 total length and that total length equals 20 plus the UDP length. Ethernet padding is a mismatch.",
+    "UDP checksum 0 is skipped. A nonzero checksum covers the IPv4 pseudo-header and the UDP datagram, with an odd final byte padded by 0x00.",
+    "s_tready is low while the frame is checked and while the payload is emitted. Payload tdata, tkeep, tlast, and tvalid hold while m_tready is low.",
+    "Frames longer than MAX_FRAME_BYTES (4096), illegal tkeep, VLAN 0x8100, IHL other than 5, fragments, and tuser on any accepted beat are consumed through tlast and dropped.",
+    "MoldUDP64 and ITCH are not parsed. The output is the UDP payload only."
+  ],
+  "limitations": [
+    "Implementer smoke only. P01-T009 has not run against this file.",
+    "No synthesis, timing, utilization, or power result.",
+    "MAX_FRAME_BYTES is 4096. A longer frame is rejected.",
+    "An empty accepted UDP payload produces no output beat."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}
