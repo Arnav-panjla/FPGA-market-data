@@ -1,0 +1,71 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T015",
+  "verifies_task": "P01-T014",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260418,
+  "published_sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+  "sha256_verified_at_run": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+  "poll": {
+    "max_minutes": 30,
+    "rtl_found_at_minute": 12.0,
+    "json_found_at_minute": 16.0,
+    "interval_seconds": 30,
+    "paths": [
+      "rtl/itch/moldudp64_rx.sv",
+      "engineering/results/P01-T014.json"
+    ]
+  },
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0, cocotbext-axi",
+  "files_changed": [
+    "tb/test_moldudp_rx.py",
+    "tb/Makefile.mold",
+    "engineering/results/P01-T015.json",
+    "engineering/reviews/P01-T014.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "source ../../.venv/bin/activate && make -f Makefile.mold sim RANDOM_SEED=20260418",
+      "exit_code": 0,
+      "purpose": "independent moldudp64_rx cocotb vectors",
+      "stdout_summary": "TESTS=8 PASS=8 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "vector_coverage": [
+    "heartbeat 20-byte datagram, metadata only",
+    "end-of-session count 65535, metadata only",
+    "two message blocks with Add-A and Delete-D payloads",
+    "short header under 20 bytes",
+    "truncated block length field",
+    "trailing byte after valid block and after heartbeat",
+    "random input backpressure on s axis",
+    "m axis beat stable while m_tready low"
+  ],
+  "oracle_note": "Expected block payloads follow C++ ParseStatus::Ok blocks vector (all blocks), not accepted_messages ITCH filter, per moldudp64_rx.sv header.",
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T014.json",
+    "present": true,
+    "published_sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1"
+  },
+  "evidence_paths": [
+    "tb/test_moldudp_rx.py",
+    "tb/sim_build/moldudp64_rx/results.xml"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "same-model-family verifier; adversarial Grok review not performed here.",
+    "No multi-beat illegal tkeep matrix, zero-length block, or msg_sequence wrap spot checks.",
+    "Rejected datagrams do not assert header visibility (RTL also omits status codes)."
+  ],
+  "unresolved_issues": []
+}

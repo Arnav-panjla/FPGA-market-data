@@ -1,0 +1,67 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T014",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "published_sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+  "sha256": {
+    "path": "rtl/itch/moldudp64_rx.sv",
+    "algorithm": "SHA-256",
+    "digest": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1"
+  },
+  "files_changed": [
+    "rtl/itch/moldudp64_rx.sv",
+    "engineering/results/P01-T014.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t014_rtl.vvp rtl/itch/moldudp64_rx.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/itch/moldudp64_rx.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the compiled source",
+      "stdout_summary": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1  rtl/itch/moldudp64_rx.sv"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t014_smoke.vvp /tmp/p01_t014_tb.sv rtl/itch/moldudp64_rx.sv && timeout 60 vvp /tmp/p01_t014_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T015 suite",
+      "stdout_summary": "P01-T014 smoke checks=14624 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 14624,
+    "failures": 0
+  },
+  "decisions": [
+    "The UDP payload is stored through s_tlast and checked before any result. Byte 0 is tdata[7:0] and tkeep[0]. session[7:0] is header byte 0. Sequence and count are big-endian numbers.",
+    "Heartbeat (count 0) and end of session (count 65535) raise meta_valid with m_tvalid low, and only when the payload is exactly 20 bytes. Count 65535 is not a block count. One m_tready handshake retires that result.",
+    "A framing-OK data datagram emits one beat group per message block, with m_tlast on the last beat of that block. The first beat is valid in the same cycle as meta_valid. msg_sequence is first_sequence plus the block index and wraps at 2^64.",
+    "ITCH semantic checks are not applied. A payload itch::decode_message would reject is still emitted. That matches the C++ blocks vector on ParseStatus::Ok, not the post-decode accepted_messages count. A zero-length block is one beat with tkeep 0 and tlast 1.",
+    "A short header, truncated block, or trailing byte publishes no meta_valid and no ITCH beat. The same is true for illegal tkeep and for a datagram longer than MAX_DATAGRAM_BYTES (4096). While meta_valid is high and m_tready is low, the metadata and the current beat hold. s_tready is high only while a datagram is being accepted. Synchronous active-low rst_n.",
+    "Cross-datagram session compare and sequence-gap tracking are out of scope, as in reference/moldudp64.hpp."
+  ],
+  "limitations": [
+    "Implementer smoke only. P01-T015 has not run against this hash.",
+    "No synthesis, timing, utilization, or power result.",
+    "A rejected datagram does not publish a status code or the header fields.",
+    "MAX_DATAGRAM_BYTES is 4096. A longer datagram is consumed and dropped.",
+    "Zero-length MoldUDP blocks are emitted as a tkeep=0, tlast=1 beat."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}
