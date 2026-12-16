@@ -1,0 +1,55 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T016",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+  "sha256_path": "rtl/itch/itch_rx.sv",
+  "files_changed": [
+    "rtl/itch/itch_rx.sv",
+    "engineering/results/P01-T016.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t016_rtl.vvp rtl/itch/itch_rx.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t016_smoke.vvp /tmp/p01_t016_tb.sv rtl/itch/itch_rx.sv && vvp /tmp/p01_t016_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T017 suite",
+      "stdout_summary": "P01-T016 smoke checks=657 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 657,
+    "failures": 0
+  },
+  "decisions": [
+    "One ITCH payload ends at in_last. Byte 0 of a beat is in_data[7:0] and in_keep[0], matching eth_ipv4_udp_rx. There is no MoldUDP64 length prefix.",
+    "Documented lengths are A 36, F 40, E 31, C 36, X 23, D 19, and U 35. Multi-byte integers are big-endian.",
+    "The event is out_valid plus out_type, out_side, out_shares, out_price, out_reference, out_new_reference, and out_printable. Absent fields read as 0. A and F keep ASCII side. C maps Y to 1 and N to 0. U uses out_reference as the original reference and out_new_reference as the new one.",
+    "Stock, attribution, match number, locate, tracking, and timestamp are not ports.",
+    "out_valid stays low, and every event field reads as 0, for a short message, an overlong message, an unknown type, an A/F side other than B or S, a C printable other than Y or N, an A/F/C/U price above 2000000000, or an illegal in_keep. Price 2000000000 and zero shares are accepted.",
+    "in_last is checked on the following rising edge. A kept event is then held, with in_ready low, until out_valid && out_ready. That schedule is not a measured latency."
+  ],
+  "limitations": [
+    "Implementer smoke only. P01-T017 has not run against this hash.",
+    "No synthesis, timing, utilization, or power result.",
+    "Rejects are not distinguished. Every reject is out_valid low.",
+    "MoldUDP64 framing is outside this module."
+  ],
+  "unresolved_issues": [],
+  "next_action": "P01-T017 tests rtl/itch/itch_rx.sv at SHA-256 31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b."
+}

@@ -1,0 +1,45 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T019",
+  "verifies_task": "P01-T008",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260416,
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0, cocotbext-axi",
+  "files_changed": [
+    "tb/test_eth_ipv4_udp.py",
+    "engineering/results/P01-T019.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.net sim RANDOM_SEED=20260416",
+      "exit_code": 0,
+      "purpose": "parser corner vectors plus full regression",
+      "stdout_summary": "TESTS=22 PASS=22 FAIL=0 SKIP=0"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "new_in_t019": 3
+  },
+  "vector_coverage_added": [
+    "zero-length UDP payload accepted",
+    "odd-length UDP payload with computed nonzero UDP checksum",
+    "IPv4 total length equals frame size but ipl != 20 + UDP length (reject)"
+  ],
+  "evidence_paths": [
+    "tb/test_eth_ipv4_udp.py",
+    "tb/results.xml"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "same-model-family verifier; adversarial Grok review not performed here.",
+    "cocotb-config requires repo .venv on PATH in this environment."
+  ],
+  "unresolved_issues": []
+}

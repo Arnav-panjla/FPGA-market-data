@@ -1,0 +1,74 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T017",
+  "verifies_task": "P01-T016",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260418,
+  "published_sha256": {
+    "path": "rtl/itch/itch_rx.sv",
+    "recorded": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+    "recomputed": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+    "match": true
+  },
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0; event oracle built from reference/itch_decode.cpp",
+  "files_changed": [
+    "tb/test_itch_rx.py",
+    "tb/Makefile.itch",
+    "engineering/results/P01-T017.json",
+    "engineering/reviews/P01-T016.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/itch/itch_rx.sv",
+      "exit_code": 0,
+      "purpose": "recompute published RTL hash",
+      "stdout_summary": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=../../.venv/bin:$PATH make -f Makefile.itch sim RANDOM_SEED=20260418",
+      "exit_code": 0,
+      "purpose": "independent itch_rx cocotb vectors",
+      "stdout_summary": "TESTS=6 PASS=6 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0
+  },
+  "vector_coverage_executed": [
+    "SHA-256 gate on rtl/itch/itch_rx.sv before simulation",
+    "all seven types A F E C X D U with golden vectors; B and S on A and F",
+    "truncated, overlong, unknown type, bad side, bad printable, price above max",
+    "illegal last-beat in_keep prefix",
+    "out_ready stall holds event fields; in_ready low while held",
+    "24-message seeded random mix of accepts and rejects vs itch_decode.cpp oracle"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T016.json",
+    "present": true,
+    "published_sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+    "implementer_smoke": { "checks": 657, "failures": 0 }
+  },
+  "evidence_paths": [
+    "tb/test_itch_rx.py",
+    "tb/Makefile.itch",
+    "tb/results.xml",
+    "engineering/results/P01-T017.json",
+    "engineering/reviews/P01-T016.md"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "same-model-family verifier; adversarial Grok review not performed",
+    "No synthesis, timing, or hardware validation",
+    "Reject causes are not distinguished on RTL outputs (all out_valid low)",
+    "Stock, timestamp, and other non-port fields not compared"
+  ],
+  "unresolved_issues": []
+}

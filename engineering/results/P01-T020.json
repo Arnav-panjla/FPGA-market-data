@@ -1,0 +1,71 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T020",
+  "status": "completed",
+  "claim_class": "simulation_verified",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "source": "rtl/orderbook/book_param.sv",
+  "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "files_changed": [
+    "rtl/orderbook/book_param.sv",
+    "engineering/results/P01-T020.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s book_param -o /tmp/p01_t020_default.vvp rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "default ORDER_CAP=16 WINDOW=16 elaboration",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s book_param -Pbook_param.ORDER_CAP=2 -Pbook_param.WINDOW=2 -o /tmp/p01_t020_2x2.vvp rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "proof elaboration ORDER_CAP=2 WINDOW=2",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t020_smoke.vvp /tmp/p01_t020_smoke.sv rtl/orderbook/book_param.sv rtl/orderbook/book_core.sv && vvp /tmp/p01_t020_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke: explicit 2-by-2 lockstep versus book_core, plus default 16-by-16 overflow checks. Not the independent P01-T021 suite.",
+      "stdout_summary": "P01-T020 smoke checks=14862 failures=0",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "publish source hash after both compiles passed",
+      "stdout_summary": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e  rtl/orderbook/book_param.sv"
+    }
+  ],
+  "smoke": {
+    "checks": 14862,
+    "failures": 0,
+    "proof_instantiation": "book_param #(.ORDER_CAP(2), .WINDOW(2))",
+    "default_instantiation": "book_param",
+    "random_commands_versus_book_core": 400,
+    "random_generator": "xorshift seed 20251216"
+  },
+  "decisions": [
+    "ORDER_CAP and WINDOW default to 16. PRICE_MIN is the localparam 0. The level index is price - PRICE_MIN, so bins are prices 0 through WINDOW-1.",
+    "ORDER_CAP=2 and WINDOW=2 follow book_core: one command per cycle while rst_n is high, same check order, same status codes, and the same sticky rules. Packed element 0 is in the least significant bits and lines up with book_core slot0/bid0/ask0.",
+    "A resting price outside the window, a resting price above 2000000000, no free slot (the third live order when ORDER_CAP is 2), or a uint64 level sum that would wrap leaves the slot and level arrays unchanged and sets overflow_sticky until synchronous reset. Later commands are still accepted. An execution price is not a bin and does not set sticky.",
+    "Orders are scanned linearly and stored in registers with a same-cycle lookup. There is no hash table. The one-cycle schedule is not a measured latency. Add uses the lowest free slot. Replace keeps the original side, then uses the lowest free slot after treating the original slot as free."
+  ],
+  "limitations": [
+    "Author smoke only. P01-T021 has not run against this hash.",
+    "No synthesis, timing, utilization, or power result.",
+    "Two 32-bit adds from a zero level cannot wrap uint64. The smoke forced the level to 2^64-1, observed status 11 with storage unchanged, then reset.",
+    "Single instrument. Empty-stock and MPID are not inputs. Status 7 is unused. PRICE_MIN is fixed at 0."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}

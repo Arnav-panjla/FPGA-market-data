@@ -1,0 +1,42 @@
+# P01-T021 — book_param independent verification (Icarus + Cocotb)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= book_param
+COCOTB_TEST_MODULES ?= test_book_param
+
+ORDER_CAP       ?= 16
+WINDOW          ?= $(ORDER_CAP)
+RANDOM_SEED     ?= 20251216
+
+RTL             := $(abspath ../rtl/orderbook/book_param.sv)
+P01_T020_JSON   := $(abspath ../engineering/results/P01-T020.json)
+
+VERILOG_SOURCES += $(RTL)
+
+COMPILE_ARGS    += -g2012 -Wall
+COMPILE_ARGS    += -P$(TOPLEVEL).ORDER_CAP=$(ORDER_CAP)
+COMPILE_ARGS    += -P$(TOPLEVEL).WINDOW=$(WINDOW)
+
+export ORDER_CAP WINDOW RANDOM_SEED
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/book_param_$(ORDER_CAP)x$(WINDOW)
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: check-published-sha
+check-published-sha:
+	@test -f $(RTL) || (echo "missing $(RTL)" >&2; exit 2)
+	@test -f $(P01_T020_JSON) || (echo "missing $(P01_T020_JSON); wait for P01-T020 publish" >&2; exit 2)
+	@python3 -c "import hashlib,json,sys; p='$(RTL)'; j=json.load(open('$(P01_T020_JSON)')); h=hashlib.sha256(open(p,'rb').read()).hexdigest(); want=j.get('sha256') or j.get('book_param_sha256'); sys.exit(0 if want and h==want else (print(f'sha mismatch: got {h} want {want}',file=sys.stderr) or 1))"
+
+.PHONY: verify-bookparam
+verify-bookparam: check-published-sha
+	$(MAKE) -f Makefile.bookparam clean ORDER_CAP=2 WINDOW=2 SIM_BUILD=sim_build/book_param_2x2
+	$(MAKE) -f Makefile.bookparam sim ORDER_CAP=2 WINDOW=2 SIM_BUILD=sim_build/book_param_2x2 RANDOM_SEED=$(RANDOM_SEED)
+	$(MAKE) -f Makefile.bookparam clean ORDER_CAP=16 WINDOW=16 SIM_BUILD=sim_build/book_param_16x16
+	$(MAKE) -f Makefile.bookparam sim ORDER_CAP=16 WINDOW=16 SIM_BUILD=sim_build/book_param_16x16 RANDOM_SEED=$(RANDOM_SEED)
