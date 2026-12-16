@@ -1,0 +1,84 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T024",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "sha256": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+  "sha256_path": "rtl/top/md_book.sv",
+  "published_sha256": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+  "read_only_dependencies": [
+    {
+      "path": "rtl/top/md_rx_pipe.sv",
+      "sha256": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea"
+    },
+    {
+      "path": "rtl/orderbook/book_param.sv",
+      "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e"
+    },
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e"
+    },
+    {
+      "path": "rtl/itch/moldudp64_rx.sv",
+      "sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1"
+    },
+    {
+      "path": "rtl/itch/itch_rx.sv",
+      "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b"
+    }
+  ],
+  "files_changed": [
+    "rtl/top/md_book.sv",
+    "engineering/results/P01-T024.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -o /tmp/p01_t024_rtl.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none",
+      "stderr_bytes": 0
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "python3 /tmp/gen_p01_t024_tb.py && iverilog -g2012 -Wall -o /tmp/p01_t024_smoke.vvp /tmp/p01_t024_tb.sv rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/orderbook/book_param.sv && timeout 30 vvp /tmp/p01_t024_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T025 suite",
+      "stdout_summary": "P01-T024 smoke checks=72 failures=0",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the compiled source",
+      "stdout_summary": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7  rtl/top/md_book.sv"
+    }
+  ],
+  "smoke": {
+    "checks": 72,
+    "failures": 0
+  },
+  "decisions": [
+    "md_book instantiates md_rx_pipe and book_param #(.ORDER_CAP(16), .WINDOW(16)). best_bid_* and best_ask_* are the book outputs. rsp_valid, rsp_status, and overflow_sticky are the book command result.",
+    "ITCH type bytes map to cmd_op on the same cycle as the pipe event: A and F add 0, E execute 1, C execute-with-price 2, X cancel 3, D delete 4, U replace 5. cmd_valid is the event qualified by that map. Any other type has cmd_valid low and out_ready high, so it is consumed and does not pulse the book.",
+    "A mapped event is held by tying the pipe out_ready low while cmd_valid is high and book cmd_ready is low. One event is retired per cycle. There is no second command path and no gap recovery.",
+    "A frame, datagram, or block the pipe rejects leaves out_valid low, so cmd_valid stays low. An in-window book reject, such as an unknown order or a 17th order, still pulses the book and leaves storage unchanged."
+  ],
+  "limitations": [
+    "Author smoke only. P01-T025 has not run against this hash.",
+    "No synthesis, timing, utilization, or power result. The same-cycle handshake is not a measured latency.",
+    "book_param cmd_ready is rst_n, and itch_rx does not present a type outside A/F/E/C/X/D/U. The hold and the unmapped consume path were checked by forcing cmd_ready and out_type in the author smoke. Packet stimuli covered the mapped opcodes, a bad checksum, a bad side, a truncated datagram, heartbeat, end of session, an out-of-window add, an unknown order, two messages, a sequence jump from 10 to 80, and a 17th order.",
+    "Price bins are 0 through 15. Slot arrays and the other rsp fields are not ports of md_book. No session compare and no gap recovery."
+  ],
+  "unresolved_issues": [],
+  "next_action": "P01-T025 tests rtl/top/md_book.sv at SHA-256 65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7."
+}

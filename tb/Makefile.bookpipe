@@ -1,0 +1,32 @@
+# P01-T025 — md_book pipe-to-book independent verification (Icarus + Cocotb)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= md_book
+COCOTB_TEST_MODULES ?= test_md_book
+
+RANDOM_SEED     ?= 20260421
+export RANDOM_SEED
+
+VERILOG_SOURCES += $(abspath ../rtl/top/md_book.sv)
+VERILOG_SOURCES += $(abspath ../rtl/top/md_rx_pipe.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/itch_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/seq_track.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/md_book
+
+COMPILE_ARGS    += -g2012 -Wall
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: verify-bookpipe
+verify-bookpipe:
+	$(MAKE) -f Makefile.bookpipe clean
+	$(MAKE) -f Makefile.bookpipe sim RANDOM_SEED=$(RANDOM_SEED)

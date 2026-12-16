@@ -1,0 +1,84 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T023",
+  "verifies_task": "P01-T022",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260419,
+  "published_sha256": {
+    "path": "rtl/top/md_rx_pipe.sv",
+    "recorded": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea",
+    "recomputed": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea",
+    "match": true,
+    "gate": "passed"
+  },
+  "simulator": "Icarus Verilog 13.0 (stable), /usr/bin",
+  "harness": "cocotb 2.1.0, cocotbext-axi",
+  "files_changed": [
+    "tb/test_md_rx_pipe.py",
+    "tb/Makefile.pipe",
+    "engineering/results/P01-T023.json",
+    "engineering/reviews/P01-T022.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_rx_pipe.sv",
+      "exit_code": 0,
+      "purpose": "hash gate",
+      "stdout_summary": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "source ../../.venv/bin/activate && ICARUS_BIN_DIR=/usr/bin make -f Makefile.pipe sim RANDOM_SEED=20260419",
+      "exit_code": 0,
+      "purpose": "independent md_rx_pipe cocotb (ICARUS_BIN_DIR avoids oss-cad vvp PYTHONHOME conflict with cocotb 3.13)",
+      "stdout_summary": "TESTS=4 PASS=4 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "required_cases": 3
+  },
+  "vector_coverage": [
+    {
+      "case": "valid UDP + one MoldUDP64 Add Order",
+      "test": "test_valid_udp_one_add_order",
+      "result": "PASS",
+      "evidence": "out_valid once; type A, side B, shares 100, price 42000000, ref 0x1000000000000001"
+    },
+    {
+      "case": "bad IPv4 checksum",
+      "test": "test_bad_ipv4_checksum_no_itch",
+      "result": "PASS",
+      "evidence": "no out_valid within 600 cycles after frame"
+    },
+    {
+      "case": "truncated MoldUDP64 block",
+      "test": "test_truncated_mold_no_itch",
+      "result": "PASS",
+      "evidence": "no out_valid within 600 cycles after frame"
+    }
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T022.json",
+    "present": true,
+    "sha256_match": true
+  },
+  "evidence_paths": [
+    "tb/test_md_rx_pipe.py",
+    "tb/Makefile.pipe",
+    "tb/results.xml",
+    "engineering/results/P01-T023.json",
+    "engineering/results/P01-T022.json"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "unresolved_issues": [
+    "Independent review is same-model-family only; adversarial Grok review not performed here.",
+    "No synthesis, timing, or hardware evidence."
+  ]
+}

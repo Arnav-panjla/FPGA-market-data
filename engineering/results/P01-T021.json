@@ -1,0 +1,66 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T021",
+  "verifies_task": "P01-T020",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20251216,
+  "published_sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+  "sha_match_at_run": true,
+  "poll": {
+    "paths": ["rtl/orderbook/book_param.sv", "engineering/results/P01-T020.json"],
+    "interval_seconds": 10,
+    "note": "RTL appeared ~6 min; P01-T020.json ~3 min later"
+  },
+  "simulator": "Icarus Verilog 13.0 (stable)",
+  "harness": "cocotb 2.1.0",
+  "files_changed": [
+    "tb/test_book_param.py",
+    "tb/Makefile.bookparam",
+    "engineering/results/P01-T021.json",
+    "engineering/reviews/P01-T020.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "source ../../.venv/bin/activate && make -f Makefile.bookparam verify-bookparam RANDOM_SEED=20251216",
+      "exit_code": 0,
+      "purpose": "hash gate plus 2x2 and 16x16 cocotb suites",
+      "stdout_summary": "2x2 TESTS=5 PASS=5 FAIL=0; 16x16 TESTS=5 PASS=5 FAIL=0",
+      "compile_args": "-g2012 -Wall -Pbook_param.ORDER_CAP=… -Pbook_param.WINDOW=…"
+    }
+  ],
+  "independent_test_count": {
+    "configs": [
+      {"order_cap": 2, "window": 2, "tests": 5, "pass": 5, "fail": 0},
+      {"order_cap": 16, "window": 16, "tests": 5, "pass": 5, "fail": 0}
+    ]
+  },
+  "vector_coverage": [
+    "2x2 third-order overflow sticky with unchanged slots and levels",
+    "16x16 in-window adds at prices 0, 8, 15 and best bid at 15",
+    "fill ORDER_CAP then reject with unchanged storage and sticky",
+    "resting price WINDOW rejected with unchanged storage and sticky",
+    "seeded random in-window add/execute sequence"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T020.json",
+    "present": true,
+    "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e"
+  },
+  "evidence_paths": [
+    "tb/test_book_param.py",
+    "tb/Makefile.bookparam",
+    "tb/sim_build/book_param_2x2/results.xml",
+    "tb/sim_build/book_param_16x16/results.xml",
+    "rtl/orderbook/book_param.sv"
+  ],
+  "failures": [],
+  "unsupported_claims": [],
+  "limitations": [
+    "Packed-array read uses LSB-first unpacking; not validated against author smoke lockstep export.",
+    "Random oracle covers add and execute only; replace/cancel/delete/level-wrap not stressed.",
+    "same-model-family verifier; adversarial Grok review not performed here."
+  ],
+  "unresolved_issues": []
+}

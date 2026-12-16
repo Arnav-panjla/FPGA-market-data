@@ -1,0 +1,77 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T022",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "sha256": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea",
+  "sha256_path": "rtl/top/md_rx_pipe.sv",
+  "published_sha256": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea",
+  "read_only_dependencies": [
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e"
+    },
+    {
+      "path": "rtl/itch/moldudp64_rx.sv",
+      "sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1"
+    },
+    {
+      "path": "rtl/itch/itch_rx.sv",
+      "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b"
+    }
+  ],
+  "files_changed": [
+    "rtl/top/md_rx_pipe.sv",
+    "engineering/results/P01-T022.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t022_rtl.vvp rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_rx_pipe.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the compiled source",
+      "stdout_summary": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea  rtl/top/md_rx_pipe.sv"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -o /tmp/p01_t022_smoke.vvp /tmp/p01_t022_tb.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv && timeout 30 vvp /tmp/p01_t022_smoke.vvp",
+      "exit_code": 0,
+      "purpose": "author smoke, not the independent P01-T023 suite",
+      "stdout_summary": "P01-T022 smoke checks=106 failures=0",
+      "compiler_warnings": "none"
+    }
+  ],
+  "smoke": {
+    "checks": 106,
+    "failures": 0
+  },
+  "decisions": [
+    "md_rx_pipe instantiates eth_ipv4_udp_rx, moldudp64_rx, and itch_rx. out_valid is the itch_rx event and is not qualified by meta_valid. meta_valid, heartbeat, and end_of_session are MoldUDP64 results, not ITCH events.",
+    "A frame eth_ipv4_udp_rx rejects emits no UDP payload, so moldudp64_rx and itch_rx stay idle and out_valid does not rise. A datagram moldudp64_rx rejects publishes no beat and no meta_valid, so out_valid does not rise. A block itch_rx rejects is consumed and leaves out_valid low.",
+    "A message beat is transferred only when itch_rx in_ready is high. Heartbeat and end of session drive m_tvalid low and are retired without waiting for itch_rx, including while an earlier event is held.",
+    "No order book. No session compare and no gap recovery. Sequence metadata is the moldudp64_rx pass-through. On the last block, meta_valid is already low while out_valid is held. A following block stays offered, and msg_sequence follows that offered beat, until out_ready retires the current event.",
+    "MAX_DATAGRAM_BYTES is max(20, MAX_FRAME_BYTES-42). The default 4096-byte frame uses a 4054-byte UDP payload buffer."
+  ],
+  "limitations": [
+    "Implementer smoke only. P01-T023 has not run against this hash.",
+    "No synthesis, timing, utilization, or power result.",
+    "No order book and no gap recovery.",
+    "MoldUDP64 metadata is not retimed onto the ITCH event.",
+    "Heartbeat and end of session are single-cycle meta pulses in this wiring."
+  ],
+  "unresolved_issues": [],
+  "next_action": "P01-T023 tests rtl/top/md_rx_pipe.sv at SHA-256 55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea."
+}

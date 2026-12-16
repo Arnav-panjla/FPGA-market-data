@@ -1,0 +1,82 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-T025",
+  "verifies_task": "P01-T024",
+  "verdict": "PASS",
+  "review_label": "same-model-family",
+  "random_seed": 20260421,
+  "published_sha256": {
+    "path": "rtl/top/md_book.sv",
+    "published": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+    "recomputed": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+    "match": true,
+    "gate": "passed"
+  },
+  "simulator": "Icarus Verilog 13.0 (stable), /usr/bin",
+  "harness": "cocotb 2.1.0, cocotbext-axi",
+  "files_changed": [
+    "tb/test_md_book.py",
+    "tb/Makefile.bookpipe",
+    "engineering/results/P01-T025.json",
+    "engineering/reviews/P01-T024.md"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "hash gate",
+      "stdout_summary": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "source ../../.venv/bin/activate && ICARUS_BIN_DIR=/usr/bin make -f Makefile.bookpipe sim RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "independent md_book pipe-to-book cocotb",
+      "stdout_summary": "TESTS=12 PASS=12 FAIL=0 SKIP=0",
+      "compile_args": "-g2012 -Wall"
+    }
+  ],
+  "independent_test_count": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "required_cases": 12
+  },
+  "required_cases_covered": [
+    "add",
+    "execute",
+    "execute-with-price",
+    "cancel",
+    "delete",
+    "replace",
+    "two ITCH messages one datagram",
+    "two Ethernet packets",
+    "bad IPv4 checksum no book change",
+    "unknown order",
+    "17th order (ORDER_CAP)",
+    "reset",
+    "best bid/ask 16-bin rule"
+  ],
+  "implementer_evidence": {
+    "path": "engineering/results/P01-T024.json",
+    "present": true,
+    "sha256_match": true,
+    "smoke_checks": 72,
+    "smoke_failures": 0
+  },
+  "evidence_paths": [
+    "engineering/results/P01-T025.json",
+    "tb/test_md_book.py",
+    "tb/Makefile.bookpipe",
+    "tb/results.xml",
+    "engineering/reviews/P01-T024.md"
+  ],
+  "failures": [],
+  "unsupported_claims": [
+    "P01-T024 synthesis, timing, and hardware claims remain unverified by this task."
+  ],
+  "unresolved_issues": [
+    "Same-model-family verifier only; principal should obtain Grok adversarial review before accepting integration assumptions."
+  ]
+}
