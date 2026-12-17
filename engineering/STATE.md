@@ -1,20 +1,20 @@
 # P01 state
 
-Updated 2026-12-16 after Wave 6 (P01-T024–T029).
+Updated 2026-12-17 after Session 13 final consolidation (**P01-S13-SYNTH64**, **P01-S13-COMPARE**; integration **P01-S12-V1B**, **LAT**).
 
 | | |
 |---|---|
-| Status | **`md_book`** top integrates `md_rx_pipe` → MoldUDP64/ITCH → **`book_param` 16×16**; independent cocotb **12/12**. **`seq_track`** implemented and verified **standalone** — **not connected to `md_book`**. Cycle latency matrix recorded (P01-T028). Ethernet/parser RTL **unchanged** (P01-T029 research notes only). |
-| Milestone | M1 extended — end-to-end book top sim-verified at 16×16; sequence tracking module exists but off the main path |
-| Last verified baseline | Wave 5 parser/pipe/book unit tests; **Wave 6:** P01-T024 **`md_book`**, P01-T025 verifier, P01-T026/T027 **`seq_track`**, P01-T028 latency |
+| Status | **`md_book`** **`94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4`**. **`md_rx_pipe`** **`47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c`**. Defaults: **`BOOK_IMPL` 0** → **`book_param`**; **`PARSER_IMPL` 0** → **`eth_ipv4_udp_rx`**. **`BOOK_IMPL` 2** and **`PARSER_IMPL` 1** selectable in integrated tops (**P01-S12-V1B** **6/6**). **`seq_track`** — **P01-S09-E1**. Ping-pong **not started**. |
+| Milestone | M1 extended — slot-memory Yosys **16/32/64** |
+| Last verified baseline | **P01-S09-E1**; **P01-S12-V1B**; **P01-S12-LAT**; **P01-S12-SYNTH16-RUN**, **SYNTH32-RUN**; **P01-S13-SYNTH64**; **P01-S13-COMPARE** |
 | Active assignments | None |
-| Outstanding bugs | Rejected-packet drain capped at 300 cycles (prior). **`seq_track` not wired.** Combinational checksum + replay stall behavior unchanged per P01-T018/T029. |
-| Blockers | Vivado absent. No synthesis/timing claims. |
-| Verified metrics | **Software (P01-T011):** order book 17 / 39,962; ITCH 23 / 112; MoldUDP64 7 / 48 — 0 failures. **RTL (prior waves):** MoldUDP64 **8/8** (`63a08b65…`); ITCH **6/6** (`31ecc266…`); RX pipe **4/4** (`55a46433…`). **Wave 6:** **`md_book.sv`** hash **`65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7`** (`65c8342e…`); **P01-T025** **12/12**, seed **20260421** (pipe→book_param 16×16). **`seq_track.sv`** hash **`529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f`** (`529f1297…`); **P01-T027** **6/6**, seed **20260421**. **P01-T028 (cycles only):** one-message no-backpressure — first beat→ITCH **30**, last beat→ITCH **18**, last beat→book **19**; two-packet scenarios may show **negative** last-beat→ITCH/book (last beat on packet 2). **P01-T029:** per-beat checksum vs two-buffer replay options documented — **no RTL**. **Not claimed:** synthesis, timing, hardware latency in nanoseconds. |
+| Outstanding bugs | Rejected-packet drain capped at 300 cycles (prior). No missing-message recovery. **P01-S12-V1** **FAIL** retained. **No new mandatory correctness open** S13. |
+| Blockers | Vivado absent. **P01-S12-SYNTH16.json** is **`gate_blocked`** only — use **SYNTH16-RUN** for 16-slot metrics. |
+| Verified metrics | **`book_slot_ram.sv`** **`04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d`**. **P01-S12-V1B:** **6/6** PASS. **P01-S12-LAT:** single-message medians **n=31** — baseline **30/18/19**, event-to-response **1**; **`BOOK_IMPL` 2** **30/18/36**, event-to-response **18**; parser delta **0**. **Slot synth:** **12430** LUT / **17** RAM32M (16); **12617** LUT / **17** RAM32M (32); **12944** LUT / **2852** FF / **125** CARRY4 / **136** RAM64X1S (64, **P01-S13-SYNTH64**). Standalone module map — **not** throughput claim. **Not claimed:** ns timing on integrated top, default change away from **0**, ping-pong. |
 
 ## Next action
 
-Integrate `seq_track` on the path into or alongside `md_book`. Principal review of T029 options before changing `eth_ipv4_udp_rx` or book commit timing.
+Selectable book and parser remain in tops; defaults stay **0** (principal decision to change). Optional: integrated-top synth — not required for S13 closure.
 
 ## Links
 

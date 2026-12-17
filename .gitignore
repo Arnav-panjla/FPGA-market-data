@@ -59,3 +59,7 @@ vivado*.jou
 # PDK checkouts and proprietary dependencies
 **/pdks/
 **/.volare/
+
+# Regenerable book profiling netlists (summary records and logs are retained)
+/engineering/results/P01-book-profile/*.coarse.json
+/engineering/results/P01-book-profile/*.netlist.json
