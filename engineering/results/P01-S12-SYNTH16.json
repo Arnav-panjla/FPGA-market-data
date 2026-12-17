@@ -1,0 +1,86 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S12-SYNTH16",
+  "session": 12,
+  "status": "gate_blocked",
+  "claim_class": "yosys_synth_xilinx_book_slot_ram_resource_count",
+  "timing_claim": false,
+  "md_book_integration": false,
+  "configuration": {
+    "module": "book_slot_ram",
+    "ORDER_CAP": 16,
+    "WINDOW": 16,
+    "xilinx_family": "xc7",
+    "flow": [
+      "read_slang",
+      "proc",
+      "opt",
+      "scratchpad -copy abc9.script.default.fast abc9.script",
+      "synth_xilinx -family xc7"
+    ],
+    "timeout_seconds": 1800,
+    "oss_cad_suite": "source ../.tools/oss-cad-suite/environment",
+    "order_cap_64_excluded": true
+  },
+  "sha256_gate": {
+    "path": "rtl/orderbook/book_slot_ram.sv",
+    "expected": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "recomputed": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "match": true
+  },
+  "resource_gate": {
+    "mem_available_kib": 3005952,
+    "mem_gate_threshold_kib": 6291456,
+    "mem_gate": "fail",
+    "reason": "MemAvailable below 6 GiB threshold; heavy Yosys job not started"
+  },
+  "eda_process_gate": {
+    "yosys_running": false,
+    "openroad_running": false,
+    "eda_gate": "pass"
+  },
+  "synthesis_executed": false,
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "grep MemAvailable /proc/meminfo | awk '{print $2}'",
+      "exit_code": 0,
+      "stdout_summary": "3005952"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "pgrep -a yosys; pgrep -a openroad",
+      "exit_code": 0,
+      "stdout_summary": "no yosys or openroad processes"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/orderbook/book_slot_ram.sv",
+      "exit_code": 0,
+      "stdout_summary": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+    }
+  ],
+  "yosys_version": null,
+  "runtime_seconds": null,
+  "groups": {
+    "lut": null,
+    "flip_flop": null,
+    "carry": null,
+    "distributed_memory": null,
+    "block_ram": null,
+    "dsp": null
+  },
+  "memory_inference": null,
+  "memory_inference_note": "true only when distributed_memory or block_ram count is greater than zero; not evaluated because synthesis did not run",
+  "files_changed": [
+    "engineering/results/P01-S12-SYNTH16.json"
+  ],
+  "rtl_edit_forbidden": true,
+  "evidence_paths": [
+    "engineering/results/P01-S12-SYNTH16.json"
+  ],
+  "errors": [],
+  "unresolved_issues": [
+    "Rerun P01-S12-SYNTH16 when MemAvailable >= 6291456 kB and no concurrent yosys/openroad heavy jobs"
+  ]
+}

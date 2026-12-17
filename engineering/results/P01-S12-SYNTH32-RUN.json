@@ -1,0 +1,144 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S12-SYNTH32",
+  "session": 12,
+  "status": "completed",
+  "claim_class": "yosys_synth_xilinx_book_slot_ram_resource_count",
+  "timing_claim": false,
+  "md_book_integration": false,
+  "configuration": {
+    "module": "book_slot_ram",
+    "ORDER_CAP": 32,
+    "WINDOW": 16,
+    "xilinx_family": "xc7",
+    "flow": [
+      "read_slang",
+      "proc",
+      "opt",
+      "write_json coarse",
+      "scratchpad -copy abc9.script.default.fast abc9.script",
+      "synth_xilinx -family xc7"
+    ],
+    "timeout_seconds": 1800,
+    "oss_cad_suite": "source ../.tools/oss-cad-suite/environment",
+    "order_cap_64_excluded": true
+  },
+  "sha256_gate": {
+    "path": "rtl/orderbook/book_slot_ram.sv",
+    "expected": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "recomputed": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "match": true
+  },
+  "resource_gate": {
+    "mem_available_kib": 9392704,
+    "mem_gate_threshold_kib": 6291456,
+    "mem_gate": "pass"
+  },
+  "eda_process_gate": {
+    "yosys_running": false,
+    "openroad_running": false,
+    "eda_gate": "pass"
+  },
+  "synthesis_executed": true,
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "grep MemAvailable /proc/meminfo",
+      "exit_code": 0,
+      "stdout_summary": "9392704"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "pgrep -a yosys; pgrep -a openroad",
+      "exit_code": 0,
+      "stdout_summary": "no yosys or openroad processes"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/orderbook/book_slot_ram.sv",
+      "exit_code": 0,
+      "stdout_summary": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "source ../.tools/oss-cad-suite/environment && timeout 1800 ../.tools/oss-cad-suite/bin/yosys -Q -T -s engineering/results/P01-book-profile/slot32_fast.ys",
+      "exit_code": 0,
+      "stdout_summary": "log at engineering/results/P01-book-profile/slot32_fast.log"
+    }
+  ],
+  "yosys_version": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "runtime_seconds": 24.883,
+  "exit_code": 0,
+  "mapping": "abc9_builtin_fast",
+  "artifact_hashes": {
+    "engineering/results/P01-book-profile/slot32_fast.ys": "e579d58bcb1d5f390ffdbfd8e1b9f2f108a8e48e6b62058da057f9db6e14564b",
+    "engineering/results/P01-book-profile/slot32_fast.coarse.json": "0f0caa691f28649653f0304565457b07469b52c55e0d0ba7d7137c80eca04eb3",
+    "engineering/results/P01-book-profile/slot32_fast.netlist.json": "60241017745fef2765ec65aff1a2ad70c9850e9c9eae24ebb5b98d1cd06620ce",
+    "engineering/results/P01-book-profile/slot32_fast.log": "6694c58165e4aef0b147435a8ab4baff522479dd4f3bf9bd8547def53ba98c87"
+  },
+  "primitive_counts": {
+    "LUT1": null,
+    "LUT2": 516,
+    "LUT3": 359,
+    "LUT4": 2774,
+    "LUT5": 4576,
+    "LUT6": 4392,
+    "FD": 2817,
+    "LD": null,
+    "CARRY": 125,
+    "RAM32": null,
+    "RAM64": null,
+    "RAM128": null,
+    "RAM256": null,
+    "RAM512": null,
+    "SRL": null,
+    "RAM32M": 17,
+    "RAMB": null,
+    "DSP": null
+  },
+  "primitive_counts_note": "Counts from top module book_slot_ram cells in slot32_fast.netlist.json; null means no cell of that exact type prefix in the mapped netlist (not coerced to zero). RAM32M is counted under distributed_memory group.",
+  "groups": {
+    "lut": 12617,
+    "flip_flop": 2817,
+    "carry": 125,
+    "distributed_memory": 17,
+    "block_ram": 0,
+    "dsp": 0,
+    "primitive_types": {
+      "CARRY4": 125,
+      "LUT2": 516,
+      "LUT6": 4392,
+      "LUT3": 359,
+      "LUT4": 2774,
+      "LUT5": 4576,
+      "MUXF7": 4,
+      "MUXF8": 2,
+      "INV": 2,
+      "BUFG": 1,
+      "FDRE": 2817,
+      "OBUF": 2349,
+      "IBUF": 207,
+      "RAM32M": 17
+    }
+  },
+  "memory_inference": true,
+  "memory_inference_note": "true because distributed_memory count 17 > 0",
+  "mapped_cell_count": 18141,
+  "files_changed": [
+    "engineering/results/P01-book-profile/slot32_fast.ys",
+    "engineering/results/P01-book-profile/slot32_fast.log",
+    "engineering/results/P01-book-profile/slot32_fast.coarse.json",
+    "engineering/results/P01-book-profile/slot32_fast.netlist.json",
+    "engineering/results/P01-S12-SYNTH32-RUN.json"
+  ],
+  "rtl_edit_forbidden": true,
+  "evidence_paths": [
+    "engineering/results/P01-book-profile/slot32_fast.ys",
+    "engineering/results/P01-book-profile/slot32_fast.log",
+    "engineering/results/P01-book-profile/slot32_fast.coarse.json",
+    "engineering/results/P01-book-profile/slot32_fast.netlist.json",
+    "engineering/results/P01-S12-SYNTH32-RUN.json"
+  ],
+  "errors": [],
+  "unresolved_issues": []
+}
