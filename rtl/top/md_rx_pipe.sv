@@ -3,9 +3,11 @@
 
 // Ethernet frame to one TotalView-ITCH event.
 //
-// Instantiates eth_ipv4_udp_rx, moldudp64_rx, and itch_rx. No order book.
-// No session compare and no gap recovery: a sequence jump does not drop a
-// structurally valid MoldUDP64 block.
+// Instantiates one Ethernet/IPv4/UDP parser, moldudp64_rx, and itch_rx.
+// PARSER_IMPL 0 selects eth_ipv4_udp_rx. PARSER_IMPL 1 selects
+// eth_ipv4_udp_rx_csum_inc. The default is 0. Any other value fails
+// elaboration. No order book. No session compare and no gap recovery:
+// a sequence jump does not drop a structurally valid MoldUDP64 block.
 //
 // s_* is the MAC stream. Byte 0 is the destination MAC, in s_tdata[7:0] and
 // s_tkeep[0]. Preamble, SFD, and FCS are not present. s_tuser is the
@@ -15,8 +17,9 @@
 // not qualified by meta_valid. meta_valid, heartbeat, and end_of_session are
 // the MoldUDP64 result. They are not ITCH events.
 //
-// eth_ipv4_udp_rx emits no payload beat for a rejected frame, so the modules
-// downstream of it stay idle and out_valid does not rise for that frame.
+// Both parser choices emit no payload beat for a rejected frame, so the
+// modules downstream stay idle and out_valid does not rise for that frame.
+// A malformed packet therefore does not present metadata or an ITCH event.
 // moldudp64_rx publishes no beat and no meta_valid for a rejected datagram,
 // so out_valid does not rise for that datagram. Heartbeat and end of session
 // drive m_tvalid low; the pipe retires them without waiting on itch_rx.
@@ -34,7 +37,8 @@
 // measured latency.
 
 module md_rx_pipe #(
-  parameter int MAX_FRAME_BYTES = 4096
+  parameter int MAX_FRAME_BYTES = 4096,
+  parameter int PARSER_IMPL = 0
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -74,7 +78,7 @@ module md_rx_pipe #(
   logic        udp_tvalid;
   logic        udp_tready;
   logic        udp_tlast;
-  // Payload m_tuser stays inside eth_ipv4_udp_rx. That module ties it to 0,
+  // Payload m_tuser stays inside the selected parser. Both tie it to 0,
   // and a frame error never becomes a UDP beat.
   logic        udp_tuser;
 
@@ -87,24 +91,50 @@ module md_rx_pipe #(
 
   assign msg_tready = itch_in_ready || !msg_tvalid;
 
-  eth_ipv4_udp_rx #(
-    .MAX_FRAME_BYTES(MAX_FRAME_BYTES)
-  ) u_eth (
-    .clk     (clk),
-    .rst_n   (rst_n),
-    .s_tdata (s_tdata),
-    .s_tkeep (s_tkeep),
-    .s_tvalid(s_tvalid),
-    .s_tready(s_tready),
-    .s_tlast (s_tlast),
-    .s_tuser (s_tuser),
-    .m_tdata (udp_tdata),
-    .m_tkeep (udp_tkeep),
-    .m_tvalid(udp_tvalid),
-    .m_tready(udp_tready),
-    .m_tlast (udp_tlast),
-    .m_tuser (udp_tuser)
-  );
+  // Same ports either way. PARSER_IMPL only chooses the module.
+  generate
+    if (PARSER_IMPL == 0) begin : g_base
+      eth_ipv4_udp_rx #(
+        .MAX_FRAME_BYTES(MAX_FRAME_BYTES)
+      ) u_eth (
+        .clk     (clk),
+        .rst_n   (rst_n),
+        .s_tdata (s_tdata),
+        .s_tkeep (s_tkeep),
+        .s_tvalid(s_tvalid),
+        .s_tready(s_tready),
+        .s_tlast (s_tlast),
+        .s_tuser (s_tuser),
+        .m_tdata (udp_tdata),
+        .m_tkeep (udp_tkeep),
+        .m_tvalid(udp_tvalid),
+        .m_tready(udp_tready),
+        .m_tlast (udp_tlast),
+        .m_tuser (udp_tuser)
+      );
+    end else if (PARSER_IMPL == 1) begin : g_inc
+      eth_ipv4_udp_rx_csum_inc #(
+        .MAX_FRAME_BYTES(MAX_FRAME_BYTES)
+      ) u_eth (
+        .clk     (clk),
+        .rst_n   (rst_n),
+        .s_tdata (s_tdata),
+        .s_tkeep (s_tkeep),
+        .s_tvalid(s_tvalid),
+        .s_tready(s_tready),
+        .s_tlast (s_tlast),
+        .s_tuser (s_tuser),
+        .m_tdata (udp_tdata),
+        .m_tkeep (udp_tkeep),
+        .m_tvalid(udp_tvalid),
+        .m_tready(udp_tready),
+        .m_tlast (udp_tlast),
+        .m_tuser (udp_tuser)
+      );
+    end else begin : g_bad
+      $error("PARSER_IMPL must be 0 (eth_ipv4_udp_rx) or 1 (eth_ipv4_udp_rx_csum_inc)");
+    end
+  endgenerate
 
   moldudp64_rx #(
     .MAX_DATAGRAM_BYTES(MAX_DATAGRAM_BYTES)
