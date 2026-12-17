@@ -1,0 +1,60 @@
+# P01-S08-V1 — md_book BOOK_IMPL=0 (book_param) vs BOOK_IMPL=1 (scatter) trace equivalence
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= md_book
+COCOTB_TEST_MODULES ?= test_md_book_diff
+
+RANDOM_SEED     ?= 20260421
+export RANDOM_SEED
+
+BOOK_IMPL       ?= 0
+export BOOK_IMPL
+
+MD_BOOK_DIFF_TRACE_FILE ?= $(SIM_BUILD)/md_book_diff_trace.json
+export MD_BOOK_DIFF_TRACE_FILE
+
+VERILOG_SOURCES += $(abspath ../rtl/top/md_book.sv)
+VERILOG_SOURCES += $(abspath ../rtl/top/md_rx_pipe.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/itch_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/seq_track.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param_scatter.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/md_book_diff_impl$(BOOK_IMPL)
+
+COMPILE_ARGS    += -g2012 -Wall -Pmd_book.BOOK_IMPL=$(BOOK_IMPL)
+
+SIM_BUILD_PARAM    = sim_build/md_book_diff_param
+SIM_BUILD_SCATTER  = sim_build/md_book_diff_scatter
+TRACE_PARAM        = $(SIM_BUILD_PARAM)/md_book_diff_trace.json
+TRACE_SCATTER      = $(SIM_BUILD_SCATTER)/md_book_diff_trace.json
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+.PHONY: hash-gate-only sim_param sim_scatter compare-bookdiff verify-bookdiff
+
+hash-gate-only:
+	@MD_BOOK_DIFF_HASH_GATE_ONLY=1 python3 -c "from test_md_book_diff import load_and_verify_s08_hash; load_and_verify_s08_hash(); print('P01-S08-I1 md_book hash gate OK')"
+
+sim_param:
+	$(MAKE) -f Makefile.bookdiff clean
+	$(MAKE) -f Makefile.bookdiff sim BOOK_IMPL=0 \
+		SIM_BUILD=$(SIM_BUILD_PARAM) MD_BOOK_DIFF_TRACE_FILE=$(TRACE_PARAM)
+
+sim_scatter:
+	$(MAKE) -f Makefile.bookdiff clean
+	$(MAKE) -f Makefile.bookdiff sim BOOK_IMPL=1 \
+		SIM_BUILD=$(SIM_BUILD_SCATTER) MD_BOOK_DIFF_TRACE_FILE=$(TRACE_SCATTER)
+
+compare-bookdiff:
+	python3 $(abspath test_md_book_diff.py) --compare $(abspath $(TRACE_PARAM)) $(abspath $(TRACE_SCATTER))
+
+verify-bookdiff: hash-gate-only sim_param sim_scatter compare-bookdiff
+	@echo "verify-bookdiff: param vs scatter traces match"

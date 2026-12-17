@@ -1,0 +1,12 @@
+SIM ?= icarus
+TOPLEVEL_LANG = verilog
+TOPLEVEL = book_compare
+COCOTB_TEST_MODULES = test_book_compare
+ORDER_CAP ?= 16
+WINDOW ?= 16
+RANDOM_SEED ?= 20260421
+export ORDER_CAP WINDOW RANDOM_SEED
+VERILOG_SOURCES = $(abspath ../rtl/orderbook/book_param.sv) $(abspath ../rtl/orderbook/book_param_scatter.sv) $(abspath book_compare.sv)
+COMPILE_ARGS += -g2012 -Pbook_compare.ORDER_CAP=$(ORDER_CAP) -Pbook_compare.WINDOW=$(WINDOW)
+SIM_BUILD = sim_build/book_compare_$(ORDER_CAP)x$(WINDOW)
+include $(shell cocotb-config --makefiles)/Makefile.sim
