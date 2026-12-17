@@ -1,0 +1,1084 @@
+{
+  "task": "P01 book update cost profile and reversible write-intent variant",
+  "status": "completed",
+  "claim_class": "simulation and synthesis primitive counts",
+  "timing_verified": false,
+  "hardware_verified": false,
+  "top_sha256": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+  "yosys_version": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "mapping": "synth_xilinx -family xc7 with scratchpad -copy abc9.script.default.fast abc9.script",
+  "measurement_boundary": "Direct book modules with all public slot, level, response, and best-price outputs retained; no parser or sequence tracker in synthesis.",
+  "regression": {
+    "baseline_passed": 31,
+    "variant_passed": 31,
+    "random_seed": 20260421,
+    "standalone_sequence_cases_shared": 6,
+    "full_state_comparison_cycles": {
+      "compare64x16": 4094,
+      "compare3x3": 4033,
+      "compare16x16": 4046,
+      "compare32x16": 4062,
+      "compare2x2": 4032
+    },
+    "evidence": "engineering/results/P01-book-profile/regression.json"
+  },
+  "points": [
+    {
+      "capacity": 16,
+      "window": 16,
+      "baseline": {
+        "lut": 17200,
+        "flip_flop": 4346,
+        "carry": 123,
+        "muxf": 114,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 123,
+          "LUT6": 7595,
+          "LUT3": 330,
+          "LUT4": 3136,
+          "LUT5": 5203,
+          "LUT2": 936,
+          "MUXF7": 76,
+          "MUXF8": 38,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 4346,
+          "OBUF": 4541,
+          "IBUF": 207
+        }
+      },
+      "variant": {
+        "lut": 13341,
+        "flip_flop": 4346,
+        "carry": 99,
+        "muxf": 99,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 99,
+          "LUT5": 3017,
+          "LUT4": 2531,
+          "LUT2": 400,
+          "LUT3": 261,
+          "LUT6": 7132,
+          "MUXF7": 87,
+          "MUXF8": 12,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 4346,
+          "OBUF": 4541,
+          "IBUF": 207
+        }
+      },
+      "lut_reduction_percent": 22.44,
+      "baseline_evidence": "engineering/results/P01-book-profile/baseline16_fast.json",
+      "variant_evidence": "engineering/results/P01-book-profile/scatter16_fast.json",
+      "baseline_cones": {
+        "lookup_and_payload": {
+          "cells": 262,
+          "types": {
+            "$mux": 149,
+            "$eq": 32,
+            "$bmux": 3,
+            "$logic_and": 48,
+            "$logic_not": 30
+          },
+          "output_bits": {
+            "$mux": 269,
+            "$eq": 32,
+            "$bmux": 72,
+            "$logic_and": 48,
+            "$logic_not": 30
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 381,
+          "types": {
+            "$mux": 196,
+            "$bmux": 9,
+            "$bwmux": 10,
+            "$reduce_and": 2,
+            "$logic_and": 49,
+            "$pmux": 2,
+            "$logic_not": 32,
+            "$eq": 40,
+            "$add": 2,
+            "$ne": 24,
+            "$demux": 2,
+            "$sub": 5,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$lt": 1,
+            "$reduce_or": 1,
+            "$reduce_bool": 1
+          },
+          "output_bits": {
+            "$mux": 61848,
+            "$bmux": 456,
+            "$bwmux": 10240,
+            "$reduce_and": 2,
+            "$logic_and": 49,
+            "$pmux": 2048,
+            "$logic_not": 32,
+            "$eq": 40,
+            "$add": 128,
+            "$ne": 24,
+            "$demux": 2048,
+            "$sub": 320,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$lt": 1,
+            "$reduce_or": 1,
+            "$reduce_bool": 1
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 135,
+          "types": {
+            "$mux": 63,
+            "$eq": 8,
+            "$bwmux": 10,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$pmux": 2,
+            "$ne": 24,
+            "$add": 2,
+            "$sub": 5,
+            "$bmux": 6,
+            "$logic_not": 2,
+            "$reduce_bool": 1,
+            "$logic_and": 1,
+            "$demux": 2,
+            "$logic_or": 1,
+            "$lt": 1,
+            "$reduce_or": 1
+          },
+          "output_bits": {
+            "$mux": 61632,
+            "$eq": 8,
+            "$bwmux": 10240,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$pmux": 2048,
+            "$ne": 24,
+            "$add": 128,
+            "$sub": 320,
+            "$bmux": 384,
+            "$logic_not": 2,
+            "$reduce_bool": 1,
+            "$logic_and": 1,
+            "$demux": 2048,
+            "$logic_or": 1,
+            "$lt": 1,
+            "$reduce_or": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 734,
+          "types": {
+            "$mux": 466,
+            "$eq": 56,
+            "$bmux": 9,
+            "$bwmux": 11,
+            "$logic_and": 64,
+            "$pmux": 5,
+            "$logic_not": 49,
+            "$and": 5,
+            "$demux": 13,
+            "$reduce_and": 2,
+            "$logic_or": 17,
+            "$ne": 20,
+            "$or": 2,
+            "$sub": 4,
+            "$gt": 4,
+            "$not": 4,
+            "$lt": 1,
+            "$reduce_or": 1,
+            "$reduce_bool": 1
+          },
+          "output_bits": {
+            "$mux": 78388,
+            "$eq": 56,
+            "$bmux": 456,
+            "$bwmux": 6912,
+            "$logic_and": 64,
+            "$pmux": 2192,
+            "$logic_not": 49,
+            "$and": 2192,
+            "$demux": 6064,
+            "$reduce_and": 2,
+            "$logic_or": 17,
+            "$ne": 20,
+            "$or": 32,
+            "$sub": 224,
+            "$gt": 4,
+            "$not": 1680,
+            "$lt": 1,
+            "$reduce_or": 1,
+            "$reduce_bool": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$logic_and": 15,
+            "$mux": 94,
+            "$reduce_bool": 32,
+            "$logic_not": 15
+          },
+          "output_bits": {
+            "$logic_and": 15,
+            "$mux": 2178,
+            "$reduce_bool": 32,
+            "$logic_not": 15
+          }
+        }
+      },
+      "variant_cones": {
+        "lookup_and_payload": {
+          "cells": 261,
+          "types": {
+            "$mux": 148,
+            "$logic_not": 30,
+            "$logic_and": 48,
+            "$eq": 32,
+            "$bmux": 3
+          },
+          "output_bits": {
+            "$mux": 265,
+            "$logic_not": 30,
+            "$logic_and": 48,
+            "$eq": 32,
+            "$bmux": 72
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 558,
+          "types": {
+            "$mux": 345,
+            "$logic_not": 34,
+            "$eq": 71,
+            "$gt": 4,
+            "$logic_and": 81,
+            "$bmux": 7,
+            "$pmux": 8,
+            "$lt": 1,
+            "$sub": 3,
+            "$add": 2,
+            "$logic_or": 1,
+            "$reduce_or": 1
+          },
+          "output_bits": {
+            "$mux": 10370,
+            "$logic_not": 34,
+            "$eq": 71,
+            "$gt": 4,
+            "$logic_and": 81,
+            "$bmux": 328,
+            "$pmux": 140,
+            "$lt": 1,
+            "$sub": 192,
+            "$add": 128,
+            "$logic_or": 1,
+            "$reduce_or": 1
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 313,
+          "types": {
+            "$mux": 213,
+            "$eq": 39,
+            "$gt": 4,
+            "$logic_not": 4,
+            "$logic_and": 33,
+            "$pmux": 8,
+            "$lt": 1,
+            "$sub": 3,
+            "$bmux": 4,
+            "$add": 2,
+            "$logic_or": 1,
+            "$reduce_or": 1
+          },
+          "output_bits": {
+            "$mux": 10158,
+            "$eq": 39,
+            "$gt": 4,
+            "$logic_not": 4,
+            "$logic_and": 33,
+            "$pmux": 140,
+            "$lt": 1,
+            "$sub": 192,
+            "$bmux": 256,
+            "$add": 128,
+            "$logic_or": 1,
+            "$reduce_or": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 881,
+          "types": {
+            "$mux": 559,
+            "$logic_and": 112,
+            "$logic_not": 51,
+            "$eq": 87,
+            "$reduce_bool": 32,
+            "$gt": 4,
+            "$logic_or": 17,
+            "$bmux": 7,
+            "$lt": 1,
+            "$sub": 3,
+            "$pmux": 6,
+            "$ne": 1,
+            "$reduce_or": 1
+          },
+          "output_bits": {
+            "$mux": 6587,
+            "$logic_and": 112,
+            "$logic_not": 51,
+            "$eq": 87,
+            "$reduce_bool": 32,
+            "$gt": 4,
+            "$logic_or": 17,
+            "$bmux": 328,
+            "$lt": 1,
+            "$sub": 160,
+            "$pmux": 110,
+            "$ne": 1,
+            "$reduce_or": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$mux": 94,
+            "$logic_not": 15,
+            "$reduce_bool": 32,
+            "$logic_and": 15
+          },
+          "output_bits": {
+            "$mux": 2178,
+            "$logic_not": 15,
+            "$reduce_bool": 32,
+            "$logic_and": 15
+          }
+        }
+      },
+      "baseline_best_luts": 1643,
+      "variant_best_luts": 1646
+    },
+    {
+      "capacity": 32,
+      "window": 16,
+      "baseline": {
+        "lut": 24373,
+        "flip_flop": 6538,
+        "carry": 123,
+        "muxf": 26,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 123,
+          "LUT4": 4829,
+          "LUT3": 424,
+          "LUT6": 8539,
+          "LUT2": 1500,
+          "LUT5": 9081,
+          "MUXF7": 18,
+          "MUXF8": 8,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 6538,
+          "OBUF": 6733,
+          "IBUF": 207
+        }
+      },
+      "variant": {
+        "lut": 18288,
+        "flip_flop": 6538,
+        "carry": 99,
+        "muxf": 103,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 99,
+          "LUT5": 6572,
+          "LUT2": 1402,
+          "LUT3": 410,
+          "LUT6": 8073,
+          "LUT4": 1831,
+          "MUXF7": 90,
+          "MUXF8": 13,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 6538,
+          "OBUF": 6733,
+          "IBUF": 207
+        }
+      },
+      "lut_reduction_percent": 24.97,
+      "baseline_evidence": "engineering/results/P01-book-profile/baseline32_fast.json",
+      "variant_evidence": "engineering/results/P01-book-profile/scatter32_fast.json",
+      "baseline_cones": {
+        "lookup_and_payload": {
+          "cells": 526,
+          "types": {
+            "$mux": 301,
+            "$eq": 64,
+            "$logic_not": 62,
+            "$logic_and": 96,
+            "$bmux": 3
+          },
+          "output_bits": {
+            "$mux": 649,
+            "$eq": 64,
+            "$logic_not": 62,
+            "$logic_and": 96,
+            "$bmux": 72
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 629,
+          "types": {
+            "$mux": 332,
+            "$eq": 72,
+            "$logic_not": 64,
+            "$bmux": 9,
+            "$ne": 24,
+            "$logic_and": 97,
+            "$bwmux": 10,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$sub": 5,
+            "$logic_or": 1,
+            "$reduce_or": 1,
+            "$add": 2,
+            "$pmux": 2,
+            "$reduce_bool": 1,
+            "$lt": 1,
+            "$demux": 2
+          },
+          "output_bits": {
+            "$mux": 62147,
+            "$eq": 72,
+            "$logic_not": 64,
+            "$bmux": 456,
+            "$ne": 24,
+            "$logic_and": 97,
+            "$bwmux": 10240,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$sub": 320,
+            "$logic_or": 1,
+            "$reduce_or": 1,
+            "$add": 128,
+            "$pmux": 2048,
+            "$reduce_bool": 1,
+            "$lt": 1,
+            "$demux": 2048
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 135,
+          "types": {
+            "$ne": 24,
+            "$bmux": 6,
+            "$mux": 63,
+            "$bwmux": 10,
+            "$logic_not": 2,
+            "$demux": 2,
+            "$sub": 5,
+            "$eq": 8,
+            "$pmux": 2,
+            "$logic_and": 1,
+            "$reduce_and": 2,
+            "$reduce_bool": 1,
+            "$add": 2,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$ne": 24,
+            "$bmux": 384,
+            "$mux": 61632,
+            "$bwmux": 10240,
+            "$logic_not": 2,
+            "$demux": 2048,
+            "$sub": 320,
+            "$eq": 8,
+            "$pmux": 2048,
+            "$logic_and": 1,
+            "$reduce_and": 2,
+            "$reduce_bool": 1,
+            "$add": 128,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 1222,
+          "types": {
+            "$mux": 778,
+            "$eq": 104,
+            "$logic_not": 97,
+            "$bmux": 9,
+            "$logic_or": 33,
+            "$ne": 20,
+            "$logic_and": 128,
+            "$not": 4,
+            "$pmux": 5,
+            "$and": 5,
+            "$demux": 13,
+            "$gt": 4,
+            "$bwmux": 11,
+            "$sub": 4,
+            "$reduce_or": 1,
+            "$or": 2,
+            "$reduce_and": 2,
+            "$reduce_bool": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$mux": 140392,
+            "$eq": 104,
+            "$logic_not": 97,
+            "$bmux": 456,
+            "$logic_or": 33,
+            "$ne": 20,
+            "$logic_and": 128,
+            "$not": 3360,
+            "$pmux": 4384,
+            "$and": 4384,
+            "$demux": 11104,
+            "$gt": 4,
+            "$bwmux": 11776,
+            "$sub": 224,
+            "$reduce_or": 1,
+            "$or": 64,
+            "$reduce_and": 2,
+            "$reduce_bool": 1,
+            "$lt": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$logic_and": 15,
+            "$mux": 94,
+            "$reduce_bool": 32,
+            "$logic_not": 15
+          },
+          "output_bits": {
+            "$logic_and": 15,
+            "$mux": 2178,
+            "$reduce_bool": 32,
+            "$logic_not": 15
+          }
+        }
+      },
+      "variant_cones": {
+        "lookup_and_payload": {
+          "cells": 523,
+          "types": {
+            "$logic_and": 96,
+            "$logic_not": 62,
+            "$mux": 298,
+            "$eq": 64,
+            "$bmux": 3
+          },
+          "output_bits": {
+            "$logic_and": 96,
+            "$logic_not": 62,
+            "$mux": 635,
+            "$eq": 64,
+            "$bmux": 72
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 804,
+          "types": {
+            "$logic_and": 129,
+            "$logic_not": 66,
+            "$mux": 479,
+            "$eq": 103,
+            "$bmux": 7,
+            "$pmux": 8,
+            "$gt": 4,
+            "$add": 2,
+            "$reduce_or": 1,
+            "$sub": 3,
+            "$lt": 1,
+            "$logic_or": 1
+          },
+          "output_bits": {
+            "$logic_and": 129,
+            "$logic_not": 66,
+            "$mux": 10659,
+            "$eq": 103,
+            "$bmux": 328,
+            "$pmux": 140,
+            "$gt": 4,
+            "$add": 128,
+            "$reduce_or": 1,
+            "$sub": 192,
+            "$lt": 1,
+            "$logic_or": 1
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 313,
+          "types": {
+            "$mux": 213,
+            "$logic_and": 33,
+            "$bmux": 4,
+            "$pmux": 8,
+            "$eq": 39,
+            "$gt": 4,
+            "$logic_not": 4,
+            "$add": 2,
+            "$reduce_or": 1,
+            "$sub": 3,
+            "$lt": 1,
+            "$logic_or": 1
+          },
+          "output_bits": {
+            "$mux": 10158,
+            "$logic_and": 33,
+            "$bmux": 256,
+            "$pmux": 140,
+            "$eq": 39,
+            "$gt": 4,
+            "$logic_not": 4,
+            "$add": 128,
+            "$reduce_or": 1,
+            "$sub": 192,
+            "$lt": 1,
+            "$logic_or": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 1639,
+          "types": {
+            "$logic_not": 99,
+            "$mux": 1029,
+            "$pmux": 6,
+            "$eq": 167,
+            "$logic_and": 224,
+            "$reduce_bool": 64,
+            "$sub": 3,
+            "$logic_or": 33,
+            "$ne": 1,
+            "$bmux": 7,
+            "$gt": 4,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$logic_not": 99,
+            "$mux": 11603,
+            "$pmux": 111,
+            "$eq": 167,
+            "$logic_and": 224,
+            "$reduce_bool": 64,
+            "$sub": 160,
+            "$logic_or": 33,
+            "$ne": 1,
+            "$bmux": 328,
+            "$gt": 4,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$reduce_bool": 32,
+            "$mux": 94,
+            "$logic_not": 15,
+            "$logic_and": 15
+          },
+          "output_bits": {
+            "$reduce_bool": 32,
+            "$mux": 2178,
+            "$logic_not": 15,
+            "$logic_and": 15
+          }
+        }
+      },
+      "baseline_best_luts": 1643,
+      "variant_best_luts": 1643
+    },
+    {
+      "capacity": 64,
+      "window": 16,
+      "baseline": {
+        "lut": 37697,
+        "flip_flop": 10922,
+        "carry": 123,
+        "muxf": 9,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 123,
+          "LUT4": 7201,
+          "LUT6": 13009,
+          "LUT2": 2559,
+          "LUT3": 376,
+          "LUT5": 14552,
+          "MUXF7": 6,
+          "MUXF8": 3,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 10922,
+          "OBUF": 11117,
+          "IBUF": 207
+        }
+      },
+      "variant": {
+        "lut": 26068,
+        "flip_flop": 10922,
+        "carry": 99,
+        "muxf": 168,
+        "distributed_memory": 0,
+        "block_ram": 0,
+        "dsp": 0,
+        "primitive_types": {
+          "CARRY4": 99,
+          "LUT2": 1306,
+          "LUT3": 368,
+          "LUT6": 10266,
+          "LUT5": 7283,
+          "LUT4": 6844,
+          "MUXF7": 134,
+          "LUT1": 1,
+          "MUXF8": 34,
+          "INV": 1,
+          "BUFG": 1,
+          "FDRE": 10922,
+          "OBUF": 11117,
+          "IBUF": 207
+        }
+      },
+      "lut_reduction_percent": 30.85,
+      "baseline_evidence": "engineering/results/P01-book-profile/baseline64_fast.json",
+      "variant_evidence": "engineering/results/P01-book-profile/scatter64_fast.json",
+      "baseline_cones": {
+        "lookup_and_payload": {
+          "cells": 1062,
+          "types": {
+            "$eq": 128,
+            "$mux": 613,
+            "$logic_and": 192,
+            "$logic_not": 126,
+            "$bmux": 3
+          },
+          "output_bits": {
+            "$eq": 128,
+            "$mux": 1549,
+            "$logic_and": 192,
+            "$logic_not": 126,
+            "$bmux": 72
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 1133,
+          "types": {
+            "$eq": 136,
+            "$mux": 612,
+            "$logic_and": 193,
+            "$bwmux": 10,
+            "$logic_not": 128,
+            "$ne": 24,
+            "$sub": 5,
+            "$bmux": 9,
+            "$reduce_or": 1,
+            "$add": 2,
+            "$pmux": 2,
+            "$demux": 2,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$lt": 1,
+            "$reduce_bool": 1
+          },
+          "output_bits": {
+            "$eq": 136,
+            "$mux": 62854,
+            "$logic_and": 193,
+            "$bwmux": 10240,
+            "$logic_not": 128,
+            "$ne": 24,
+            "$sub": 320,
+            "$bmux": 456,
+            "$reduce_or": 1,
+            "$add": 128,
+            "$pmux": 2048,
+            "$demux": 2048,
+            "$logic_or": 1,
+            "$gt": 4,
+            "$reduce_and": 2,
+            "$lt": 1,
+            "$reduce_bool": 1
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 135,
+          "types": {
+            "$mux": 63,
+            "$ne": 24,
+            "$bwmux": 10,
+            "$sub": 5,
+            "$eq": 8,
+            "$gt": 4,
+            "$bmux": 6,
+            "$logic_and": 1,
+            "$add": 2,
+            "$reduce_and": 2,
+            "$reduce_or": 1,
+            "$logic_not": 2,
+            "$pmux": 2,
+            "$reduce_bool": 1,
+            "$demux": 2,
+            "$logic_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$mux": 61632,
+            "$ne": 24,
+            "$bwmux": 10240,
+            "$sub": 320,
+            "$eq": 8,
+            "$gt": 4,
+            "$bmux": 384,
+            "$logic_and": 1,
+            "$add": 128,
+            "$reduce_and": 2,
+            "$reduce_or": 1,
+            "$logic_not": 2,
+            "$pmux": 2048,
+            "$reduce_bool": 1,
+            "$demux": 2048,
+            "$logic_or": 1,
+            "$lt": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 2206,
+          "types": {
+            "$mux": 1410,
+            "$bwmux": 11,
+            "$logic_and": 256,
+            "$logic_or": 65,
+            "$eq": 200,
+            "$logic_not": 193,
+            "$bmux": 9,
+            "$ne": 20,
+            "$pmux": 5,
+            "$not": 4,
+            "$and": 5,
+            "$sub": 4,
+            "$gt": 4,
+            "$demux": 13,
+            "$reduce_and": 2,
+            "$or": 2,
+            "$reduce_bool": 1,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$mux": 264564,
+            "$bwmux": 21504,
+            "$logic_and": 256,
+            "$logic_or": 65,
+            "$eq": 200,
+            "$logic_not": 193,
+            "$bmux": 456,
+            "$ne": 20,
+            "$pmux": 8768,
+            "$not": 6720,
+            "$and": 8768,
+            "$sub": 224,
+            "$gt": 4,
+            "$demux": 21184,
+            "$reduce_and": 2,
+            "$or": 128,
+            "$reduce_bool": 1,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$reduce_bool": 32,
+            "$mux": 94,
+            "$logic_and": 15,
+            "$logic_not": 15
+          },
+          "output_bits": {
+            "$reduce_bool": 32,
+            "$mux": 2178,
+            "$logic_and": 15,
+            "$logic_not": 15
+          }
+        }
+      },
+      "variant_cones": {
+        "lookup_and_payload": {
+          "cells": 1063,
+          "types": {
+            "$mux": 614,
+            "$eq": 128,
+            "$logic_not": 126,
+            "$logic_and": 192,
+            "$bmux": 3
+          },
+          "output_bits": {
+            "$mux": 1554,
+            "$eq": 128,
+            "$logic_not": 126,
+            "$logic_and": 192,
+            "$bmux": 72
+          }
+        },
+        "aggregation_inclusive": {
+          "cells": 1312,
+          "types": {
+            "$eq": 167,
+            "$mux": 763,
+            "$logic_not": 130,
+            "$logic_and": 225,
+            "$bmux": 7,
+            "$pmux": 8,
+            "$add": 2,
+            "$gt": 4,
+            "$sub": 3,
+            "$logic_or": 1,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$eq": 167,
+            "$mux": 11385,
+            "$logic_not": 130,
+            "$logic_and": 225,
+            "$bmux": 328,
+            "$pmux": 140,
+            "$add": 128,
+            "$gt": 4,
+            "$sub": 192,
+            "$logic_or": 1,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "aggregation_after_lookup": {
+          "cells": 313,
+          "types": {
+            "$mux": 213,
+            "$eq": 39,
+            "$logic_or": 1,
+            "$sub": 3,
+            "$logic_not": 4,
+            "$logic_and": 33,
+            "$bmux": 4,
+            "$pmux": 8,
+            "$gt": 4,
+            "$add": 2,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$mux": 10158,
+            "$eq": 39,
+            "$logic_or": 1,
+            "$sub": 192,
+            "$logic_not": 4,
+            "$logic_and": 33,
+            "$bmux": 256,
+            "$pmux": 140,
+            "$gt": 4,
+            "$add": 128,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "slot_write_inclusive": {
+          "cells": 3171,
+          "types": {
+            "$eq": 327,
+            "$mux": 1985,
+            "$reduce_bool": 128,
+            "$logic_not": 195,
+            "$logic_and": 448,
+            "$logic_or": 65,
+            "$bmux": 7,
+            "$sub": 3,
+            "$gt": 4,
+            "$ne": 1,
+            "$pmux": 6,
+            "$reduce_or": 1,
+            "$lt": 1
+          },
+          "output_bits": {
+            "$eq": 327,
+            "$mux": 21824,
+            "$reduce_bool": 128,
+            "$logic_not": 195,
+            "$logic_and": 448,
+            "$logic_or": 65,
+            "$bmux": 328,
+            "$sub": 160,
+            "$gt": 4,
+            "$ne": 1,
+            "$pmux": 112,
+            "$reduce_or": 1,
+            "$lt": 1
+          }
+        },
+        "best_selection": {
+          "cells": 156,
+          "types": {
+            "$mux": 94,
+            "$logic_not": 15,
+            "$reduce_bool": 32,
+            "$logic_and": 15
+          },
+          "output_bits": {
+            "$mux": 2178,
+            "$logic_not": 15,
+            "$reduce_bool": 32,
+            "$logic_and": 15
+          }
+        }
+      },
+      "baseline_best_luts": 1643,
+      "variant_best_luts": 1643
+    }
+  ],
+  "historical_default_mapper": {
+    "source": "P03-T012 / user-provided evidence",
+    "baseline16_lut": 18730,
+    "baseline16_ff": 4346,
+    "baseline32_lut": 24080,
+    "baseline32_ff": 6538,
+    "baseline64": "No completed result",
+    "comparability": "Historical wrapped tops and default mapping; excluded from fast-mapper percentage comparisons."
+  },
+  "limitations": [
+    "No timing report, WNS, TNS, Fmax, routed utilization, power, or board validation.",
+    "Default ABC9 optimization of the variant was interrupted without mapped counts; the matched built-in-fast mapper completed all six baseline/variant points.",
+    "Lookup and best-price priority scans are unchanged; structural area reduction does not prove a shorter critical path.",
+    "Differential simulation is not exhaustive formal equivalence."
+  ]
+}

@@ -1,0 +1,312 @@
+rm -f /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/base_pipe.xml
+rm -f /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/base_pipe.xml
+COCOTB_TEST_MODULES=test_md_book COCOTB_TESTCASE=  COCOTB_TOPLEVEL=md_book TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/profile_base_pipe/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /tmp/p01_cocotb_venv311/bin/python3.11
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20260421
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_md_book.test_add_order_updates_best_bid (1/12)
+     0.00ns INFO     cocotb.md_book.s                   AXI stream source
+     0.00ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+     0.00ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+     0.00ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+     0.00ns WARNING  py.warnings                        /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotbext/axi/axis.py:302: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.bus.tvalid.setimmediatevalue(self._valid_init)
+     0.00ns WARNING  py.warnings                        /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotbext/axi/axis.py:315: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          s.setimmediatevalue(v)
+     0.00ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+     0.00ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+     0.00ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+     0.00ns INFO     cocotb.md_book.s                   AXI stream source signals:
+     0.00ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+     0.00ns INFO     cocotb.md_book.s                     tdest: not present
+     0.00ns INFO     cocotb.md_book.s                     tid: not present
+     0.00ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+     0.00ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+     0.00ns INFO     cocotb.md_book.s                     tready width: 1 bits
+     0.00ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+     0.00ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+     0.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+     0.00ns WARNING  py.warnings                        /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotbext/axi/reset.py:59: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(reset_signal)
+     0.00ns INFO     cocotb.md_book.s                   Reset asserted
+     0.00ns WARNING  py.warnings                        /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotbext/axi/axis.py:372: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._run_cr.kill()
+    50.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+    70.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x10\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x00xSYM1    \x00\x00\x00\x07'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=70000, sim_time_end=None)
+   430.00ns INFO     cocotb.regression                  test_md_book.test_add_order_updates_best_bid passed
+   430.00ns INFO     cocotb.regression                  running test_md_book.test_execute_reduces_level (2/12)
+   430.00ns INFO     cocotb.md_book.s                   AXI stream source
+   430.00ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+   430.00ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+   430.00ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+   430.00ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+   430.00ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+   430.00ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+   430.00ns INFO     cocotb.md_book.s                   AXI stream source signals:
+   430.00ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+   430.00ns INFO     cocotb.md_book.s                     tdest: not present
+   430.00ns INFO     cocotb.md_book.s                     tid: not present
+   430.00ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+   430.00ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+   430.00ns INFO     cocotb.md_book.s                     tready width: 1 bits
+   430.00ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+   430.00ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+   430.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+   430.00ns INFO     cocotb.md_book.s                   Reset asserted
+   480.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+   500.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa \x00\x00\x00\x00\x00\x00\x02B\x00\x00\x00\xc8SYM1    \x00\x00\x00\x04'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=500001, sim_time_end=None)
+   870.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00Q\x124\x00\x00@\x11\xe5\x14\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00=\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x02\x00\x01\x00\x1fE\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa \x00\x00\x00\x00\x00\x00\x02\x00\x00\x002\x11\x11""33DD'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=870001, sim_time_end=None)
+  1170.00ns INFO     cocotb.regression                  test_md_book.test_execute_reduces_level passed
+  1170.00ns INFO     cocotb.regression                  running test_md_book.test_execute_with_price (3/12)
+  1170.00ns INFO     cocotb.md_book.s                   AXI stream source
+  1170.00ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  1170.00ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  1170.00ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  1170.00ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  1170.00ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  1170.00ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  1170.00ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  1170.00ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  1170.00ns INFO     cocotb.md_book.s                     tdest: not present
+  1170.00ns INFO     cocotb.md_book.s                     tid: not present
+  1170.00ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  1170.00ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  1170.00ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  1170.00ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  1170.00ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  1170.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  1170.00ns INFO     cocotb.md_book.s                   Reset asserted
+  1220.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  1240.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x03\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa0\x00\x00\x00\x00\x00\x00\x03S\x00\x00\x00ZSYM1    \x00\x00\x00\x02'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=1240002, sim_time_end=None)
+  1610.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x04\x00\x01\x00$C\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa0\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00(UUffww\x88\x88Y\x00\x00\x00\x02'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=1610002, sim_time_end=None)
+  1940.00ns INFO     cocotb.regression                  test_md_book.test_execute_with_price passed
+  1940.00ns INFO     cocotb.regression                  running test_md_book.test_cancel_and_delete (4/12)
+  1940.00ns INFO     cocotb.md_book.s                   AXI stream source
+  1940.00ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  1940.00ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  1940.00ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  1940.00ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  1940.00ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  1940.00ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  1940.00ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  1940.00ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  1940.00ns INFO     cocotb.md_book.s                     tdest: not present
+  1940.00ns INFO     cocotb.md_book.s                     tid: not present
+  1940.00ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  1940.00ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  1940.00ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  1940.00ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  1940.00ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  1940.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  1940.00ns INFO     cocotb.md_book.s                   Reset asserted
+  1990.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  2010.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x05\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa@\x00\x00\x00\x00\x00\x00\x04B\x00\x00\x00PSYM1    \x00\x00\x00\x01'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=2010003, sim_time_end=None)
+  2380.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00I\x124\x00\x00@\x11\xe5\x1c\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x005\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x06\x00\x01\x00\x17X\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa@\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x1e'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=2380003, sim_time_end=None)
+  2660.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x07\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa@\x00\x00\x00\x00\x00\x00\x05S\x00\x00\x00<SYM1    \x00\x00\x00\x03'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=2660003, sim_time_end=None)
+  3030.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00E\x124\x00\x00@\x11\xe5 \xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x001\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x08\x00\x01\x00\x13D\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa@\x00\x00\x00\x00\x00\x00\x05'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=3030003, sim_time_end=None)
+  3330.00ns INFO     cocotb.regression                  test_md_book.test_cancel_and_delete passed
+  3330.00ns INFO     cocotb.regression                  running test_md_book.test_replace_moves_order (5/12)
+  3330.00ns INFO     cocotb.md_book.s                   AXI stream source
+  3330.00ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  3330.00ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  3330.00ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  3330.00ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  3330.00ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  3330.00ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  3330.00ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  3330.00ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  3330.00ns INFO     cocotb.md_book.s                     tdest: not present
+  3330.00ns INFO     cocotb.md_book.s                     tid: not present
+  3330.00ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  3330.00ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  3330.00ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  3330.00ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  3330.00ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  3330.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  3330.00ns INFO     cocotb.md_book.s                   Reset asserted
+  3380.00ns INFO     cocotb.md_book.s                   Reset de-asserted
+  3400.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\t\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaaP\x00\x00\x00\x00\x00\x00\x06B\x00\x00\x00dSYM1    \x00\x00\x00\x02'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=3400004, sim_time_end=None)
+  3770.00ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00U\x124\x00\x00@\x11\xe5\x10\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00A\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\n\x00\x01\x00#U\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaaP\x00\x00\x00\x00\x00\x00\x06P\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00F\x00\x00\x00\t'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=3770004, sim_time_end=None)
+  4100.00ns INFO     cocotb.regression                  test_md_book.test_replace_moves_order passed
+  4100.00ns INFO     cocotb.regression                  running test_md_book.test_two_itch_messages_one_datagram (6/12)
+  4100.01ns INFO     cocotb.md_book.s                   AXI stream source
+  4100.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  4100.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  4100.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  4100.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  4100.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  4100.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  4100.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  4100.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  4100.01ns INFO     cocotb.md_book.s                     tdest: not present
+  4100.01ns INFO     cocotb.md_book.s                     tid: not present
+  4100.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  4100.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  4100.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  4100.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  4100.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  4100.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  4100.01ns INFO     cocotb.md_book.s                   Reset asserted
+  4150.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  4170.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00|\x124\x00\x00@\x11\xe4\xe9\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00h\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x0b\x00\x02\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa`\x00\x00\x00\x00\x00\x00\x08B\x00\x00\x00\nSYM1    \x00\x00\x00\x05\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa`\x00\x00\x00\x00\x00\x00\tS\x00\x00\x00\x14SYM1    \x00\x00\x00\x06'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=4170005, sim_time_end=None)
+  4700.01ns INFO     cocotb.regression                  test_md_book.test_two_itch_messages_one_datagram passed
+  4700.01ns INFO     cocotb.regression                  running test_md_book.test_two_ethernet_packets (7/12)
+  4700.01ns INFO     cocotb.md_book.s                   AXI stream source
+  4700.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  4700.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  4700.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  4700.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  4700.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  4700.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  4700.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  4700.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  4700.01ns INFO     cocotb.md_book.s                     tdest: not present
+  4700.01ns INFO     cocotb.md_book.s                     tid: not present
+  4700.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  4700.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  4700.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  4700.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  4700.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  4700.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  4700.01ns INFO     cocotb.md_book.s                   Reset asserted
+  4750.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  4770.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaap\x00\x00\x00\x00\x00\x00\nB\x00\x00\x00\x0fSYM1    \x00\x00\x00\x04'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=4770006, sim_time_end=None)
+  5140.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\r\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaap\x00\x00\x00\x00\x00\x00\x0bS\x00\x00\x00\x19SYM1    \x00\x00\x00\x02'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=5140006, sim_time_end=None)
+  5470.01ns INFO     cocotb.regression                  test_md_book.test_two_ethernet_packets passed
+  5470.01ns INFO     cocotb.regression                  running test_md_book.test_bad_checksum_no_book_pulse (8/12)
+  5470.01ns INFO     cocotb.md_book.s                   AXI stream source
+  5470.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+  5470.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+  5470.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+  5470.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+  5470.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+  5470.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+  5470.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+  5470.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+  5470.01ns INFO     cocotb.md_book.s                     tdest: not present
+  5470.01ns INFO     cocotb.md_book.s                     tid: not present
+  5470.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+  5470.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+  5470.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+  5470.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+  5470.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+  5470.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  5470.01ns INFO     cocotb.md_book.s                   Reset asserted
+  5520.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+  5540.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xde\xad\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x80\x00\x00\x00\x00\x00\x00\x0cB\x00\x00\x00\x01SYM1    \x00\x00\x00\x00'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=5540007, sim_time_end=None)
+ 13720.01ns INFO     cocotb.regression                  test_md_book.test_bad_checksum_no_book_pulse passed
+ 13720.01ns INFO     cocotb.regression                  running test_md_book.test_unknown_order_rejected (9/12)
+ 13720.01ns INFO     cocotb.md_book.s                   AXI stream source
+ 13720.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+ 13720.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+ 13720.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+ 13720.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+ 13720.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+ 13720.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+ 13720.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+ 13720.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+ 13720.01ns INFO     cocotb.md_book.s                     tdest: not present
+ 13720.01ns INFO     cocotb.md_book.s                     tid: not present
+ 13720.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+ 13720.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+ 13720.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+ 13720.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+ 13720.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+ 13720.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 13720.01ns INFO     cocotb.md_book.s                   Reset asserted
+ 13770.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 13790.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00Q\x124\x00\x00@\x11\xe5\x14\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00=\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x0e\x00\x01\x00\x1fE\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xde\xad\xbe\xef\x00\x00\x00\x01\x00\x00\x00\x01\x11\x11""33DD'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=13790008, sim_time_end=None)
+ 14120.01ns INFO     cocotb.regression                  test_md_book.test_unknown_order_rejected passed
+ 14120.01ns INFO     cocotb.regression                  running test_md_book.test_seventeenth_order_rejected (10/12)
+ 14120.01ns INFO     cocotb.md_book.s                   AXI stream source
+ 14120.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+ 14120.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+ 14120.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+ 14120.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+ 14120.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+ 14120.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+ 14120.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+ 14120.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+ 14120.01ns INFO     cocotb.md_book.s                     tdest: not present
+ 14120.01ns INFO     cocotb.md_book.s                     tid: not present
+ 14120.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+ 14120.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+ 14120.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+ 14120.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+ 14120.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+ 14120.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 14120.01ns INFO     cocotb.md_book.s                   Reset asserted
+ 14170.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 14190.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x02\x90\x124\x00\x00@\x11\xe2\xd5\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x02|\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x14\x00\x10\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x00B\x00\x00\x00\x01SYM1    \x00\x00\x00\x00\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x00\x02SYM1    \x00\x00\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x02B\x00\x00\x00\x03SYM1    \x00\x00\x00\x02\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x03B\x00\x00\x00\x04SYM1    \x00\x00\x00\x03\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x04B\x00\x00\x00\x05SYM1    \x00\x00\x00\x04\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x05B\x00\x00\x00\x06SYM1    \x00\x00\x00\x05\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x06B\x00\x00\x00\x07SYM1    \x00\x00\x00\x06\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x07B\x00\x00\x00\x08SYM1    \x00\x00\x00\x07\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x08B\x00\x00\x00\tSYM1    \x00\x00\x00\x08\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\tB\x00\x00\x00\nSYM1    \x00\x00\x00\t\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\nB\x00\x00\x00\x0bSYM1    \x00\x00\x00\n\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x0bB\x00\x00\x00\x0cSYM1    \x00\x00\x00\x0b\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x0cB\x00\x00\x00\rSYM1    \x00\x00\x00\x0c\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\rB\x00\x00\x00\x0eSYM1    \x00\x00\x00\r\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x0eB\x00\x00\x00\x0fSYM1    \x00\x00\x00\x0e\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\x0fB\x00\x00\x00\x10SYM1    \x00\x00\x00\x0f'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=14190009, sim_time_end=None)
+ 17320.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00$\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\x90\x00\x00\x00\x00\x00\x00\xffB\x00\x00\x00\tSYM1    \x00\x00\x00\x00'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=17320009, sim_time_end=None)
+ 17680.01ns INFO     cocotb.regression                  test_md_book.test_seventeenth_order_rejected passed
+ 17680.01ns INFO     cocotb.regression                  running test_md_book.test_reset_clears_book (11/12)
+ 17680.01ns INFO     cocotb.md_book.s                   AXI stream source
+ 17680.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+ 17680.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+ 17680.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+ 17680.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+ 17680.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+ 17680.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+ 17680.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+ 17680.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+ 17680.01ns INFO     cocotb.md_book.s                     tdest: not present
+ 17680.01ns INFO     cocotb.md_book.s                     tid: not present
+ 17680.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+ 17680.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+ 17680.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+ 17680.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+ 17680.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+ 17680.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 17680.01ns INFO     cocotb.md_book.s                   Reset asserted
+ 17730.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 17750.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00V\x124\x00\x00@\x11\xe5\x0f\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00B\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x16\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xa0\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x002SYM1    \x00\x00\x00\x08'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=17750010, sim_time_end=None)
+ 18110.01ns INFO     cocotb.md_book.s                   Reset asserted
+ 18130.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 20140.01ns INFO     cocotb.regression                  test_md_book.test_reset_clears_book passed
+ 20140.01ns INFO     cocotb.regression                  running test_md_book.test_best_bid_ask_sixteen_bin_rule (12/12)
+ 20140.01ns INFO     cocotb.md_book.s                   AXI stream source
+ 20140.01ns INFO     cocotb.md_book.s                   cocotbext-axi version 0.1.28
+ 20140.01ns INFO     cocotb.md_book.s                   Copyright (c) 2020-2025 Alex Forencich
+ 20140.01ns INFO     cocotb.md_book.s                   https://github.com/alexforencich/cocotbext-axi
+ 20140.01ns INFO     cocotb.md_book.s                   AXI stream source configuration:
+ 20140.01ns INFO     cocotb.md_book.s                     Byte size: 8 bits
+ 20140.01ns INFO     cocotb.md_book.s                     Data width: 64 bits (8 bytes)
+ 20140.01ns INFO     cocotb.md_book.s                   AXI stream source signals:
+ 20140.01ns INFO     cocotb.md_book.s                     tdata width: 64 bits
+ 20140.01ns INFO     cocotb.md_book.s                     tdest: not present
+ 20140.01ns INFO     cocotb.md_book.s                     tid: not present
+ 20140.01ns INFO     cocotb.md_book.s                     tkeep width: 8 bits
+ 20140.01ns INFO     cocotb.md_book.s                     tlast width: 1 bits
+ 20140.01ns INFO     cocotb.md_book.s                     tready width: 1 bits
+ 20140.01ns INFO     cocotb.md_book.s                     tuser width: 1 bits
+ 20140.01ns INFO     cocotb.md_book.s                     tvalid width: 1 bits
+ 20140.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 20140.01ns INFO     cocotb.md_book.s                   Reset asserted
+ 20190.01ns INFO     cocotb.md_book.s                   Reset de-asserted
+ 20210.01ns INFO     cocotb.md_book.s                   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\xee\x124\x00\x00@\x11\xe4w\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\xda\x00\x00BOOK000001\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x05\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xb0\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x00dSYM1    \x00\x00\x00\x03\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xb0\x00\x00\x00\x00\x00\x00\x02B\x00\x00\x00\xc8SYM1    \x00\x00\x00\x0c\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xb0\x00\x00\x00\x00\x00\x00\x03B\x00\x00\x002SYM1    \x00\x00\x00\x0f\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xb0\x00\x00\x00\x00\x00\x00\x04S\x00\x00\x00PSYM1    \x00\x00\x00\x01\x00$A\x01\x02\x03\x04\x00\x00\x00\x00\x00\xaa\xb0\x00\x00\x00\x00\x00\x00\x05S\x00\x00\x00(SYM1    \x00\x00\x00\x08'), tkeep=None, tid=None, tdest=None, tuser=None, sim_time_start=20210011, sim_time_end=None)
+ 21290.01ns INFO     cocotb.regression                  test_md_book.test_best_bid_ask_sixteen_bin_rule passed
+ 21290.01ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                        ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************************
+                                                        ** test_md_book.test_add_order_updates_best_bid       PASS         430.00           0.03      16582.45  **
+                                                        ** test_md_book.test_execute_reduces_level            PASS         740.00           0.05      14746.84  **
+                                                        ** test_md_book.test_execute_with_price               PASS         770.00           0.03      26888.44  **
+                                                        ** test_md_book.test_cancel_and_delete                PASS        1390.00           0.05      29102.40  **
+                                                        ** test_md_book.test_replace_moves_order              PASS         770.00           0.03      25612.51  **
+                                                        ** test_md_book.test_two_itch_messages_one_datagram   PASS         600.00           0.02      28189.26  **
+                                                        ** test_md_book.test_two_ethernet_packets             PASS         770.00           0.04      18202.12  **
+                                                        ** test_md_book.test_bad_checksum_no_book_pulse       PASS        8250.00           0.06     127731.19  **
+                                                        ** test_md_book.test_unknown_order_rejected           PASS         400.00           0.01      30676.75  **
+                                                        ** test_md_book.test_seventeenth_order_rejected       PASS        3560.00           0.10      36918.68  **
+                                                        ** test_md_book.test_reset_clears_book                PASS        2460.00           0.03      84620.19  **
+                                                        ** test_md_book.test_best_bid_ask_sixteen_bin_rule    PASS        1150.00           0.03      35010.53  **
+                                                        **********************************************************************************************************
+                                                        ** TESTS=12 PASS=12 FAIL=0 SKIP=0                                21290.01           0.49      43047.58  **
+                                                        **********************************************************************************************************

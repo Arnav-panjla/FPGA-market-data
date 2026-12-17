@@ -1,0 +1,22 @@
+rm -f /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/compare2x2.xml
+rm -f /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/compare2x2.xml
+COCOTB_TEST_MODULES=test_book_compare COCOTB_TESTCASE=  COCOTB_TOPLEVEL=book_compare TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/profile_compare2x2/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /tmp/p01_cocotb_venv311/bin/python3.11
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20260421
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /tmp/p01_cocotb_venv311/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_book_compare.compare_every_cycle (1/1)
+ 40321.00ns INFO     cocotb.book_compare                Compared 4032 cycles at 2 slots / 2 bins; all statuses covered
+ 40321.00ns INFO     cocotb.regression                  test_book_compare.compare_every_cycle passed
+ 40321.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_book_compare.compare_every_cycle   PASS       40321.00           4.00      10092.01  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                       40321.00           4.00      10089.34  **
+                                                        ***********************************************************************************************

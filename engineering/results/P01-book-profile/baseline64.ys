@@ -1,0 +1,4 @@
+read_slang --top book_param -G ORDER_CAP=64 -G WINDOW=16 /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/rtl/orderbook/book_param.sv
+proc
+opt
+write_json "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/baseline64.coarse.json"

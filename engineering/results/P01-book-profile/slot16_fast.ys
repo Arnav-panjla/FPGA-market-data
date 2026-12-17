@@ -1,0 +1,7 @@
+read_slang --top book_slot_ram -G ORDER_CAP=16 -G WINDOW=16 /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/rtl/orderbook/book_slot_ram.sv
+proc
+opt
+write_json "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/slot16_fast.coarse.json"
+scratchpad -copy abc9.script.default.fast abc9.script
+synth_xilinx -family xc7
+write_json "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/slot16_fast.netlist.json"

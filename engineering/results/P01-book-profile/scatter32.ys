@@ -1,0 +1,6 @@
+read_slang --top book_param_scatter -G ORDER_CAP=32 -G WINDOW=16 /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/rtl/orderbook/book_param_scatter.sv
+proc
+opt
+write_json "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/scatter32.coarse.json"
+synth_xilinx -family xc7
+write_json "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/engineering/results/P01-book-profile/scatter32.netlist.json"
