@@ -1,0 +1,123 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S10-I2",
+  "session": 10,
+  "status": "completed",
+  "claim_class": "elaboration_plus_developer_simulation",
+  "independent_verification": false,
+  "simulation_verified": true,
+  "simulation_scope": "Icarus differential sanity against book_param at ORDER_CAP 4 and 16, WINDOW 16. Not the C++ reference, not cocotb, and not an independent verifier.",
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "timing_verified": false,
+  "memory_inference_verified": false,
+  "md_book_integrated": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "published_sha256": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+  "sha256": {
+    "path": "rtl/orderbook/book_slot_ram.sv",
+    "algorithm": "SHA-256",
+    "digest": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+  },
+  "initiation_interval": {
+    "accept_to_accept": "ORDER_CAP+2 cycles",
+    "when_replace_writes_two_addresses": "ORDER_CAP+3 cycles",
+    "header": "Initiation interval: ORDER_CAP+2 cycles, plus 1 when replace writes two addresses.",
+    "cmd_ready": "High only in idle while rst_n is high. Low through the walk, the commit write, and a moving replace's second write.",
+    "claim": "simulation verified in the developer sanity suite; not separately measured on hardware"
+  },
+  "microarchitecture": {
+    "slot_storage": "one synchronous memory addressed by slot index",
+    "word": "{reference[63:0], side[7:0], shares[31:0], price[31:0]}",
+    "compare": "one slot per cycle, addresses 0 through ORDER_CAP-1",
+    "commit_operand": "cap_word captured on the matching walk cycle; the write cycle does not read",
+    "free_slot": "lowest clear bit in the valid bitmap",
+    "replace_destination": "lowest free index after the hit slot is treated as free; a different slot takes a second write",
+    "levels": "register arrays, updated once on the commit edge",
+    "hash_table": false,
+    "parallel_slot_ports": false,
+    "reset": "clears the valid bitmap, level arrays, overflow_sticky, rsp_*, and the walker; does not write slot memory"
+  },
+  "read_only_dependencies": [
+    {
+      "path": "rtl/orderbook/book_param.sv",
+      "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+      "role": "behavior reference for the developer sanity; not edited"
+    },
+    {
+      "path": "rtl/orderbook/book_param_scatter.sv",
+      "sha256": "25af0acf4e7fb6f2470168b5c5d9e1075dde318b22322047943f47768ec63ec4",
+      "role": "not compiled and not edited"
+    },
+    {
+      "path": "rtl/top/md_book.sv",
+      "sha256": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+      "role": "not integrated and not edited"
+    }
+  ],
+  "files_changed": [
+    "rtl/orderbook/book_slot_ram.sv",
+    "engineering/results/P01-S10-I2.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s book_slot_ram -Pbook_slot_ram.ORDER_CAP=4 -Pbook_slot_ram.WINDOW=16 -o /tmp/p01_s10_i2_cap4.vvp rtl/orderbook/book_slot_ram.sv",
+      "exit_code": 0,
+      "purpose": "elaborate book_slot_ram at ORDER_CAP 4 and WINDOW 16",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s book_slot_ram -Pbook_slot_ram.ORDER_CAP=16 -Pbook_slot_ram.WINDOW=16 -o /tmp/p01_s10_i2_cap16.vvp rtl/orderbook/book_slot_ram.sv",
+      "exit_code": 0,
+      "purpose": "elaborate book_slot_ram at ORDER_CAP 16 and WINDOW 16",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/orderbook/book_slot_ram.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "publish the new digest and record the untouched dependencies",
+      "stdout_summary": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d rtl/orderbook/book_slot_ram.sv"
+    }
+  ],
+  "developer_sanity": {
+    "retained_in_project": false,
+    "reference": "book_param at the hash above",
+    "ORDER_CAP_4": {
+      "exit_code": 0,
+      "result": "errors=0"
+    },
+    "ORDER_CAP_16": {
+      "exit_code": 0,
+      "result": "errors=0"
+    },
+    "checked": [
+      "responses, sticky, both level arrays, and best bid/ask match book_param after cmd_ready returns",
+      "valid bitmap and live slot words match book_param",
+      "accept-to-accept gap is ORDER_CAP+2, and ORDER_CAP+3 on the command after a two-write replace",
+      "failed checks produce zero memory writes; add, execute, cancel, delete, and in-place replace write one address; a moving replace writes two",
+      "reset clears the bitmap and levels and leaves the captured slot word in memory; that reference is then unknown",
+      "reset during the walk writes no slot word",
+      "execution price above 2000000000 does not set sticky",
+      "uint64 level wrap on add and replace, reached by depositing a near-max bid bin"
+    ]
+  },
+  "decisions": [
+    "No slot-array ports. The valid bitmap and the price levels are registers. The slot payload is one synchronous memory with a mutually exclusive read and write, so a write cycle does not read the addressed word.",
+    "While idle the read address is 0. The accepting edge captures slot 0, and the next ORDER_CAP cycles compare addresses 0 through ORDER_CAP-1. That is what makes the published interval ORDER_CAP+2 with a one-cycle read.",
+    "Every accepted opcode takes the full walk, including a failing check and a bad opcode. Commit uses the captured hit word. A moving replace clears the hit slot on the commit edge and writes the destination on the next edge. Levels and rsp_* update once, on the commit edge."
+  ],
+  "limitations": [
+    "No synthesis. Memory inference, timing, utilization, and power were not measured.",
+    "md_book was not integrated. book_param.sv and book_param_scatter.sv were not edited.",
+    "The differential sanity is a developer run against book_param. It is not an independent verification and it is not the C++ reference order book.",
+    "The uint64 wrap case deposited the bin total. It was not reached by adding uint32 shares until the bin filled.",
+    "The sanity testbench was not written into the project."
+  ],
+  "unresolved_issues": [],
+  "next_action": null
+}

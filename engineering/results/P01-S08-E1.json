@@ -1,0 +1,91 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S08-E1",
+  "session": 8,
+  "status": "completed",
+  "claim_class": "read_only_evidence_closure",
+  "independent_verification": false,
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "recompute RTL digests at S08 closure (no suite rerun)",
+      "stdout_summary": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b  rtl/top/md_book.sv; 529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f  rtl/itch/seq_track.sv"
+    }
+  ],
+  "rtl_sha256_at_closure": {
+    "rtl/top/md_book.sv": {
+      "expected_integration": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+      "recomputed": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+      "match": true,
+      "session_08_edit_detected": false
+    },
+    "rtl/itch/seq_track.sv": {
+      "expected": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+      "recomputed": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+      "match": true
+    }
+  },
+  "sequence_tracking": {
+    "status": "closed",
+    "summary": "Session 07 md_book + seq_track integration is present on disk; independent cocotb gate passed at seed 20260421 on the published integration hash.",
+    "evidence_paths": [
+      "engineering/results/P01-S07-I1.json",
+      "engineering/results/P01-S07-V1.json",
+      "rtl/top/md_book.sv",
+      "rtl/itch/seq_track.sv"
+    ],
+    "checks": {
+      "md_book_hash_matches_published": true,
+      "seq_track_hash_matches_published": true,
+      "random_seed": 20260421,
+      "md_book_legacy_suite": "12/12",
+      "integration_suite": "13/13",
+      "seq_track_suite": "6/6",
+      "verifier_verdict": "PASS",
+      "source": "engineering/results/P01-S07-V1.json (not rerun in P01-S08-E1)"
+    }
+  },
+  "latency_baseline": {
+    "status": "closed",
+    "summary": "Corrected single-message cycle anchors 30/18/19 are recorded for the baseline overlapping no-backpressure case.",
+    "evidence_paths": [
+      "engineering/results/P01-S07-E1.json",
+      "engineering/results/P01-S07-E1-sim-metrics.json",
+      "tb/test_md_latency.py"
+    ],
+    "single_message_anchors_cycles": {
+      "first_beat_to_itch": 30,
+      "last_beat_to_itch": 18,
+      "last_beat_to_book": 19,
+      "condition": "one_message, overlapping, no MAC/output backpressure",
+      "source_field": "P01-S07-E1.json single_message_anchors"
+    },
+    "hash_note": {
+      "current_md_book_at_closure": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+      "md_book_in_P01_S07_E1_gate": "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7",
+      "latency_suite_rerun_this_task": false,
+      "interpretation": "Closure accepts the repaired anchor values from P01-S07-E1; latency Makefile was not re-executed against the integration hash in this read-only task."
+    }
+  },
+  "optimized_book_latency_comparison": {
+    "status": "pending",
+    "blocked_on": "P01-S08-I1",
+    "evidence_paths": []
+  },
+  "unsupported_claims": [
+    "missing-message reconstruction or recovery",
+    "hardware or post-route latency",
+    "optimized-book latency delta vs baseline"
+  ],
+  "limitations": [
+    "No cocotb or latency Makefile rerun in P01-S08-E1; suite and anchor acceptance is from existing JSON only.",
+    "P01-S07-I1 behavior_contract: integration does not recover missing messages; book_current is !stale with exact-sequence resync only.",
+    "P01-S07-V1 notes principal non–same-model-family adversarial review still outstanding for production semantics."
+  ],
+  "files_changed": [
+    "engineering/results/P01-S08-E1.json"
+  ],
+  "unresolved_issues": []
+}

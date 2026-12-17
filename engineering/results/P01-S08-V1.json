@@ -1,0 +1,72 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S08-V1",
+  "status": "completed",
+  "verdict": "PASS",
+  "claim_class": "simulation_verified",
+  "independent_verification": true,
+  "review_class": "same-model-family",
+  "integration_gate": true,
+  "random_seed": 20260421,
+  "published_sha256": {
+    "rtl/top/md_book.sv": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
+  },
+  "implementer_evidence": "engineering/results/P01-S08-I1.json",
+  "book_impl_contract": {
+    "parameter": "BOOK_IMPL",
+    "0": "book_param",
+    "1": "book_param_scatter",
+    "default": 0
+  },
+  "test_harness_correction": {
+    "file": "tb/test_md_book_diff.py",
+    "issue": "MoldUDP64 first_sequence allocator incremented by one per datagram instead of by ITCH message_count",
+    "symptom_first_run": "timeout at trace tag packet_two_first (expected seq gap after two-message datagram)",
+    "fix": "alloc_first_seq(message_count) advances next first_sequence by message count; stall loop uses per-packet alloc"
+  },
+  "coverage_notes": {
+    "packet_uint64_level_overflow": "not_claimed",
+    "reason": "At ORDER_CAP=16 and uint32 ITCH shares, packet-level uint64 level overflow is unreachable; trace includes max-share packing checkpoint only"
+  },
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "pre-sim hash gate",
+      "stdout_summary": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=\"../.venv/bin:$PATH\" make -f Makefile.bookdiff verify-bookdiff RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "dual BOOK_IMPL trace record and compare",
+      "stdout_summary": "hash gate OK; BOOK_IMPL=0 PASS 1/1; BOOK_IMPL=1 PASS 1/1; traces match; verify-bookdiff OK"
+    }
+  ],
+  "results": {
+    "hash_gate": { "pass": 1, "fail": 0 },
+    "cocotb_book_impl_0": { "tests": 1, "pass": 1, "fail": 0, "trace_points": 65 },
+    "cocotb_book_impl_1": { "tests": 1, "pass": 1, "fail": 0, "trace_points": 65 },
+    "trace_compare": { "pass": 1, "fail": 0 },
+    "total_gate": { "pass": 3, "fail": 0 }
+  },
+  "mismatched_scenarios": [],
+  "scenario_tags_in_trace": [
+    "add_best_bid", "execute", "add_ask", "execute_with_price", "cancel", "delete", "replace",
+    "multi_msg_first", "multi_msg_second", "packet_two_first", "packet_two_second",
+    "best_bins_0", "cap_fill_*", "cap_reject", "qty_pack_*", "malformed_no_book", "seq_gap",
+    "seq_resync", "duplicate_suppressed", "stall_*", "post_reset_add"
+  ],
+  "evidence_paths": [
+    "engineering/results/P01-S08-V1-run.log",
+    "tb/sim_build/md_book_diff_param/md_book_diff_trace.json",
+    "tb/sim_build/md_book_diff_scatter/md_book_diff_trace.json"
+  ],
+  "limitations": [
+    "No synthesis or timing.",
+    "Equivalence is trace-level on shared packet stimulus (responses, best bid/ask, book_current/seq, ordering).",
+    "same-model-family review only; not adversarial RTL audit."
+  ],
+  "unresolved_issues": []
+}

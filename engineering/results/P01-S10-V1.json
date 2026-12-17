@@ -1,0 +1,77 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S10-V1",
+  "status": "completed",
+  "verdict": "PASS",
+  "claim_class": "simulation_verified",
+  "independent_verification": true,
+  "review_class": "same-model-family",
+  "integration_gate": false,
+  "random_seed": 2026121616,
+  "published_sha256": {
+    "rtl/network/eth_ipv4_udp_rx.sv": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c"
+  },
+  "implementer_evidence": "engineering/results/P01-S10-I1.json",
+  "memory_precheck": {
+    "mem_available_gib": 8,
+    "threshold_gib": 2,
+    "proceed": true
+  },
+  "harness_notes": {
+    "tb_test_fixes": "hash-gate avoids cocotb.log outside sim; stall-out drives m_tready after ReadOnly",
+    "tb_makefile_fixes": "relative PAIR_SV in VERILOG_SOURCES; regenerate wrapper after clean; COCOTB_PATH includes portfolio ../../.venv/bin",
+    "cocotb_path": "Portfolio .venv required for cocotb-config; 01-fpga-market-data/.venv has no cocotb"
+  },
+  "scenarios_verified": [
+    "udp_csum_zero",
+    "odd_len_nonzero_udp_csum",
+    "good_nonzero_udp_csum",
+    "bad_nonzero_udp_csum",
+    "bad_ipv4_checksum",
+    "truncation",
+    "trailing_bytes",
+    "tuser_reject",
+    "random_input_stalls",
+    "output_stable_while_stalled"
+  ],
+  "equivalence_method": "Lockstep cycle compare of base_s_tready vs inc_s_tready and all m_* on shared stimulus; fail if inc emits without base; inc s_tready after tlast before base receive",
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/network/eth_ipv4_udp_rx.sv rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+      "exit_code": 0,
+      "purpose": "pre-sim hash gate",
+      "stdout_summary": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e; dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=\"../../.venv/bin:../.venv/bin:$PATH\" make -f Makefile.csum_inc verify-csum-inc RANDOM_SEED=2026121616",
+      "exit_code": 0,
+      "purpose": "independent lockstep cocotb (portfolio .venv required for cocotb-config)",
+      "stdout_summary": "hash gate OK; TESTS=1 PASS=1 FAIL=0; verify-csum-inc PASS"
+    }
+  ],
+  "results": {
+    "hash_gate": { "pass": 1, "fail": 0 },
+    "cocotb_lockstep": { "tests": 1, "pass": 1, "fail": 0, "sim_time_ns": 2830 }
+  },
+  "evidence_paths": [
+    "engineering/results/P01-S10-V1-run.log",
+    "tb/results.xml",
+    "tb/sim_build/eth_csum_inc/sim.vvp"
+  ],
+  "limitations": [
+    "No latency, LUT, frequency, utilization, power, or hardware claims.",
+    "Equivalence is per-cycle stream behavior on listed scenarios only; not adversarial RTL audit.",
+    "eth_ipv4_udp_rx_csum_inc is not wired into md_rx_pipe; production path still uses eth_ipv4_udp_rx.",
+    "same-model-family verifier harness; principal should obtain Grok adversarial review for production adoption."
+  ],
+  "unsupported_claims": [
+    "latency_improvement",
+    "lut_reduction",
+    "utilization",
+    "frequency"
+  ],
+  "unresolved_issues": []
+}

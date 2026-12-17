@@ -1,0 +1,331 @@
+P01-S10-I1 eth_csum_inc hash gate OK
+PATH="/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin:/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/.venv/bin:$PATH" make -f Makefile.csum_inc clean
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/tb'
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/tb'
+PATH="/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin:/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/.venv/bin:$PATH" make -f Makefile.csum_inc sim_build/eth_csum_inc/tb_eth_ipv4_udp_rx_pair.sv sim
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/tb'
+rm -f results.xml
+/usr/bin/iverilog -o sim_build/eth_csum_inc/sim.vvp -s tb_eth_ipv4_udp_rx_pair -g2012 -g2012 -Wall -f sim_build/eth_csum_inc/cmds.f  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/rtl/network/eth_ipv4_udp_rx.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/rtl/network/eth_ipv4_udp_rx_csum_inc.sv sim_build/eth_csum_inc/tb_eth_ipv4_udp_rx_pair.sv
+rm -f results.xml
+COCOTB_TEST_MODULES=test_eth_csum_inc COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_eth_ipv4_udp_rx_pair TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/eth_csum_inc/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 2026121616
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_eth_csum_inc.test_csum_inc_lockstep_equivalence (1/1)
+     0.00ns INFO     test                               GATE_OK P01-S10-I1 eth_csum_inc hashes {'rtl/network/eth_ipv4_udp_rx.sv': 'f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e', 'rtl/network/eth_ipv4_udp_rx_csum_inc.sv': 'dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c'}
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+     0.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/axis.py:302: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.bus.tvalid.setimmediatevalue(self._valid_init)
+     0.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/axis.py:315: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          s.setimmediatevalue(v)
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+     0.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/reset.py:59: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(reset_signal)
+     0.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+     0.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/axis.py:372: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          self._run_cr.kill()
+    50.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+    70.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b"\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\'\x124\x00\x00@\x11\xe5>\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x13\x00\x00no-udp-csum"), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=70000, sim_time_end=None)
+   290.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/tb/test_eth_csum_inc.py:291: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          mon_task.kill()
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   290.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   340.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   340.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\x1f\x124\x00\x00@\x11\xe5F\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x0b\x82\x0eodd'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=360000, sim_time_end=None)
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   560.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   610.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   610.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   610.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   630.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00"\x124\x00\x00@\x11\xe5C\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x0e\x17lchk-ok'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=630000, sim_time_end=None)
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   830.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+   880.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   880.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   880.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   880.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+   900.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00(\x124\x00\x00@\x11\xe5=\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x14\xd0\xa0bad-udp-csum'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=900000, sim_time_end=None)
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1100.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1150.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1150.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1150.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1150.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1150.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1170.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\x1e\x124\x00\x00@\x11\xde\xad\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\n\x00\x00cs'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=1170000, sim_time_end=None)
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1360.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1410.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1430.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\x1c\x124\x00\x00@\x11\xe5I\xc0\xa8\x01\x01'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=1430000, sim_time_end=None)
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1600.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1650.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1670.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\x1f\x124\x00\x00@\x11\xe5F\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x0b\x00\x00pad\x00\x00\x00\x00'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=1670000, sim_time_end=None)
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1870.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1920.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  1940.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00\x1f\x124\x00\x00@\x11\xe5F\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x0b\x00\x00err'), tkeep=None, tid=None, tdest=None, tuser=1, sim_time_start=1940000, sim_time_end=None)
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2130.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2180.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2200.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00A\x124\x00\x00@\x11\xe5$\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00-j|\x9c\xd3\x0bhg\xb9\xb2\xf9h\x8f\xc1\xbf\xa6\x94\x14M\xd2 :V-\xe8\xda:F@\xd0Z\x98(8\x9e\xb7\xd5\x93\xc0\xfb'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=2200000, sim_time_end=None)
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   cocotbext-axi version 0.1.28
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Copyright (c) 2020-2025 Alex Forencich
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   https://github.com/alexforencich/cocotbext-axi
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source configuration:
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Byte size: 8 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     Data width: 64 bits (8 bytes)
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   AXI stream source signals:
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdata width: 64 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tdest: not present
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tid: not present
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tkeep width: 8 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tlast width: 1 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tready width: 1 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tuser width: 1 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s     tvalid width: 1 bits
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2520.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2570.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   Reset de-asserted
+  2590.00ns INFO     cocotb.tb_eth_ipv4_udp_rx_pair.s   TX frame: AxiStreamFrame(tdata=bytearray(b'\x01\x02\x03\x04\x05\x06\xaa\xbb\xcc\xdd\xee\xff\x08\x00E\x00\x00/\x124\x00\x00@\x11\xe56\xc0\xa8\x01\x01\xc0\xa8\x01\x02\x13\x88\x13\x89\x00\x1b\xf4\x1bstall-out-bytes-xyz'), tkeep=None, tid=None, tdest=None, tuser=0, sim_time_start=2590000, sim_time_end=None)
+  2830.00ns INFO     cocotb.regression                  test_eth_csum_inc.test_csum_inc_lockstep_equivalence passed
+  2830.00ns INFO     cocotb.regression                  **************************************************************************************************************
+                                                        ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************
+                                                        ** test_eth_csum_inc.test_csum_inc_lockstep_equivalence   PASS        2830.00           0.20      14149.25  **
+                                                        **************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                       2830.00           0.20      14100.67  **
+                                                        **************************************************************************************************************
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/01-fpga-market-data/tb'
+verify-csum-inc: baseline vs eth_ipv4_udp_rx_csum_inc lockstep equivalence PASS

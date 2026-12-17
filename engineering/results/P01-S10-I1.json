@@ -1,0 +1,89 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S10-I1",
+  "status": "completed",
+  "claim_class": "implementer_simulation",
+  "independent_verification": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "latency_claimed": false,
+  "utilization_claimed": false,
+  "frequency_claimed": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "published_sha256": {
+    "rtl/network/eth_ipv4_udp_rx.sv": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c"
+  },
+  "sha256": {
+    "path": "rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+    "algorithm": "SHA-256",
+    "digest": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+    "files": {
+      "rtl/network/eth_ipv4_udp_rx.sv": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+      "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c"
+    }
+  },
+  "sha256_path": "rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+  "read_only_dependencies": [
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+      "role": "unchanged baseline parser"
+    }
+  ],
+  "files_changed": [
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+    "engineering/results/P01-S10-I1.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s eth_ipv4_udp_rx_csum_inc -o /tmp/p01_s10_i1_elab.vvp rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+      "exit_code": 0,
+      "purpose": "required RTL compile",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "/tmp/p01_s10_i1",
+      "command": "make -f \"$(cocotb-config --makefiles)/Makefile.sim\" SIM=icarus TOPLEVEL=tb_eth_ipv4_udp_rx_pair TOPLEVEL_LANG=verilog VERILOG_SOURCES=\"01-fpga-market-data/rtl/network/eth_ipv4_udp_rx.sv 01-fpga-market-data/rtl/network/eth_ipv4_udp_rx_csum_inc.sv /tmp/p01_s10_i1/tb_eth_ipv4_udp_rx_pair.sv\" COCOTB_TEST_MODULES=test_lockstep SIM_BUILD=/tmp/p01_s10_i1/sim COMPILE_ARGS=\"-g2012 -Wall\"",
+      "exit_code": 0,
+      "purpose": "author lockstep against eth_ipv4_udp_rx; not P01-S10-V1",
+      "stdout_summary": "P01-S10-I1 author lockstep frames=90 payloads=53 mismatches=0; TEST PASS",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/network/eth_ipv4_udp_rx_csum_inc.sv rtl/network/eth_ipv4_udp_rx.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the new parser and the unchanged baseline",
+      "stdout_summary": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c rtl/network/eth_ipv4_udp_rx_csum_inc.sv; f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e rtl/network/eth_ipv4_udp_rx.sv"
+    }
+  ],
+  "author_lockstep": {
+    "independent": false,
+    "oracle": "rtl/network/eth_ipv4_udp_rx.sv",
+    "oracle_sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+    "frames": 90,
+    "payloads": 53,
+    "mismatches": 0,
+    "result": "pass",
+    "coverage_note": "Back-to-back frames without reset, odd and even UDP lengths, checksum 0, bad IPv4 and UDP checksums, truncation, trailing bytes, tuser, VLAN, fragments, IHL, input stalls, and a stalled payload beat. Stimulus was not the P01-S10-V1 runner."
+  },
+  "decisions": [
+    "One frame store and the receive, decide, transmit states are unchanged. s_tready is high only in receive. The decide cycle folds the two accumulators and compares each with 16'hFFFF. It does not scan udp_len.",
+    "A stored beat adds IPv4 header words and UDP words from s_tdata. The UDP sum keeps the baseline pseudo-header, adds the UDP length field twice, and pads an odd final datagram byte as {byte, 8'h00}.",
+    "UDP checksum 0 skips the UDP compare. IPv4 is still checked. A bad or malformed frame returns to receive and emits no payload.",
+    "The module is not instantiated by md_rx_pipe. eth_ipv4_udp_rx.sv was not edited."
+  ],
+  "limitations": [
+    "Author lockstep only. P01-S10-V1 has not run against the published hashes.",
+    "No latency, LUT, frequency, utilization, power, or hardware result is claimed.",
+    "The pipeline still uses eth_ipv4_udp_rx."
+  ],
+  "unresolved_issues": [
+    "P01-S10-V1 has not been executed against published_sha256 rtl/network/eth_ipv4_udp_rx_csum_inc.sv dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c."
+  ],
+  "next_action": "Independent P01-S10-V1 against published SHA-256 dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c and baseline f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e."
+}

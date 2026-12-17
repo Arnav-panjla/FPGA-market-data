@@ -1,0 +1,165 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S11-RECOVER",
+  "session": 11,
+  "status": "completed",
+  "claim_class": "recovery_audit",
+  "method": "Read-only classification from on-disk RTL and engineering/results JSON; SHA-256 recomputed locally; no tests or synthesis rerun.",
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/orderbook/book_slot_ram.sv rtl/network/eth_ipv4_udp_rx_csum_inc.sv rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "recompute digests for cited RTL at recovery time"
+    }
+  ],
+  "sha256_recomputed": {
+    "rtl/orderbook/book_slot_ram.sv": {
+      "expected": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+      "actual": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+      "match": true
+    },
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": {
+      "expected": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+      "actual": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+      "match": true
+    },
+    "rtl/top/md_book.sv": {
+      "expected": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+      "actual": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+      "match": true
+    }
+  },
+  "md_book_default_stack": {
+    "BOOK_IMPL_default": 0,
+    "book_module_default": "book_param",
+    "rx_parser_in_md_rx_pipe": "eth_ipv4_udp_rx",
+    "incremental_csum_in_pipeline": false,
+    "book_slot_ram_in_md_book": false,
+    "source": "rtl/top/md_book.sv headers and parameters; rtl/top/md_rx_pipe.sv instantiates eth_ipv4_udp_rx; P01-S10-I1 and P01-S10-V1 limitations"
+  },
+  "items": [
+    {
+      "id": "memory_oriented_book",
+      "rtl_path": "rtl/orderbook/book_slot_ram.sv",
+      "evidence_json": [
+        "engineering/results/P01-S10-I2.json",
+        "engineering/results/P01-S10-V2.json"
+      ],
+      "recovery_status": "independently_verified",
+      "scope_note": "Standalone module equivalence vs book_param at ORDER_CAP=4 WINDOW=4 (cocotb matrix). Not integrated into md_book.",
+      "verdicts_from_json": {
+        "P01-S10-I2": {
+          "status": "completed",
+          "independent_verification": false,
+          "simulation_verified": true,
+          "synthesis_verified": false,
+          "md_book_integrated": false,
+          "published_sha256": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+        },
+        "P01-S10-V2": {
+          "status": "completed",
+          "verdict": "PASS",
+          "independent_verification": true,
+          "memory_inference_verified": false,
+          "published_sha256": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+        }
+      },
+      "md_book_integration_status": "not_started"
+    },
+    {
+      "id": "incremental_checksum",
+      "rtl_path": "rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+      "evidence_json": [
+        "engineering/results/P01-S10-I1.json",
+        "engineering/results/P01-S10-V1.json"
+      ],
+      "recovery_status": "independently_verified",
+      "scope_note": "Lockstep cocotb equivalence to eth_ipv4_udp_rx on listed scenarios; not wired into md_rx_pipe.",
+      "verdicts_from_json": {
+        "P01-S10-I1": {
+          "status": "completed",
+          "independent_verification": false,
+          "author_lockstep_result": "pass",
+          "published_sha256_csum_inc": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c"
+        },
+        "P01-S10-V1": {
+          "status": "completed",
+          "verdict": "PASS",
+          "independent_verification": true,
+          "integration_gate": false
+        }
+      },
+      "pipeline_integration_status": "not_started"
+    },
+    {
+      "id": "ping_pong_buffering",
+      "evidence_json": [],
+      "recovery_status": "not_started",
+      "scope_note": "No matching RTL, task JSON, or engineering result artifacts under 01-fpga-market-data."
+    },
+    {
+      "id": "sequence_integration_md_book",
+      "rtl_path": "rtl/top/md_book.sv",
+      "evidence_json": [
+        "engineering/results/P01-S08-I1.json",
+        "engineering/results/P01-S08-V1.json"
+      ],
+      "recovery_status": "independently_verified",
+      "scope_note": "md_book instantiates md_rx_pipe, seq_track, and BOOK_IMPL-selected book; end-to-end trace verification BOOK_IMPL 0 and 1.",
+      "verdicts_from_json": {
+        "P01-S08-I1": {
+          "status": "completed",
+          "independent_verification": false,
+          "simulation_verified": false,
+          "published_sha256": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+          "BOOK_IMPL_default": 0
+        },
+        "P01-S08-V1": {
+          "status": "completed",
+          "verdict": "PASS",
+          "independent_verification": true,
+          "integration_gate": true,
+          "published_sha256": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
+        }
+      }
+    },
+    {
+      "id": "synthesis_new_book_slot_ram",
+      "rtl_path": "rtl/orderbook/book_slot_ram.sv",
+      "evidence_json": [
+        "engineering/results/P01-S10-I2.json",
+        "engineering/results/P01-S10-V2.json"
+      ],
+      "recovery_status": "not_started",
+      "scope_note": "P01-S10-I2/V2 explicitly record synthesis_verified false and memory_inference_verified false. P01-book-profile synthesis covers book_param / book_param_scatter only, not book_slot_ram.",
+      "verdicts_from_json": {
+        "P01-S10-I2": { "synthesis_verified": false, "memory_inference_verified": false },
+        "P01-S10-V2": { "memory_inference_verified": false }
+      },
+      "related_legacy_synthesis": {
+        "artifact": "engineering/results/P01-book-profile.json",
+        "targets": "book_param and book_param_scatter",
+        "not_book_slot_ram": true
+      }
+    }
+  ],
+  "files_changed": [
+    "engineering/results/P01-S11-RECOVER.json"
+  ],
+  "evidence_paths": [
+    "engineering/results/P01-S11-RECOVER.json",
+    "engineering/results/P01-S10-I1.json",
+    "engineering/results/P01-S10-V1.json",
+    "engineering/results/P01-S10-I2.json",
+    "engineering/results/P01-S10-V2.json",
+    "engineering/results/P01-S08-I1.json",
+    "engineering/results/P01-S08-V1.json"
+  ],
+  "unresolved_issues": [
+    "book_slot_ram and eth_ipv4_udp_rx_csum_inc are verified standalone but not integrated into md_book / md_rx_pipe.",
+    "ping-pong buffering has no project artifacts.",
+    "book_slot_ram memory inference and FPGA mapping are unmeasured."
+  ],
+  "errors": []
+}

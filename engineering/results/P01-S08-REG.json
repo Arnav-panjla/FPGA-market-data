@@ -1,0 +1,38 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S08-REG",
+  "status": "completed",
+  "verdict": "PASS",
+  "claim_class": "simulation_verified",
+  "independent_verification": true,
+  "review_class": "same-model-family",
+  "random_seed": 20260421,
+  "published_sha256": {
+    "rtl/top/md_book.sv": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
+  },
+  "book_impl_default": 0,
+  "implementer_evidence": "engineering/results/P01-S08-I1.json",
+  "harness_correction": {
+    "file": "tb/test_md_book.py",
+    "change": "hash gate prefers P01-S08-I1 published_sha256 over P01-S07-I1 / P01-T024"
+  },
+  "command": {
+    "cwd": "01-fpga-market-data/tb",
+    "command": "PATH=\"../../.venv/bin:$PATH\" make -f Makefile.bookpipe verify-bookpipe RANDOM_SEED=20260421",
+    "exit_code": 0
+  },
+  "results": {
+    "cocotb_md_book": { "tests": 12, "pass": 12, "fail": 0, "skip": 0 }
+  },
+  "scatter_rerun_required": false,
+  "scatter_equivalence_evidence": "engineering/results/P01-S08-V1.json",
+  "evidence_paths": [
+    "engineering/results/P01-S08-REG.json",
+    "tb/test_md_book.py"
+  ],
+  "limitations": [
+    "same-model-family review only; not adversarial RTL audit.",
+    "BOOK_IMPL=0 default path only; scatter parity not re-run in this task."
+  ],
+  "unresolved_issues": []
+}

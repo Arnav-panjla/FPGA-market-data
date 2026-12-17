@@ -1,0 +1,79 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S09-E1",
+  "session": 9,
+  "status": "completed",
+  "claim_class": "read_only_evidence_closure",
+  "independent_verification": false,
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv",
+      "exit_code": 0,
+      "purpose": "snapshot gate before sequence-integration closure (no suite rerun)",
+      "stdout_summary": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb  rtl/top/md_book.sv"
+    }
+  ],
+  "rtl_sha256_at_closure": {
+    "rtl/top/md_book.sv": {
+      "expected": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+      "recomputed": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+      "match": true
+    }
+  },
+  "seq_track_integration": {
+    "instantiated_in_md_book": true,
+    "instance": "seq_track u_seq",
+    "source_anchors": {
+      "file": "rtl/top/md_book.sv",
+      "instantiation_line": 205
+    },
+    "wiring_summary": "meta_valid, session, first_sequence, and message_count from md_rx_pipe mold path drive u_seq; stale, gap, duplicate, and session_change qualify book apply."
+  },
+  "sequence_tracking": {
+    "status": "closed",
+    "summary": "Sequence integration is present and wired on published md_book snapshot eebfbe0c…; cocotb and latency evidence on that hash accepted without rerun.",
+    "stale_book_rule": [
+      "book_current is logically !stale: stale clears on reset and when seq_track accepts a datagram whose first sequence exactly matches the expected sequence; it does not clear merely because a later datagram carries a larger sequence number.",
+      "Book commands apply only when stale, gap, duplicate, and session_change are all low (first accepted datagram and same-session in-order datagrams).",
+      "A MoldUDP64 data gap does not advance the expected sequence; heartbeat and end-of-session metadata do not pulse the book.",
+      "This integration does not request, reconstruct, or recover missing messages; gap, duplicate, out-of-order, and session-change datagrams are consumed without book pulses."
+    ],
+    "evidence_paths": [
+      "rtl/top/md_book.sv",
+      "engineering/results/P01-S08-E1.json",
+      "engineering/results/P01-S08-V1.json",
+      "engineering/results/P01-S08-REG.json",
+      "engineering/results/P01-S08-LAT.json"
+    ],
+    "checks": {
+      "md_book_hash_matches_published": true,
+      "seq_track_instantiated_and_connected": true,
+      "random_seed": 20260421,
+      "md_book_regression": "12/12",
+      "differential_verifier": "PASS (65-point traces equal, BOOK_IMPL 0 vs 1)",
+      "latency_n_per_scenario": 31,
+      "single_message_anchors_cycles": {
+        "first_beat_to_itch": 30,
+        "last_beat_to_itch": 18,
+        "last_beat_to_book": 19,
+        "condition": "one_message, overlapping, no MAC/output backpressure"
+      },
+      "suite_rerun_this_task": false,
+      "evidence_source": "P01-S08-* JSON artifacts only"
+    }
+  },
+  "unsupported_claims": [
+    "missing-message reconstruction or recovery",
+    "hardware or post-route latency",
+    "adversarial RTL audit of seq_track wiring"
+  ],
+  "limitations": [
+    "No cocotb or latency Makefile rerun in P01-S09-E1; acceptance is hash match plus RTL read of u_seq plus prior S08 evidence.",
+    "P01-S08-E1 sequence_tracking closure referenced prior integration hash; this task re-anchors closure on eebfbe0c… with explicit instantiation check."
+  ],
+  "files_changed": [
+    "engineering/results/P01-S09-E1.json"
+  ],
+  "unresolved_issues": []
+}

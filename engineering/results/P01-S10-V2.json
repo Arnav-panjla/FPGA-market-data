@@ -1,0 +1,79 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S10-V2",
+  "session": 10,
+  "status": "completed",
+  "verdict": "PASS",
+  "review_class": "same-model-family",
+  "independent_verification": true,
+  "claim_class": "cocotb_committed_result_equivalence",
+  "memory_inference_verified": false,
+  "md_book_pipeline_latency_claimed": false,
+  "published_sha256": {
+    "rtl/orderbook/book_slot_ram.sv": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+  },
+  "sha256_verification": {
+    "path": "rtl/orderbook/book_slot_ram.sv",
+    "expected": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "recomputed": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+    "match": true,
+    "gate_json": "engineering/results/P01-S10-I2.json"
+  },
+  "host_mem_available_kib_at_start": 9999560,
+  "mem_gate_threshold_kib": 2097152,
+  "mem_gate": "pass",
+  "simulator": "Icarus Verilog 13.0 (stable) + cocotb 2.1.0",
+  "configuration": {
+    "ORDER_CAP": 4,
+    "WINDOW": 4,
+    "RANDOM_SEED": 2026121622
+  },
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "make -f Makefile.slotram verify-slotram",
+      "exit_code": 0,
+      "purpose": "hash gate + committed-result matrix vs book_param (rerun after harness fix)"
+    }
+  ],
+  "testbench_changes": [
+    "tb/test_book_slot_ram.py: pulse slot_cmd_valid for one accepting edge only (no held-valid re-accept when cmd_ready returns)",
+    "tb/test_book_slot_ram.py: corrected matrix level/best expectations; LogicArray level-wrap deposit"
+  ],
+  "prior_run_note": {
+    "verdict_was": "FAIL",
+    "root_cause": "harness held slot_cmd_valid high into the idle cycle after commit, so book_slot_ram accepted the same command twice (e.g. execute_with_price rsp_remaining ref=2 slot=0). Not an RTL share bug.",
+    "rtl_unchanged": true
+  },
+  "results": {
+    "hash_gate": "pass",
+    "cocotb_tests": "1 pass / 0 fail / 0 skip",
+    "matrix_tags": [
+      "add",
+      "execute",
+      "execute_with_price",
+      "cancel",
+      "delete",
+      "replace_same_slot",
+      "replace_moves_slot",
+      "dup_add",
+      "unknown_ref",
+      "capacity",
+      "level_wrap",
+      "reset_lookup",
+      "back_to_back",
+      "price_window"
+    ]
+  },
+  "evidence_paths": [
+    "engineering/results/P01-S10-V2.json",
+    "tb/results.xml",
+    "tb/test_book_slot_ram.py",
+    "tb/Makefile.slotram"
+  ],
+  "unsupported_claims": [
+    "memory inference",
+    "30/18/19 md_book pipeline latency"
+  ],
+  "unresolved_issues": []
+}

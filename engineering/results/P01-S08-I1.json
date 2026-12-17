@@ -1,0 +1,169 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S08-I1",
+  "status": "completed",
+  "claim_class": "compile_only",
+  "independent_verification": false,
+  "end_to_end_verified": false,
+  "simulation_verified": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "timing_verified": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "prior_md_book_sha256": "487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b",
+  "published_sha256": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+  "sha256": {
+    "path": "rtl/top/md_book.sv",
+    "algorithm": "SHA-256",
+    "digest": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
+  },
+  "sha256_path": "rtl/top/md_book.sv",
+  "parameter_contract": {
+    "module": "md_book",
+    "name": "BOOK_IMPL",
+    "type": "int",
+    "default": 0,
+    "values": {
+      "0": {
+        "instantiates": "book_param",
+        "ORDER_CAP": 16,
+        "WINDOW": 16,
+        "instance": "u_book.g_param.u_impl"
+      },
+      "1": {
+        "instantiates": "book_param_scatter",
+        "ORDER_CAP": 16,
+        "WINDOW": 16,
+        "instance": "u_book.g_scatter.u_impl"
+      }
+    },
+    "other_values": "elaboration $error",
+    "external_ports": "unchanged; BOOK_IMPL added with default 0",
+    "event_mapping": "unchanged",
+    "sequence_gating": "unchanged",
+    "reset": "unchanged",
+    "cycle_schedule": "unchanged in the source; not resimulated in this task",
+    "command_probe": "u_book.cmd_valid and u_book.cmd_ready remain ports of instance u_book"
+  },
+  "read_only_dependencies": [
+    {
+      "path": "rtl/orderbook/book_param.sv",
+      "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+      "role": "BOOK_IMPL 0, unchanged"
+    },
+    {
+      "path": "rtl/orderbook/book_param_scatter.sv",
+      "sha256": "25af0acf4e7fb6f2470168b5c5d9e1075dde318b22322047943f47768ec63ec4",
+      "role": "BOOK_IMPL 1, unchanged"
+    },
+    {
+      "path": "rtl/itch/seq_track.sv",
+      "sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+      "role": "unchanged"
+    },
+    {
+      "path": "rtl/top/md_rx_pipe.sv",
+      "sha256": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea",
+      "role": "unchanged"
+    },
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+      "role": "unchanged parser"
+    },
+    {
+      "path": "rtl/itch/moldudp64_rx.sv",
+      "sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+      "role": "unchanged parser"
+    },
+    {
+      "path": "rtl/itch/itch_rx.sv",
+      "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+      "role": "unchanged parser"
+    },
+    {
+      "path": "rtl/orderbook/book_core.sv",
+      "sha256": "d27c5600db8b3e6408abb13e984dbf23a349ec5133ecce19cd2f6700cef310b8",
+      "role": "not compiled and not edited"
+    }
+  ],
+  "files_changed": [
+    "rtl/top/md_book.sv",
+    "engineering/results/P01-S08-I1.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -o /tmp/p01_s08_i1_impl0.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "BOOK_IMPL default 0, baseline file list without book_param_scatter.sv",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=0 -o /tmp/p01_s08_i1_impl0e.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv",
+      "exit_code": 0,
+      "purpose": "explicit BOOK_IMPL 0 with both book sources",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=1 -o /tmp/p01_s08_i1_impl1.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv",
+      "exit_code": 0,
+      "purpose": "BOOK_IMPL 1 with both book sources",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=1 -o /tmp/p01_s08_i1_impl1s.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param_scatter.sv",
+      "exit_code": 0,
+      "purpose": "BOOK_IMPL 1 elaborates without book_param.sv",
+      "compiler_warnings": "none"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=0 -o /tmp/p01_s08_i1_miss0.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param_scatter.sv",
+      "exit_code": 1,
+      "purpose": "BOOK_IMPL 0 must reference book_param",
+      "stderr_summary": "rtl/top/md_book.sv:283: error: Unknown module type: book_param"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=1 -o /tmp/p01_s08_i1_miss1.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv",
+      "exit_code": 1,
+      "purpose": "BOOK_IMPL 1 must reference book_param_scatter",
+      "stderr_summary": "rtl/top/md_book.sv:309: error: Unknown module type: book_param_scatter"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.BOOK_IMPL=2 -o /tmp/p01_s08_i1_impl2.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv",
+      "exit_code": 1,
+      "purpose": "any other BOOK_IMPL fails elaboration",
+      "stderr_summary": "ERROR: rtl/top/md_book.sv:332: BOOK_IMPL must be 0 (book_param) or 1 (book_param_scatter)"
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv rtl/orderbook/book_core.sv rtl/itch/seq_track.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv",
+      "exit_code": 0,
+      "purpose": "publish the new md_book digest and confirm dependency digests are unchanged",
+      "stdout_summary": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb rtl/top/md_book.sv; dependency digests match read_only_dependencies"
+    }
+  ],
+  "decisions": [
+    "BOOK_IMPL defaults to 0 and instantiates the existing book_param at ORDER_CAP 16 and WINDOW 16. Value 1 instantiates the existing book_param_scatter at the same capacity. The baseline module is still the default.",
+    "md_book_select, in the same file, is port wiring only. Instance name u_book is unchanged so dut.u_book.cmd_valid and dut.u_book.cmd_ready still bind. No register was added between the pipe and the book.",
+    "Event mapping, sequence gating, reset, and the md_book port list other than the new parameter were left as they were."
+  ],
+  "limitations": [
+    "Compile and elaboration only. This task does not claim independent end-to-end behavior, and it did not rerun the 31-case or comparison regressions.",
+    "No synthesis, timing, utilization, power, or hardware result. Fast ABC9 LUT counts in engineering/results/P01-book-profile.json were not rerun.",
+    "Cycle-schedule sameness is structural. It was not resimulated here.",
+    "scripts/test_book_scatter.py still asserts md_book SHA-256 487f5b993022bec8e0f7c063d30214d1dada4ce87fdcb243a33f0b29df256f1b and a textual copy into md_book_scatter.sv. Rerunning that script fails that frozen-hash assert. md_book_scatter.sv was not edited."
+  ],
+  "unresolved_issues": [
+    "P01-S08-V1 has not been executed against published_sha256 eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb."
+  ],
+  "next_action": "Independent P01-S08-V1 against published_sha256 eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb. Do not rerun the fast ABC9 LUT counts."
+}
