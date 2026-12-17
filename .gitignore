@@ -60,6 +60,9 @@ vivado*.jou
 **/pdks/
 **/.volare/
 
-# Regenerable book profiling netlists (summary records and logs are retained)
-/engineering/results/P01-book-profile/*.coarse.json
-/engineering/results/P01-book-profile/*.netlist.json
+# Cocotb overwrites this on every run
+/tb/results.xml
+
+# Regenerable book-profile output. Yosys scripts and logs stay tracked.
+/engineering/results/P01-book-profile/*.json
+/engineering/results/P01-book-profile/*.xml
