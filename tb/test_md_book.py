@@ -1,5 +1,5 @@
 # P01-T025 — independent md_book verification (Ethernet → book).
-"""Cocotb tests for rtl/top/md_book.sv at published P01-T024 SHA-256."""
+"""Cocotb tests for rtl/top/md_book.sv at published P01-S08 SHA-256."""
 
 from __future__ import annotations
 
@@ -28,8 +28,9 @@ from test_md_rx_pipe import (  # shared frame builders (P01-T023 verifier)
 )
 
 RANDOM_SEED = int(os.environ.get("RANDOM_SEED", "20260421"))
-PUBLISHED_SHA256 = "65c8342eaef2099cc39a1c7ce456f9e9ae29273549c3743bd422dd0ff9d2f5a7"
+PUBLISHED_SHA256 = "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb"
 RTL_PATH = Path(__file__).resolve().parents[1] / "rtl" / "top" / "md_book.sv"
+S08_I1_JSON = Path(__file__).resolve().parents[1] / "engineering" / "results" / "P01-S08-I1.json"
 T024_JSON = Path(__file__).resolve().parents[1] / "engineering" / "results" / "P01-T024.json"
 S07_I1_JSON = Path(__file__).resolve().parents[1] / "engineering" / "results" / "P01-S07-I1.json"
 
@@ -59,7 +60,12 @@ LENGTHS = {
 def verify_published_sha() -> str:
     assert RTL_PATH.is_file(), f"missing {RTL_PATH}"
     published = PUBLISHED_SHA256
-    if S07_I1_JSON.is_file():
+    if S08_I1_JSON.is_file():
+        data = json.loads(S08_I1_JSON.read_text(encoding="utf-8"))
+        published = str(
+            data.get("published_sha256") or data.get("sha256", {}).get("digest") or published
+        ).lower()
+    elif S07_I1_JSON.is_file():
         data = json.loads(S07_I1_JSON.read_text(encoding="utf-8"))
         published = str(
             data.get("published_sha256") or data.get("sha256", {}).get("digest") or published

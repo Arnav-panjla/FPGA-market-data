@@ -1,0 +1,94 @@
+# P01-S12-V1 — md_book integration: PARSER_IMPL × BOOK_IMPL matrix (four builds)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= md_book
+COCOTB_TEST_MODULES ?= test_md_book_configs
+
+PARSER_IMPL     ?= 0
+BOOK_IMPL       ?= 0
+export PARSER_IMPL BOOK_IMPL
+
+RANDOM_SEED     ?= 20260421
+export RANDOM_SEED
+
+MD_BOOK_CONFIG_TRACE_FILE ?= $(SIM_BUILD)/md_book_config_trace.json
+export MD_BOOK_CONFIG_TRACE_FILE
+
+VERILOG_SOURCES += $(abspath ../rtl/top/md_book.sv)
+VERILOG_SOURCES += $(abspath ../rtl/top/md_rx_pipe.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx_csum_inc.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/itch_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/seq_track.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param_scatter.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_slot_ram.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/md_book_cfg_p$(PARSER_IMPL)_b$(BOOK_IMPL)
+
+COMPILE_ARGS    += -g2012 -Wall
+COMPILE_ARGS    += -Pmd_book.BOOK_IMPL=$(BOOK_IMPL)
+COMPILE_ARGS    += -Pmd_book.PARSER_IMPL=$(PARSER_IMPL)
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+VENV_BIN        ?= $(abspath ../../.venv/bin)
+RUN_PATH        = PATH="$(VENV_BIN):$$PATH"
+
+CFG_P0B0_BUILD  = sim_build/md_book_cfg_p0_b0
+CFG_P0B1_BUILD  = sim_build/md_book_cfg_p0_b1
+CFG_P0B2_BUILD  = sim_build/md_book_cfg_p0_b2
+CFG_P1B0_BUILD  = sim_build/md_book_cfg_p1_b0
+
+TRACE_P0B0      = $(CFG_P0B0_BUILD)/md_book_config_trace.json
+TRACE_P0B1      = $(CFG_P0B1_BUILD)/md_book_config_trace.json
+TRACE_P0B2      = $(CFG_P0B2_BUILD)/md_book_config_trace.json
+TRACE_P1B0      = $(CFG_P1B0_BUILD)/md_book_config_trace.json
+
+.PHONY: hash-gate-s12 sim_p0b0 sim_p0b1 sim_p0b2 sim_p1b0 verify-config-p0b0 verify-config-p0b1 \
+        verify-config-p0b2 verify-config-p1b0 verify-configs-all
+
+hash-gate-s12:
+	@MD_BOOK_CONFIG_HASH_GATE_ONLY=1 $(RUN_PATH) python3 -c \
+	  "from test_md_book_configs import load_and_verify_s12_hash; load_and_verify_s12_hash(); print('P01-S12-I1 integration hash gate OK')"
+
+sim_p0b0:
+	$(MAKE) -f Makefile.configs clean
+	$(RUN_PATH) $(MAKE) -f Makefile.configs sim PARSER_IMPL=0 BOOK_IMPL=0 \
+	  SIM_BUILD=$(CFG_P0B0_BUILD) MD_BOOK_CONFIG_TRACE_FILE=$(TRACE_P0B0)
+
+sim_p0b1:
+	$(MAKE) -f Makefile.configs clean
+	$(RUN_PATH) $(MAKE) -f Makefile.configs sim PARSER_IMPL=0 BOOK_IMPL=1 \
+	  SIM_BUILD=$(CFG_P0B1_BUILD) MD_BOOK_CONFIG_TRACE_FILE=$(TRACE_P0B1)
+
+sim_p0b2:
+	$(MAKE) -f Makefile.configs clean
+	$(RUN_PATH) $(MAKE) -f Makefile.configs sim PARSER_IMPL=0 BOOK_IMPL=2 \
+	  SIM_BUILD=$(CFG_P0B2_BUILD) MD_BOOK_CONFIG_TRACE_FILE=$(TRACE_P0B2)
+
+sim_p1b0:
+	$(MAKE) -f Makefile.configs clean
+	$(RUN_PATH) $(MAKE) -f Makefile.configs sim PARSER_IMPL=1 BOOK_IMPL=0 \
+	  SIM_BUILD=$(CFG_P1B0_BUILD) MD_BOOK_CONFIG_TRACE_FILE=$(TRACE_P1B0)
+
+verify-config-p0b0: hash-gate-s12 sim_p0b0
+	@echo "verify-config-p0b0: PARSER_IMPL=0 BOOK_IMPL=0 PASS"
+
+verify-config-p0b1: hash-gate-s12 sim_p0b1
+	@echo "verify-config-p0b1: PARSER_IMPL=0 BOOK_IMPL=1 PASS"
+
+verify-config-p0b2: hash-gate-s12 sim_p0b2
+	@echo "verify-config-p0b2: PARSER_IMPL=0 BOOK_IMPL=2 PASS"
+
+verify-config-p1b0: hash-gate-s12 sim_p1b0
+	@echo "verify-config-p1b0: PARSER_IMPL=1 BOOK_IMPL=0 PASS"
+
+verify-configs-all: verify-config-p0b0 verify-config-p0b1 verify-config-p0b2 verify-config-p1b0
+	@echo "verify-configs-all: four integration configs complete"
