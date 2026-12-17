@@ -1,44 +1,66 @@
-# P01-S07-E1 — md_book packet-associated latency (Icarus + Cocotb, cycles only)
+# P01-S08-LAT — md_book packet-associated latency, BOOK_IMPL 0 and 1 (cycles only)
 
 SIM             ?= icarus
 TOPLEVEL_LANG   ?= verilog
 TOPLEVEL        ?= md_book
 COCOTB_TEST_MODULES ?= test_md_latency
 
+BOOK_IMPL       ?= 0
+export BOOK_IMPL
+
 VERILOG_SOURCES += $(abspath ../rtl/top/md_book.sv)
 VERILOG_SOURCES += $(abspath ../rtl/top/md_rx_pipe.sv)
 VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
 VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
 VERILOG_SOURCES += $(abspath ../rtl/itch/itch_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/seq_track.sv)
 VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param_scatter.sv)
 
 COCOTB_HDL_TIMEUNIT      = 1ns
 COCOTB_HDL_TIMEPRECISION = 1ps
 COCOTB_REDUCED_LOG_FMT   = 1
 
-SIM_BUILD       ?= sim_build/md_book_latency
-RANDOM_SEED     ?= 20260422
+SIM_BUILD       ?= sim_build/md_book_latency_impl$(BOOK_IMPL)
+RANDOM_SEED     ?= 20260421
 LATENCY_TRIALS  ?= 31
-LATENCY_METRICS_JSON ?= $(abspath ../engineering/results/P01-S07-E1-sim-metrics.json)
-LATENCY_TASK_ID      ?= P01-S07-E1
+LATENCY_METRICS_JSON ?= $(abspath ../engineering/results/P01-S08-LAT-impl$(BOOK_IMPL)-metrics.json)
+LATENCY_TASK_ID      ?= P01-S08-LAT
+LATENCY_RESULTS_JSON ?= $(abspath ../engineering/results/P01-S08-LAT.json)
 
-export RANDOM_SEED LATENCY_TRIALS LATENCY_METRICS_JSON LATENCY_TASK_ID
+export RANDOM_SEED LATENCY_TRIALS LATENCY_METRICS_JSON LATENCY_TASK_ID LATENCY_RESULTS_JSON
 
-COMPILE_ARGS    += -g2012 -Wall
+COMPILE_ARGS    += -g2012 -Wall -Pmd_book.BOOK_IMPL=$(BOOK_IMPL)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
-.PHONY: verify-latency
-verify-latency:
-	@test -f ../engineering/results/P01-T024.json || \
-	  (echo "P01-T024.json missing; hash gate failed" && exit 2)
-	@python3 -c "import json,hashlib,pathlib,sys; \
-	  j=json.load(open('../engineering/results/P01-T024.json')); \
-	  rtl=pathlib.Path('../rtl/top/md_book.sv'); \
-	  pub=(j.get('sha256') or j.get('published_sha256') or '').lower(); \
-	  assert rtl.is_file(), 'md_book.sv missing'; \
-	  rec=hashlib.sha256(rtl.read_bytes()).hexdigest().lower(); \
-	  sys.exit(0 if rec==pub else 2)" || \
-	  (echo "P01-T024 hash gate failed" && exit 2)
+VENV_BIN        ?= $(abspath ../../.venv/bin)
+RUN_PATH        = PATH="$(VENV_BIN):$$PATH"
+
+SIM_BUILD_IMPL0 = sim_build/md_book_latency_impl0
+SIM_BUILD_IMPL1 = sim_build/md_book_latency_impl1
+METRICS_IMPL0   = $(abspath ../engineering/results/P01-S08-LAT-impl0-metrics.json)
+METRICS_IMPL1   = $(abspath ../engineering/results/P01-S08-LAT-impl1-metrics.json)
+
+.PHONY: hash-gate-s08 sim_impl0 sim_impl1 merge-s08-lat verify-latency-s08 verify-latency
+
+hash-gate-s08:
+	@python3 -c "from test_md_latency import load_and_verify_s08_hash; load_and_verify_s08_hash(); print('P01-S08 md_book hash gate OK')"
+
+sim_impl0:
 	$(MAKE) -f Makefile.latency clean
-	$(MAKE) -f Makefile.latency sim
+	$(RUN_PATH) $(MAKE) -f Makefile.latency sim BOOK_IMPL=0 \
+	  SIM_BUILD=$(SIM_BUILD_IMPL0) LATENCY_METRICS_JSON=$(METRICS_IMPL0)
+
+sim_impl1:
+	$(MAKE) -f Makefile.latency clean
+	$(RUN_PATH) $(MAKE) -f Makefile.latency sim BOOK_IMPL=1 \
+	  SIM_BUILD=$(SIM_BUILD_IMPL1) LATENCY_METRICS_JSON=$(METRICS_IMPL1)
+
+merge-s08-lat:
+	@python3 -c "from test_md_latency import merge_s08_lat_results; merge_s08_lat_results()"
+
+verify-latency-s08: hash-gate-s08 sim_impl0 sim_impl1 merge-s08-lat
+	@echo "verify-latency-s08: BOOK_IMPL 0 and 1 latency matrix complete"
+
+verify-latency: verify-latency-s08

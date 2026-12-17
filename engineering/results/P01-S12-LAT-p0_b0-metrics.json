@@ -1,0 +1,316 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S12-LAT",
+  "parser_impl": 0,
+  "book_impl": 0,
+  "random_seed": 20260421,
+  "trials_per_workload": 31,
+  "units": "simulation_cycles",
+  "published_sha256_gated": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c"
+  },
+  "source_hashes_at_sim": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c",
+    "rtl/network/eth_ipv4_udp_rx.sv": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+    "rtl/itch/moldudp64_rx.sv": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+    "rtl/itch/itch_rx.sv": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+    "rtl/itch/seq_track.sv": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+    "rtl/orderbook/book_param.sv": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+    "rtl/orderbook/book_param_scatter.sv": "25af0acf4e7fb6f2470168b5c5d9e1075dde318b22322047943f47768ec63ec4",
+    "rtl/orderbook/book_slot_ram.sv": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+  },
+  "packet_association": "per_packet_and_message_last_accepted_beat",
+  "workloads": [
+    {
+      "workload": "one_single_message_packet",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "latency_cycles": {
+        "first_beat_to_decoded_event": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_decoded_event": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_response": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "event_to_book_response_latency": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "event_to_book_commit_latency": {
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "n": 31
+        }
+      },
+      "packet_acceptance_interval_cycles": {
+        "min": null,
+        "median": null,
+        "max": null,
+        "n": 0,
+        "note": "single-packet workload \u2014 no inter-packet interval"
+      },
+      "sustained_events_per_cycle": {
+        "min": 0.03125,
+        "median": 0.03125,
+        "max": 0.03125,
+        "n": 31
+      },
+      "accepted_bytes_per_cycle": {
+        "min": 3.125,
+        "median": 3.125,
+        "max": 3.125,
+        "n": 31
+      },
+      "backpressure_stall_cycles": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "n": 31
+      }
+    },
+    {
+      "workload": "one_multiple_message_packet",
+      "target_packet_id": 0,
+      "target_message_index": 1,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "latency_cycles": {
+        "first_beat_to_decoded_event": {
+          "min": 47,
+          "median": 47,
+          "max": 47,
+          "n": 31
+        },
+        "last_beat_to_decoded_event": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_book_response": {
+          "min": 31,
+          "median": 31,
+          "max": 31,
+          "n": 31
+        },
+        "event_to_book_response_latency": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "event_to_book_commit_latency": {
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "n": 31
+        }
+      },
+      "packet_acceptance_interval_cycles": {
+        "min": null,
+        "median": null,
+        "max": null,
+        "n": 0,
+        "note": "single-packet workload \u2014 no inter-packet interval"
+      },
+      "sustained_events_per_cycle": {
+        "min": 0.04081632653061224,
+        "median": 0.04081632653061224,
+        "max": 0.04081632653061224,
+        "n": 31
+      },
+      "accepted_bytes_per_cycle": {
+        "min": 2.816326530612245,
+        "median": 2.816326530612245,
+        "max": 2.816326530612245,
+        "n": 31
+      },
+      "backpressure_stall_cycles": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "n": 31
+      }
+    },
+    {
+      "workload": "two_consecutive_packets",
+      "target_packet_id": 1,
+      "target_message_index": 0,
+      "mac_backpressure": false,
+      "output_backpressure": false,
+      "trials": 31,
+      "latency_cycles": {
+        "first_beat_to_decoded_event": {
+          "min": 30,
+          "median": 30,
+          "max": 30,
+          "n": 31
+        },
+        "last_beat_to_decoded_event": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_response": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "event_to_book_response_latency": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "event_to_book_commit_latency": {
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "n": 31
+        }
+      },
+      "packet_acceptance_interval_cycles": {
+        "min": 10.0,
+        "median": 10.0,
+        "max": 10.0,
+        "n": 31
+      },
+      "sustained_events_per_cycle": {
+        "min": 0.037037037037037035,
+        "median": 0.037037037037037035,
+        "max": 0.037037037037037035,
+        "n": 31
+      },
+      "accepted_bytes_per_cycle": {
+        "min": 3.7037037037037037,
+        "median": 3.7037037037037037,
+        "max": 3.7037037037037037,
+        "n": 31
+      },
+      "backpressure_stall_cycles": {
+        "min": 7.0,
+        "median": 7.0,
+        "max": 7.0,
+        "n": 31
+      }
+    },
+    {
+      "workload": "randomized_ready_stalls",
+      "target_packet_id": 0,
+      "target_message_index": 0,
+      "mac_backpressure": true,
+      "output_backpressure": true,
+      "trials": 31,
+      "latency_cycles": {
+        "first_beat_to_decoded_event": {
+          "min": 32,
+          "median": 32,
+          "max": 32,
+          "n": 31
+        },
+        "last_beat_to_decoded_event": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "last_beat_to_book_response": {
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "n": 31
+        },
+        "event_to_book_response_latency": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "n": 31
+        },
+        "last_beat_to_book_commit": {
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "n": 31
+        },
+        "event_to_book_commit_latency": {
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "n": 31
+        }
+      },
+      "packet_acceptance_interval_cycles": {
+        "min": null,
+        "median": null,
+        "max": null,
+        "n": 0,
+        "note": "single-packet workload \u2014 no inter-packet interval"
+      },
+      "sustained_events_per_cycle": {
+        "min": 0.029411764705882353,
+        "median": 0.029411764705882353,
+        "max": 0.029411764705882353,
+        "n": 31
+      },
+      "accepted_bytes_per_cycle": {
+        "min": 2.9411764705882355,
+        "median": 2.9411764705882355,
+        "max": 2.9411764705882355,
+        "n": 31
+      },
+      "backpressure_stall_cycles": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "n": 31
+      }
+    }
+  ],
+  "simulation": {
+    "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+    "harness": "cocotb 2.1.0",
+    "makefile": "tb/Makefile.latency_s12"
+  }
+}

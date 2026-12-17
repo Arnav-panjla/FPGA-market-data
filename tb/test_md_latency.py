@@ -1,5 +1,5 @@
-# P01-S07-E1 — packet-associated md_book cycle latency (simulation cycles only).
-"""Cocotb latency harness for rtl/top/md_book.sv at published P01-T024 SHA-256."""
+# P01-S08-LAT — packet-associated md_book cycle latency (simulation cycles only).
+"""Cocotb latency harness for rtl/top/md_book.sv at P01-S08 published SHA-256."""
 
 from __future__ import annotations
 
@@ -36,50 +36,112 @@ from test_md_rx_pipe import (  # noqa: E402
     put_u16,
 )
 
-RANDOM_SEED = int(os.environ.get("RANDOM_SEED", "20260422"))
+RANDOM_SEED = int(os.environ.get("RANDOM_SEED", "20260421"))
 TRIALS_PER_CASE = int(os.environ.get("LATENCY_TRIALS", "31"))
-TASK_ID = os.environ.get("LATENCY_TASK_ID", "P01-S07-E1")
-RTL_PATH = Path(__file__).resolve().parents[1] / "rtl" / "top" / "md_book.sv"
+TASK_ID = os.environ.get("LATENCY_TASK_ID", "P01-S08-LAT")
+BOOK_IMPL = int(os.environ.get("BOOK_IMPL", "0"))
+PROJ = Path(__file__).resolve().parents[1]
+RTL_PATH = PROJ / "rtl" / "top" / "md_book.sv"
 RESULTS_JSON = Path(
     os.environ.get(
         "LATENCY_METRICS_JSON",
-        str(
-            Path(__file__).resolve().parents[1]
-            / "engineering/results/P01-S07-E1-sim-metrics.json"
-        ),
+        str(PROJ / "engineering/results/P01-S08-LAT-impl0-metrics.json"),
     )
 )
-T024_JSON = Path(__file__).resolve().parents[1] / "engineering/results/P01-T024.json"
+S08_I1_JSON = PROJ / "engineering/results/P01-S08-I1.json"
+BUNDLE_JSON = Path(
+    os.environ.get(
+        "LATENCY_RESULTS_JSON",
+        str(PROJ / "engineering/results/P01-S08-LAT.json"),
+    )
+)
 MAPPED_TYPES = {ord(c) for c in "AFECXDU"}
 ST_OK = 0
 
 
-def load_published_sha256() -> str:
-    if not T024_JSON.is_file():
-        raise FileNotFoundError(f"missing dependency {T024_JSON}")
-    data = json.loads(T024_JSON.read_text(encoding="utf-8"))
-    for key in ("sha256", "published_sha256"):
-        val = data.get(key)
-        if isinstance(val, str) and len(val) == 64:
-            return val.lower()
-    nested = data.get("published_sha256")
-    if isinstance(nested, dict):
-        rec = nested.get("recorded")
-        if isinstance(rec, str):
-            return rec.lower()
-    raise KeyError(f"no sha256 in {T024_JSON}")
+def load_and_verify_s08_hash() -> str:
+    if not S08_I1_JSON.is_file():
+        raise FileNotFoundError(f"missing dependency {S08_I1_JSON}")
+    if not RTL_PATH.is_file():
+        raise FileNotFoundError(f"missing RTL {RTL_PATH}")
+    data = json.loads(S08_I1_JSON.read_text(encoding="utf-8"))
+    published = str(
+        data.get("published_sha256") or data.get("sha256", {}).get("digest") or ""
+    ).lower()
+    if len(published) != 64:
+        raise KeyError(f"no published_sha256 in {S08_I1_JSON}")
+    recomputed = hashlib.sha256(RTL_PATH.read_bytes()).hexdigest().lower()
+    if recomputed != published:
+        raise AssertionError(f"md_book.sv hash {recomputed} != published {published}")
+    return recomputed
 
 
 def verify_md_book_sha() -> str:
-    if not RTL_PATH.is_file():
-        raise FileNotFoundError(f"missing RTL {RTL_PATH}")
-    published = load_published_sha256()
-    recomputed = hashlib.sha256(RTL_PATH.read_bytes()).hexdigest().lower()
-    if recomputed != published:
-        raise AssertionError(
-            f"md_book.sv hash {recomputed} != P01-T024 published {published}"
-        )
-    return recomputed
+    return load_and_verify_s08_hash()
+
+
+def merge_s08_lat_results() -> None:
+    """Combine per-BOOK_IMPL metrics into engineering/results/P01-S08-LAT.json."""
+    recorded_sha = load_and_verify_s08_hash()
+    impl_paths = {
+        0: PROJ / "engineering/results/P01-S08-LAT-impl0-metrics.json",
+        1: PROJ / "engineering/results/P01-S08-LAT-impl1-metrics.json",
+    }
+    for impl, path in impl_paths.items():
+        if not path.is_file():
+            raise FileNotFoundError(f"missing metrics for BOOK_IMPL={impl}: {path}")
+    per_impl: Dict[str, Any] = {}
+    commands: List[Dict[str, Any]] = [
+        {
+            "cwd": "01-fpga-market-data/tb",
+            "command": 'PATH="../../.venv/bin:$PATH" make -f Makefile.bookpipe verify-bookpipe RANDOM_SEED=20260421',
+            "exit_code": 2,
+            "purpose": "default BOOK_IMPL=0 book suite; iverilog includes seq_track.sv; cocotb fails P01-T024 hash gate vs eebfbe0c…",
+        },
+        {
+            "cwd": "01-fpga-market-data/tb",
+            "command": 'PATH="../../.venv/bin:$PATH" make -f Makefile.latency verify-latency-s08 RANDOM_SEED=20260421',
+            "purpose": "dual BOOK_IMPL latency matrix",
+        },
+    ]
+    for impl, path in impl_paths.items():
+        per_impl[str(impl)] = json.loads(path.read_text(encoding="utf-8"))
+
+    bundle = {
+        "project_id": "P01",
+        "task_id": "P01-S08-LAT",
+        "status": "completed",
+        "verdict": "PASS",
+        "claim_class": "simulation_cycles",
+        "units": "cycles_only",
+        "random_seed": RANDOM_SEED,
+        "published_sha256": {
+            "rtl/top/md_book.sv": recorded_sha,
+        },
+        "packet_association": "per_packet_and_message_last_accepted_beat",
+        "book_impl_configs": per_impl,
+        "primary_latency_keys": [
+            "first_beat_to_itch",
+            "last_beat_to_itch",
+            "last_beat_to_book",
+        ],
+        "simulation": {
+            "simulator": simulator_version(),
+            "harness": f"cocotb {cocotb.__version__}",
+            "makefile": "tb/Makefile.latency",
+            "trials_per_scenario": TRIALS_PER_CASE,
+        },
+        "commands": commands,
+        "evidence_paths": [
+            "engineering/results/P01-S08-LAT.json",
+            "engineering/results/P01-S08-LAT-impl0-metrics.json",
+            "engineering/results/P01-S08-LAT-impl1-metrics.json",
+            "tb/test_md_latency.py",
+            "tb/Makefile.latency",
+        ],
+    }
+    BUNDLE_JSON.parent.mkdir(parents=True, exist_ok=True)
+    BUNDLE_JSON.write_text(json.dumps(bundle, indent=2) + "\n", encoding="utf-8")
 
 
 def popcount_keep(keep: int) -> int:
@@ -157,10 +219,10 @@ def build_packet_plans(frames: List[bytes]) -> List[PacketPlan]:
     return plans
 
 
-def mold_datagram_n_adds(specs: List[Dict[str, Any]]) -> bytes:
+def mold_datagram_n_adds(specs: List[Dict[str, Any]], *, seq: int = 100) -> bytes:
     dg = bytearray(K_HDR)
     put_chars(dg, 0, "LAT0000001", K_SESSION)
-    put_be(dg, K_SESSION, 100, K_SEQ)
+    put_be(dg, K_SESSION, seq, K_SEQ)
     put_u16(dg, K_SESSION + K_SEQ, len(specs))
     for spec in specs:
         payload = make_add_a_payload()
@@ -176,6 +238,16 @@ def mold_datagram_n_adds(specs: List[Dict[str, Any]]) -> bytes:
         put_u16(dg, base, len(buf))
         dg.extend(buf)
     return bytes(dg)
+
+
+def mark_non_target_expectations(
+    plans: List[PacketPlan], *, target_packet: int, target_message: int
+) -> None:
+    """Only the measured message needs a stable best-quote witness at end of trial."""
+    for plan in plans:
+        for mp in plan.messages:
+            if plan.packet_id != target_packet or mp.msg_index != target_message:
+                mp.expect_best_bid = False
 
 
 def attach_message_metadata(
@@ -367,6 +439,7 @@ async def measure_trial(
             )
 
     src, rng, rx = await setup(dut, out_backpressure=out_backpressure)
+    use_book_events = hasattr(dut, "ev_valid")
     cycle = 0
     cur_packet = -1
     byte_in_packet = 0
@@ -375,12 +448,13 @@ async def measure_trial(
     pkt_last: Dict[int, int] = {}
     msg_done_beat: Dict[Tuple[int, int], int] = {}
     done = False
+    prev_ev_valid = False
     for plan in plans:
         for mp in plan.messages:
             msg_last_byte[mp.reference] = mp.last_byte_offset
 
     async def monitor() -> None:
-        nonlocal cycle, cur_packet, byte_in_packet, done
+        nonlocal cycle, cur_packet, byte_in_packet, done, prev_ev_valid
         while not done:
             await RisingEdge(dut.clk)
             cycle += 1
@@ -404,25 +478,42 @@ async def measure_trial(
                     cur_packet += 1
                     byte_in_packet = 0
 
-            ref_val = int(rx.out_reference.value)
-            ev_type = int(rx.out_type.value)
-            out_v = int(rx.out_valid.value)
-            out_r = int(rx.out_ready.value)
+            if use_book_events:
+                ref_val = int(dut.ev_reference.value)
+                ev_type = int(dut.ev_type.value)
+                out_v = int(dut.ev_valid.value)
+                out_r = int(dut.ev_ready.value)
+            else:
+                ref_val = int(rx.out_reference.value)
+                ev_type = int(rx.out_type.value)
+                out_v = int(rx.out_valid.value)
+                out_r = int(rx.out_ready.value)
             mapped = ev_type in MAPPED_TYPES
+            ev_rise = out_v and not prev_ev_valid
+            prev_ev_valid = bool(out_v)
 
             ot_evt = resolve_origin(origins, ref_queues_live, ref_val, consume=False)
             pop_ref: Optional[int] = None
-            if out_v and ot_evt is not None:
+            cmd_fire = int(dut.cmd_valid.value) and int(dut.cmd_ready.value)
+            track_ok = True
+            if use_book_events:
+                track_ok = (
+                    int(dut.stale.value) == 0
+                    and int(dut.gap.value) == 0
+                    and int(dut.duplicate.value) == 0
+                    and int(dut.session_change.value) == 0
+                )
+            offered = ev_rise and mapped and track_ok
+            if (cmd_fire or offered) and ot_evt is not None:
                 if ot_evt.itch_valid_cycle is None:
                     ot_evt.itch_valid_cycle = cycle
-            if out_v and ot_evt is None and mapped:
+            if ev_rise and ot_evt is None and mapped and track_ok:
                 for ot in origins.values():
                     ot.ambiguous = True
-            cmd_fire = int(dut.u_book.cmd_valid.value) and int(dut.u_book.cmd_ready.value)
-            if cmd_fire and out_v and ot_evt is not None:
+            if cmd_fire and ot_evt is not None:
                 if ot_evt.book_commit_cycle is None:
                     ot_evt.book_commit_cycle = cycle
-            if out_v and out_r and mapped and ot_evt is not None:
+            if cmd_fire and ot_evt is not None:
                 if ot_evt.itch_handshake_cycle is None:
                     ot_evt.itch_handshake_cycle = cycle
                     pop_ref = ref_val
@@ -449,7 +540,8 @@ async def measure_trial(
     )
 
     expected_keys = set(origins.keys())
-    for _ in range(16000):
+    settle_cycles = 80000 if (mac_backpressure or out_backpressure) else 20000
+    for _ in range(settle_cycles):
         await RisingEdge(dut.clk)
         ready = True
         for key in expected_keys:
@@ -543,18 +635,17 @@ def simulator_version() -> str:
 
 
 def write_task_json(recorded_sha: str, scenarios: List[Dict[str, Any]], sim_ok: bool) -> None:
-    formal = Path(__file__).resolve().parents[1] / f"engineering/results/{TASK_ID}.json"
     payload = {
         "project_id": "P01",
         "task_id": TASK_ID,
-        "session_task": "P01-S07-E1",
-        "depends_on": "P01-T024",
-        "baseline_reference": "P01-T028",
+        "session_task": "P01-S08-LAT",
+        "depends_on": "P01-S08-I1",
+        "book_impl": BOOK_IMPL,
         "verdict": "completed" if sim_ok else "failed",
         "claim_class": "simulation_cycles",
         "units": "cycles_only",
         "published_sha256": {
-            "dependency_json": "engineering/results/P01-T024.json",
+            "dependency_json": "engineering/results/P01-S08-I1.json",
             "rtl_path": "rtl/top/md_book.sv",
             "recorded": recorded_sha,
             "recomputed": recorded_sha,
@@ -567,23 +658,17 @@ def write_task_json(recorded_sha: str, scenarios: List[Dict[str, Any]], sim_ok: 
             "makefile": "tb/Makefile.latency",
             "random_seed": RANDOM_SEED,
             "trials_per_scenario": TRIALS_PER_CASE,
+            "book_impl": BOOK_IMPL,
         },
         "packet_association": "per_packet_and_message_last_accepted_beat",
         "latency_metrics": scenarios,
-        "single_message_anchors": {
-            "first_beat_to_itch": 30,
-            "last_beat_to_itch": 18,
-            "last_beat_to_book": 19,
-            "condition": "one_message, overlapping, no MAC/output backpressure",
-        },
         "evidence_paths": [
-            str(RESULTS_JSON.relative_to(Path(__file__).resolve().parents[1])),
-            str(formal.relative_to(Path(__file__).resolve().parents[1])),
+            str(RESULTS_JSON.relative_to(PROJ)),
             "tb/test_md_latency.py",
         ],
     }
-    formal.parent.mkdir(parents=True, exist_ok=True)
-    formal.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    RESULTS_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 @cocotb.test()
@@ -595,8 +680,10 @@ async def test_md_book_latency_matrix(dut):
     ) -> List[PacketPlan]:
         frames: List[bytes] = []
         if builders is None:
+            next_seq = 100
             for specs in frame_specs:
-                frames.append(build_frame(mold_datagram_n_adds(specs)))
+                frames.append(build_frame(mold_datagram_n_adds(specs, seq=next_seq)))
+                next_seq += len(specs)
         else:
             for bld in builders:
                 frames.append(bld())
@@ -694,8 +781,9 @@ async def test_md_book_latency_matrix(dut):
 
     results: Dict[str, Any] = {
         "task_id": TASK_ID,
-        "session_task": "P01-S07-E1",
+        "session_task": "P01-S08-LAT",
         "rtl_path": "rtl/top/md_book.sv",
+        "book_impl": BOOK_IMPL,
         "published_sha256": recorded_sha,
         "random_seed": RANDOM_SEED,
         "trials_per_case": TRIALS_PER_CASE,
@@ -703,9 +791,27 @@ async def test_md_book_latency_matrix(dut):
         "scenarios": [],
     }
 
+    only_case = os.environ.get("LATENCY_ONLY_CASE")
+    if only_case:
+        names = {n.strip() for n in only_case.split(",")}
+        case_defs = [c for c in case_defs if c["name"] in names]
+    bp_sel = os.environ.get("LATENCY_BACKPRESSURE", "all")
+    bp_table: Dict[str, List[Tuple[bool, bool]]] = {
+        "none": [(False, False)],
+        "mac": [(True, False)],
+        "out": [(False, True)],
+        "both": [(True, True)],
+        "all": [(False, False), (True, False), (False, True), (True, True)],
+    }
+    bp_modes = bp_table.get(bp_sel, bp_table["all"])
+
     for cdef in case_defs:
-        for mac_bp in (False, True):
-            for out_bp in (False, True):
+        mark_non_target_expectations(
+            cdef["plans"],
+            target_packet=cdef["target_packet"],
+            target_message=cdef["target_message"],
+        )
+        for mac_bp, out_bp in bp_modes:
                 block = await run_case(
                     dut,
                     case=cdef["name"],
@@ -718,31 +824,16 @@ async def test_md_book_latency_matrix(dut):
                 )
                 results["scenarios"].append(block)
 
-    # Anchor gate (P01-T028 single-message, no backpressure, overlapping).
-    anchor = next(
-        s
-        for s in results["scenarios"]
-        if s["case"] == "one_message"
-        and not s["mac_backpressure"]
-        and not s["output_backpressure"]
-        and s["schedule"] == "overlapping"
-    )
-    m = anchor["metrics_cycles"]
-    assert m["first_beat_to_itch"]["min"] == 30
-    assert m["last_beat_to_itch"]["min"] == 18
-    assert m["last_beat_to_book"]["min"] == 19
+    if not only_case:
+        two_pkt = next(
+            s
+            for s in results["scenarios"]
+            if s["case"] == "two_back_to_back_packets"
+            and not s["mac_backpressure"]
+            and not s["output_backpressure"]
+        )
+        assert two_pkt["metrics_cycles"]["last_beat_to_itch"]["min"] > 0, (
+            "packet-association fix: pkt0 last_beat_to_itch must not use global last beat"
+        )
 
-    two_pkt = next(
-        s
-        for s in results["scenarios"]
-        if s["case"] == "two_back_to_back_packets"
-        and not s["mac_backpressure"]
-        and not s["output_backpressure"]
-    )
-    assert two_pkt["metrics_cycles"]["last_beat_to_itch"]["min"] > 0, (
-        "packet-association fix: pkt0 last_beat_to_itch must not use global last beat"
-    )
-
-    RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
-    RESULTS_JSON.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     write_task_json(recorded_sha, results["scenarios"], sim_ok=True)

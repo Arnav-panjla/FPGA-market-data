@@ -1,0 +1,87 @@
+# P01-S12-LAT — md_book latency matrix PARSER_IMPL × BOOK_IMPL (six configs)
+
+SIM             ?= icarus
+TOPLEVEL_LANG   ?= verilog
+TOPLEVEL        ?= md_book
+COCOTB_TEST_MODULES ?= test_md_latency_s12
+
+PARSER_IMPL     ?= 0
+BOOK_IMPL       ?= 0
+export PARSER_IMPL BOOK_IMPL
+
+VERILOG_SOURCES += $(abspath ../rtl/top/md_book.sv)
+VERILOG_SOURCES += $(abspath ../rtl/top/md_rx_pipe.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/network/eth_ipv4_udp_rx_csum_inc.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/moldudp64_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/itch_rx.sv)
+VERILOG_SOURCES += $(abspath ../rtl/itch/seq_track.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_param_scatter.sv)
+VERILOG_SOURCES += $(abspath ../rtl/orderbook/book_slot_ram.sv)
+
+COCOTB_HDL_TIMEUNIT      = 1ns
+COCOTB_HDL_TIMEPRECISION = 1ps
+COCOTB_REDUCED_LOG_FMT   = 1
+
+SIM_BUILD       ?= sim_build/md_lat_s12_p$(PARSER_IMPL)_b$(BOOK_IMPL)
+RANDOM_SEED     ?= 20260421
+LATENCY_TRIALS  ?= 31
+LATENCY_S12_METRICS_JSON ?= $(abspath ../engineering/results/P01-S12-LAT-p$(PARSER_IMPL)_b$(BOOK_IMPL)-metrics.json)
+
+export RANDOM_SEED LATENCY_TRIALS LATENCY_S12_METRICS_JSON
+
+COMPILE_ARGS    += -g2012 -Wall
+COMPILE_ARGS    += -Pmd_book.BOOK_IMPL=$(BOOK_IMPL)
+COMPILE_ARGS    += -Pmd_book.PARSER_IMPL=$(PARSER_IMPL)
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+VENV_BIN        ?= $(abspath ../../.venv/bin)
+RUN_PATH        = PATH="$(VENV_BIN):$$PATH"
+
+METRICS_DIR     = $(abspath ../engineering/results)
+LAT_BUNDLE      = $(METRICS_DIR)/P01-S12-LAT.json
+
+define RUN_CFG
+	$(MAKE) -f Makefile.latency_s12 clean
+	$(RUN_PATH) $(MAKE) -f Makefile.latency_s12 sim PARSER_IMPL=$(1) BOOK_IMPL=$(2) \
+	  SIM_BUILD=sim_build/md_lat_s12_p$(1)_b$(2) \
+	  LATENCY_S12_METRICS_JSON=$(METRICS_DIR)/P01-S12-LAT-p$(1)_b$(2)-metrics.json
+endef
+
+.PHONY: hash-gate-s12-lat sim_all_configs merge-s12-lat verify-latency-s12
+
+hash-gate-s12-lat:
+	@sha256sum $(abspath ../rtl/top/md_book.sv) $(abspath ../rtl/top/md_rx_pipe.sv) | \
+	  awk '{print $$1}' | paste - - | \
+	  awk '$$1!="94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4" || \
+	       $$2!="47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c" {exit 1}'
+	@echo "P01-S12-LAT gated RTL hashes OK"
+
+sim_p0b0:
+	$(call RUN_CFG,0,0)
+
+sim_p0b1:
+	$(call RUN_CFG,0,1)
+
+sim_p0b2:
+	$(call RUN_CFG,0,2)
+
+sim_p1b0:
+	$(call RUN_CFG,1,0)
+
+sim_p1b1:
+	$(call RUN_CFG,1,1)
+
+sim_p1b2:
+	$(call RUN_CFG,1,2)
+
+merge-s12-lat:
+	@$(RUN_PATH) python3 -c "from test_md_latency_s12 import merge_s12_lat_bundle; merge_s12_lat_bundle()"
+	@echo "merge-s12-lat: wrote $(LAT_BUNDLE)"
+
+sim_all_configs: sim_p0b0 sim_p0b1 sim_p0b2 sim_p1b0 sim_p1b1 sim_p1b2
+
+verify-latency-s12: hash-gate-s12-lat sim_all_configs merge-s12-lat
+	@echo "verify-latency-s12: six-config latency matrix complete"
