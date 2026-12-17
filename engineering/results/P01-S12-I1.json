@@ -1,0 +1,197 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S12-I1",
+  "status": "completed",
+  "claim_class": "compile_only",
+  "independent_verification": false,
+  "simulation_verified": false,
+  "synthesis_verified": false,
+  "post_route_verified": false,
+  "hardware_verified": false,
+  "latency_claimed": false,
+  "utilization_claimed": false,
+  "frequency_claimed": false,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+  "standard": "SystemVerilog -g2012",
+  "prior_sha256": {
+    "rtl/top/md_book.sv": "eebfbe0c2d85edd0ac78e6523f871c65cb20d910246586c4f56a4a16aeea06bb",
+    "rtl/top/md_rx_pipe.sv": "55a464335f0c700e10c986080d5fcfbf1ef80041b25cf9d2fa8d0873428eeeea"
+  },
+  "published_sha256": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c"
+  },
+  "sha256": {
+    "algorithm": "SHA-256",
+    "files": {
+      "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+      "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c"
+    }
+  },
+  "parameter_contract": {
+    "BOOK_IMPL": {
+      "module": "md_book",
+      "forwarded_to": "md_book_select",
+      "type": "int",
+      "default": 0,
+      "values": {
+        "0": {
+          "instantiates": "book_param",
+          "ORDER_CAP": 16,
+          "WINDOW": 16,
+          "instance": "u_book.g_param.u_impl"
+        },
+        "1": {
+          "instantiates": "book_param_scatter",
+          "ORDER_CAP": 16,
+          "WINDOW": 16,
+          "instance": "u_book.g_scatter.u_impl"
+        },
+        "2": {
+          "instantiates": "book_slot_ram",
+          "ORDER_CAP": 16,
+          "WINDOW": 16,
+          "instance": "u_book.g_slot.u_impl",
+          "cycle_shim": false,
+          "slot_array_ports_on_md_book": false
+        }
+      },
+      "other_values": "elaboration $error"
+    },
+    "PARSER_IMPL": {
+      "module": "md_book",
+      "forwarded_to": "md_rx_pipe",
+      "type": "int",
+      "default": 0,
+      "values": {
+        "0": {
+          "instantiates": "eth_ipv4_udp_rx",
+          "instance": "u_pipe.g_base.u_eth"
+        },
+        "1": {
+          "instantiates": "eth_ipv4_udp_rx_csum_inc",
+          "instance": "u_pipe.g_inc.u_eth"
+        }
+      },
+      "other_values": "elaboration $error"
+    },
+    "external_ports": "unchanged; BOOK_IMPL default remains 0; PARSER_IMPL added with default 0",
+    "sequence_tracking": "unchanged; u_seq still qualifies apply",
+    "malformed_packets": "rejected frame emits no UDP payload, so meta_valid and the book command do not rise",
+    "book_slot_ram_ready": "cmd_ready is the book's own output; an applied event stays held while it is low"
+  },
+  "read_only_dependencies": [
+    {
+      "path": "rtl/orderbook/book_param.sv",
+      "sha256": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+      "role": "BOOK_IMPL 0, unchanged"
+    },
+    {
+      "path": "rtl/orderbook/book_param_scatter.sv",
+      "sha256": "25af0acf4e7fb6f2470168b5c5d9e1075dde318b22322047943f47768ec63ec4",
+      "role": "BOOK_IMPL 1, unchanged"
+    },
+    {
+      "path": "rtl/orderbook/book_slot_ram.sv",
+      "sha256": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d",
+      "role": "BOOK_IMPL 2, unchanged"
+    },
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx.sv",
+      "sha256": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+      "role": "PARSER_IMPL 0, unchanged"
+    },
+    {
+      "path": "rtl/network/eth_ipv4_udp_rx_csum_inc.sv",
+      "sha256": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+      "role": "PARSER_IMPL 1, unchanged"
+    },
+    {
+      "path": "rtl/itch/seq_track.sv",
+      "sha256": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+      "role": "unchanged"
+    },
+    {
+      "path": "rtl/itch/moldudp64_rx.sv",
+      "sha256": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+      "role": "unchanged"
+    },
+    {
+      "path": "rtl/itch/itch_rx.sv",
+      "sha256": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+      "role": "unchanged"
+    }
+  ],
+  "files_changed": [
+    "rtl/top/md_book.sv",
+    "rtl/top/md_rx_pipe.sv",
+    "engineering/results/P01-S12-I1.json"
+  ],
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -o /tmp/p01_s12_i1_default.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/network/eth_ipv4_udp_rx.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv rtl/orderbook/book_param.sv",
+      "exit_code": 0,
+      "purpose": "defaults with no -P override; baseline parser and book_param only",
+      "compiler_warnings": "none",
+      "vvp_executed": false
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.PARSER_IMPL=0 -Pmd_book.BOOK_IMPL=0 rtl/network/eth_ipv4_udp_rx.sv rtl/orderbook/book_param.sv -o /tmp/p01_s12_i1_p0b0.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "parser 0 with book 0; file list contains only those two implementations",
+      "compiler_warnings": "none",
+      "vvp_executed": false
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.PARSER_IMPL=0 -Pmd_book.BOOK_IMPL=1 rtl/network/eth_ipv4_udp_rx.sv rtl/orderbook/book_param_scatter.sv -o /tmp/p01_s12_i1_p0b1.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "parser 0 with book 1; file list contains book_param_scatter and not book_param",
+      "compiler_warnings": "none",
+      "vvp_executed": false
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.PARSER_IMPL=0 -Pmd_book.BOOK_IMPL=2 rtl/network/eth_ipv4_udp_rx.sv rtl/orderbook/book_slot_ram.sv -o /tmp/p01_s12_i1_p0b2.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "parser 0 with book 2; file list contains book_slot_ram and not the other books",
+      "compiler_warnings": "none",
+      "vvp_executed": false
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "iverilog -g2012 -Wall -s md_book -Pmd_book.PARSER_IMPL=1 -Pmd_book.BOOK_IMPL=0 rtl/network/eth_ipv4_udp_rx_csum_inc.sv rtl/orderbook/book_param.sv -o /tmp/p01_s12_i1_p1b0.vvp rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv rtl/itch/seq_track.sv",
+      "exit_code": 0,
+      "purpose": "parser 1 with book 0; file list contains eth_ipv4_udp_rx_csum_inc and not eth_ipv4_udp_rx",
+      "compiler_warnings": "none",
+      "vvp_executed": false
+    },
+    {
+      "cwd": "01-fpga-market-data",
+      "command": "sha256sum rtl/top/md_book.sv rtl/top/md_rx_pipe.sv rtl/orderbook/book_param.sv rtl/orderbook/book_param_scatter.sv rtl/orderbook/book_slot_ram.sv rtl/network/eth_ipv4_udp_rx.sv rtl/network/eth_ipv4_udp_rx_csum_inc.sv rtl/itch/seq_track.sv rtl/itch/moldudp64_rx.sv rtl/itch/itch_rx.sv",
+      "exit_code": 0,
+      "purpose": "publish SHA-256 of the two edited sources and record unchanged dependency digests",
+      "stdout_summary": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4 rtl/top/md_book.sv; 47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c rtl/top/md_rx_pipe.sv; dependency digests match read_only_dependencies"
+    }
+  ],
+  "decisions": [
+    "BOOK_IMPL defaults to 0 and still instantiates book_param at ORDER_CAP 16 and WINDOW 16. Value 1 still instantiates book_param_scatter. Value 2 instantiates book_slot_ram at the same capacity. md_book_select remains port wiring and adds no register.",
+    "PARSER_IMPL defaults to 0. md_book passes it to md_rx_pipe. Value 0 instantiates eth_ipv4_udp_rx. Value 1 instantiates eth_ipv4_udp_rx_csum_inc. Both use the existing UDP payload nets.",
+    "book_slot_ram cmd_ready connects directly to the existing hold: ev_ready is low while an applied command is waiting. No cycle-matching shim was added. Slot-array ports were not added to md_book.",
+    "Sequence qualification, event mapping, reset, and the external port lists were left as they were. A rejected frame still produces no payload beat, so seq_track and the book do not see that packet."
+  ],
+  "limitations": [
+    "Elaboration only. vvp was not run. Malformed-packet behavior and the slot-RAM walk were not resimulated.",
+    "No synthesis, timing, utilization, power, or hardware result.",
+    "The book_slot_ram initiation interval ORDER_CAP+2, plus one for a two-address replace, is the unchanged module's stated schedule. This task did not measure it.",
+    "eth_ipv4_udp_rx_csum_inc.sv still says md_rx_pipe does not instantiate it. That file was not edited.",
+    "No ping-pong buffer.",
+    "The parser instance path is u_pipe.g_base.u_eth or u_pipe.g_inc.u_eth. It was previously u_pipe.u_eth."
+  ],
+  "unresolved_issues": [
+    "No independent simulation has been run against published_sha256 rtl/top/md_book.sv 94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4 and rtl/top/md_rx_pipe.sv 47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c."
+  ],
+  "next_action": "Independent simulation against those two hashes, including BOOK_IMPL 2 backpressure and PARSER_IMPL 1 reject frames. Do not synthesize in that step unless a later task asks for it."
+}

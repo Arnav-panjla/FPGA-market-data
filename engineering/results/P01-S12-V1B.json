@@ -1,0 +1,123 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S12-V1B",
+  "status": "completed",
+  "verdict": "PASS",
+  "prior_verdict": "FAIL",
+  "prior_evidence": "engineering/results/P01-S12-V1.json",
+  "diagnosis": "engineering/reviews/P01-S12-A1.md",
+  "claim_class": "independent_simulation",
+  "independent_verification": true,
+  "review_class": "same-model-family",
+  "synthesis_verified": false,
+  "latency_claimed": false,
+  "random_seed": 20260421,
+  "implementer_evidence": "engineering/results/P01-S12-I1.json",
+  "published_sha256_gated": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c"
+  },
+  "source_hashes_at_sim": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c",
+    "rtl/network/eth_ipv4_udp_rx.sv": "f1a3fe1952e88c788c4b8734a000e20ec2df09a837e7e71dd2dd162fcd75061e",
+    "rtl/network/eth_ipv4_udp_rx_csum_inc.sv": "dc66e6971c7b857f674a5b22295d3bb2b7c33675284cd3ef9590114b58b12f6c",
+    "rtl/itch/moldudp64_rx.sv": "63a08b65a1c9b77a621d8f95b804299298fe8d63b8e87856dcaaf19210db68e1",
+    "rtl/itch/itch_rx.sv": "31ecc266d9aa6a5c5815e8c8e14b2cfcf0b9d66972b09945036660da0a257c3b",
+    "rtl/itch/seq_track.sv": "529f1297148ed4d8bb593a032953b7ff9e8427e594c0451ed5e9fa2ead785e4f",
+    "rtl/orderbook/book_param.sv": "3e9664e7b9749031d1a85b57fc3b19f410f5098ec6b652d0995df10eaa7b8b7e",
+    "rtl/orderbook/book_param_scatter.sv": "25af0acf4e7fb6f2470168b5c5d9e1075dde318b22322047943f47768ec63ec4",
+    "rtl/orderbook/book_slot_ram.sv": "04dcaed9c0b2237f8ca30aa16a50dd8386b577dc3485d250be81f4481c36b74d"
+  },
+  "testbench_correction": {
+    "file": "tb/test_md_book_configs.py",
+    "function": "wait_book_cmds",
+    "scope": "BOOK_IMPL==2 only",
+    "change": "On cmd_ready rise after walk, sample rsp_status on that cycle (no extra RisingEdge). If cmd_valid is still 1, keep seen_accept and clear only saw_ready_low; else clear both flags."
+  },
+  "comparison_method": {
+    "oracle": "PacketSeqBookOracle / BookOracle",
+    "checks": "committed rsp_status, overflow_sticky, best bid/ask, book_current on seq gap/duplicate/suppress",
+    "BOOK_IMPL_2": "commit via cmd_ready low-to-high; not cycle-by-cycle internal compare",
+    "not_claimed": "parser latency speedup, synthesis, ping-pong"
+  },
+  "commands": [
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=\"../../.venv/bin:$PATH\" make -f Makefile.configs verify-configs-all RANDOM_SEED=20260421",
+      "exit_code": 0,
+      "purpose": "required four integration configs"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=\"../../.venv/bin:$PATH\" make -f Makefile.configs sim PARSER_IMPL=1 BOOK_IMPL=1 RANDOM_SEED=20260421 SIM_BUILD=sim_build/md_book_cfg_p1_b1 MD_BOOK_CONFIG_TRACE_FILE=sim_build/md_book_cfg_p1_b1/md_book_config_trace.json",
+      "exit_code": 0,
+      "purpose": "optional config parser 1 book 1"
+    },
+    {
+      "cwd": "01-fpga-market-data/tb",
+      "command": "PATH=\"../../.venv/bin:$PATH\" make -f Makefile.configs sim PARSER_IMPL=1 BOOK_IMPL=2 RANDOM_SEED=20260421 SIM_BUILD=sim_build/md_book_cfg_p1_b2 MD_BOOK_CONFIG_TRACE_FILE=sim_build/md_book_cfg_p1_b2/md_book_config_trace.json",
+      "exit_code": 0,
+      "purpose": "optional config parser 1 book 2"
+    }
+  ],
+  "configs": [
+    {
+      "parser_impl": 0,
+      "book_impl": 0,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 24720,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p0_b0/md_book_config_trace.json"
+    },
+    {
+      "parser_impl": 0,
+      "book_impl": 1,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 24720,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p0_b1/md_book_config_trace.json"
+    },
+    {
+      "parser_impl": 0,
+      "book_impl": 2,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 30730,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p0_b2/md_book_config_trace.json"
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 0,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 24720,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p1_b0/md_book_config_trace.json"
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 1,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 24720,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p1_b1/md_book_config_trace.json"
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 2,
+      "verdict": "PASS",
+      "cocotb": { "tests": 1, "pass": 1, "fail": 0 },
+      "sim_time_ns": 30730,
+      "checkpoints": 28,
+      "evidence": "tb/sim_build/md_book_cfg_p1_b2/md_book_config_trace.json"
+    }
+  ],
+  "unresolved_issues": [
+    "Principal Grok adversarial review not performed on this same-model-family PASS"
+  ]
+}
