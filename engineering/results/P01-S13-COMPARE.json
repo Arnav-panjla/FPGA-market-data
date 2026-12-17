@@ -1,0 +1,244 @@
+{
+  "project_id": "P01",
+  "task_id": "P01-S13-COMPARE",
+  "status": "completed",
+  "claim_class": "evidence_reconciliation_only",
+  "synthesis_executed_this_task": false,
+  "simulation_executed_this_task": false,
+  "rtl_edit_forbidden": true,
+  "published_sha256_gated": {
+    "rtl/top/md_book.sv": "94b570bc4a44814c695fcd92b1b6b05fb108cd465f9cecdc9e6783bad18183a4",
+    "rtl/top/md_rx_pipe.sv": "47a144195b2ea3974b1e7eaff2897fe566520beb69124db86aa69735c2a7384c"
+  },
+  "source_artifacts": {
+    "integration_correctness": "engineering/results/P01-S12-V1B.json",
+    "integration_latency": "engineering/results/P01-S12-LAT.json",
+    "order_book_param_maps": "../03-fpga-design-space-exploration/engineering/results/P03-S12-BOOKS.json",
+    "slot_ram_synth_16": "engineering/results/P01-S12-SYNTH16-RUN.json",
+    "slot_ram_synth_32": "engineering/results/P01-S12-SYNTH32-RUN.json",
+    "slot_ram_synth_16_gate_blocked_not_used": "engineering/results/P01-S12-SYNTH16.json"
+  },
+  "book_impl_map": {
+    "0": "book_param",
+    "1": "book_param_scatter",
+    "2": "book_slot_ram"
+  },
+  "integration_summary": {
+    "configs_tested": 6,
+    "committed_state_pass": 6,
+    "random_seed": 20260421,
+    "correctness_claim": "independent_simulation",
+    "synthesis_on_integrated_top": false,
+    "verdicts": "all PASS per P01-S12-V1B"
+  },
+  "integrated_configs": [
+    {
+      "parser_impl": 0,
+      "book_impl": 0,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 19,
+          "event_to_book_response_latency": 1
+        },
+        "sustained_events_per_cycle_median": 0.03125,
+        "accepted_bytes_per_cycle_median": 3.125,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    },
+    {
+      "parser_impl": 0,
+      "book_impl": 1,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 19,
+          "event_to_book_response_latency": 1
+        },
+        "sustained_events_per_cycle_median": 0.03125,
+        "accepted_bytes_per_cycle_median": 3.125,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    },
+    {
+      "parser_impl": 0,
+      "book_impl": 2,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 36,
+          "event_to_book_response_latency": 18
+        },
+        "sustained_events_per_cycle_median": 0.02040816326530612,
+        "accepted_bytes_per_cycle_median": 2.0408163265306123,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 0,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 19,
+          "event_to_book_response_latency": 1
+        },
+        "sustained_events_per_cycle_median": 0.03125,
+        "accepted_bytes_per_cycle_median": 3.125,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 1,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 19,
+          "event_to_book_response_latency": 1
+        },
+        "sustained_events_per_cycle_median": 0.03125,
+        "accepted_bytes_per_cycle_median": 3.125,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    },
+    {
+      "parser_impl": 1,
+      "book_impl": 2,
+      "correctness_verdict": "PASS",
+      "workload_one_single_message_no_backpressure": {
+        "trials": 31,
+        "latency_cycles_median": {
+          "first_beat_to_decoded_event": 30,
+          "last_beat_to_decoded_event": 18,
+          "last_beat_to_book_response": 36,
+          "event_to_book_response_latency": 18
+        },
+        "sustained_events_per_cycle_median": 0.02040816326530612,
+        "accepted_bytes_per_cycle_median": 2.0408163265306123,
+        "sustained_metrics_class": "simulation_derived_not_hardware_throughput"
+      }
+    }
+  ],
+  "parser_impl_median_delta_cycles": {
+    "note": "PARSER_IMPL 1 minus PARSER_IMPL 0 on every workload and book_impl in P01-S12-LAT",
+    "delta": 0
+  },
+  "order_book_only_synthesis": {
+    "xilinx_family": "xc7",
+    "mapping": "abc9_builtin_fast",
+    "not_integrated_md_book_top": true,
+    "book_param_and_scatter_source": "P03 fast-map reconciliation (P03-S12-BOOKS)",
+    "distributed_memory_param_scatter": 0,
+    "block_ram_param_scatter": 0,
+    "dsp_param_scatter": 0,
+    "by_order_cap": [
+      {
+        "order_cap": 16,
+        "window": 16,
+        "book_param": { "lut": 17200, "flip_flop": 4346, "carry": 123 },
+        "book_param_scatter": { "lut": 13341, "flip_flop": 4346, "carry": 99 },
+        "book_slot_ram": {
+          "lut": 12430,
+          "flip_flop": 2798,
+          "carry": 124,
+          "distributed_memory_ram32m": 17,
+          "block_ram": 0,
+          "dsp": 0,
+          "source": "P01-S12-SYNTH16-RUN.json"
+        },
+        "lowest_lut_among_available": {
+          "module": "book_slot_ram",
+          "lut": 12430
+        }
+      },
+      {
+        "order_cap": 32,
+        "window": 16,
+        "book_param": { "lut": 24373, "flip_flop": 6538, "carry": 123 },
+        "book_param_scatter": { "lut": 18288, "flip_flop": 6538, "carry": 99 },
+        "book_slot_ram": {
+          "lut": 12617,
+          "flip_flop": 2817,
+          "carry": 125,
+          "distributed_memory_ram32m": 17,
+          "block_ram": 0,
+          "dsp": 0,
+          "source": "P01-S12-SYNTH32-RUN.json"
+        },
+        "lowest_lut_among_available": {
+          "module": "book_slot_ram",
+          "lut": 12617
+        }
+      },
+      {
+        "order_cap": 64,
+        "window": 16,
+        "book_param": { "lut": 37697, "flip_flop": 10922, "carry": 123 },
+        "book_param_scatter": { "lut": 26068, "flip_flop": 10922, "carry": 99 },
+        "book_slot_ram": {
+          "lut": 12944,
+          "flip_flop": 2852,
+          "carry": 125,
+          "distributed_memory_ram64x1s": 136,
+          "block_ram": null,
+          "dsp": null,
+          "source": "P01-S13-SYNTH64.json",
+          "note": "P01 fast xc7 map. RAM64X1S, not the RAM32M cells used at 16 and 32 slots. Not a throughput result."
+        },
+        "lowest_lut_among_available": {
+          "module": "book_slot_ram",
+          "lut": 12944
+        }
+      }
+    ]
+  },
+  "reconciled_facts": {
+    "lowest_lut_among_compatible_maps": "book_slot_ram at ORDER_CAP 16, 32, and 64 (12430, 12617, 12944 LUT). Cap 64 uses 136 RAM64X1S. Lower LUT is not a cycle-latency win.",
+    "lowest_measured_event_to_book_response_latency_median": {
+      "cycles": 1,
+      "book_impl": [0, 1],
+      "workload": "one_single_message_packet",
+      "n": 31
+    },
+    "slot_memory_latency_penalty": {
+      "book_impl": 2,
+      "event_to_book_response_latency_median": 18,
+      "last_beat_to_book_response_median": 36,
+      "interpretation": "Multi-cycle ORDER_CAP walk; lower LUT on isolated book_slot_ram is not a throughput win versus param/scatter on integrated single-message latency."
+    },
+    "default_elaboration_unchanged": "BOOK_IMPL 0 (book_param) remains default in md_book"
+  },
+  "not_claimed": [
+    "block RAM usage for order books",
+    "integrated-top synthesis or timing closure",
+    "hardware throughput from sustained_events_per_cycle or accepted_bytes_per_cycle",
+    "PARSER_IMPL 1 cycle-latency advantage (delta 0)",
+    "new architecture or default change"
+  ],
+  "commands": [],
+  "evidence_paths": [
+    "engineering/results/P01-S13-COMPARE.json",
+    "engineering/reviews/P01-S13-COMPARE.md"
+  ],
+  "errors": [],
+  "unresolved_issues": [
+    "No book_slot_ram ORDER_CAP=64 synthesis artifact; cap-64 LUT comparison is param vs scatter only.",
+    "Order-book Yosys metrics are module-only (P03/P01 slot runs), not wired through md_book integrated top."
+  ]
+}
